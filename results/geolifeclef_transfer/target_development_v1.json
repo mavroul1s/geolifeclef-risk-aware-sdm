@@ -1,0 +1,290 @@
+{
+  "status": "passed",
+  "role": "development",
+  "gpu": "Tesla T4",
+  "torch": "2.11.0+cu130",
+  "policy_sha256": "6356a946d86fe6891e5d59337f8db26e43c20324011d3e9890e1f5f3b7f596ab",
+  "package_sha256": "4ae981ca006ecbc0962c598df7b848964afb21ac4819b4dd81c5bdd236d9b2ba",
+  "checkpoint_sha256": "8b56057ab9c32809d18b25f99ec2ab4968de78d1c0b94b9fe5b221c071afdb6d",
+  "row_scores_sha256": "734fd254703dde97ed8ad73fb90cbfdc9b05f2d63ce01b064b5aebe734abbc06",
+  "elapsed_seconds": 29.975669426999985,
+  "finished_utc": "2026-11-29T11:14:17.570745+00:00",
+  "cohorts": {
+    "ausplots": {
+      "paired": {
+        "mean_gain": 0.01011316981875809,
+        "simultaneous_lower_bound": -0.0010995709345098348,
+        "groups": 18,
+        "plots": 40,
+        "largest_group_fraction": 0.075
+      },
+      "frequency_sample_f1": 0.14838952655969545,
+      "pretrained_sample_f1": 0.18620436214652045,
+      "random_sample_f1": 0.17609119232776232,
+      "masked_inventory_sensitivity": {
+        "mean_gain": 0.01617739875194718,
+        "simultaneous_lower_bound": -0.0045322643790568695,
+        "groups": 18,
+        "plots": 40,
+        "largest_group_fraction": 0.075
+      },
+      "planetary_computer_sensitivity": {
+        "mean_gain": 0.01011316981875809,
+        "simultaneous_lower_bound": -0.0010995709345098348,
+        "groups": 18,
+        "plots": 40,
+        "largest_group_fraction": 0.075
+      },
+      "confirmed_occurrences_with_adaptation_support": 0.24246311738293777,
+      "folds": [
+        {
+          "fold": 0,
+          "training_plots": 30,
+          "evaluation_plots": 10,
+          "evaluation_groups": 4,
+          "vocabulary_species": 107,
+          "top_k": 43,
+          "frequency_sample_f1": 0.14043579738806086,
+          "seeds": [
+            {
+              "seed": 20261129,
+              "pretrained_sample_f1": 0.14599780824703998,
+              "random_sample_f1": 0.12874626691065968,
+              "matched_updates": 40,
+              "seconds": 5.690553817999984
+            },
+            {
+              "seed": 20261130,
+              "pretrained_sample_f1": 0.1497996591714823,
+              "random_sample_f1": 0.16009274308593305,
+              "matched_updates": 40,
+              "seconds": 1.5663066420000007
+            }
+          ]
+        },
+        {
+          "fold": 1,
+          "training_plots": 30,
+          "evaluation_plots": 10,
+          "evaluation_groups": 4,
+          "vocabulary_species": 106,
+          "top_k": 41,
+          "frequency_sample_f1": 0.14354781313779982,
+          "seeds": [
+            {
+              "seed": 20261129,
+              "pretrained_sample_f1": 0.17629657288799844,
+              "random_sample_f1": 0.16020194664200268,
+              "matched_updates": 40,
+              "seconds": 1.5479359999999929
+            },
+            {
+              "seed": 20261130,
+              "pretrained_sample_f1": 0.19107933594662357,
+              "random_sample_f1": 0.16290148458744227,
+              "matched_updates": 40,
+              "seconds": 1.5706013519999829
+            }
+          ]
+        },
+        {
+          "fold": 2,
+          "training_plots": 30,
+          "evaluation_plots": 10,
+          "evaluation_groups": 5,
+          "vocabulary_species": 110,
+          "top_k": 42,
+          "frequency_sample_f1": 0.15082524643987022,
+          "seeds": [
+            {
+              "seed": 20261129,
+              "pretrained_sample_f1": 0.19595317626932912,
+              "random_sample_f1": 0.18821367336867195,
+              "matched_updates": 40,
+              "seconds": 1.5945925340000144
+            },
+            {
+              "seed": 20261130,
+              "pretrained_sample_f1": 0.17861222042461403,
+              "random_sample_f1": 0.16519712650639923,
+              "matched_updates": 40,
+              "seconds": 1.619649876000011
+            }
+          ]
+        },
+        {
+          "fold": 3,
+          "training_plots": 30,
+          "evaluation_plots": 10,
+          "evaluation_groups": 5,
+          "vocabulary_species": 108,
+          "top_k": 37,
+          "frequency_sample_f1": 0.15874924927305106,
+          "seeds": [
+            {
+              "seed": 20261129,
+              "pretrained_sample_f1": 0.22524646745653812,
+              "random_sample_f1": 0.21762645774533892,
+              "matched_updates": 40,
+              "seconds": 1.5779661120000128
+            },
+            {
+              "seed": 20261130,
+              "pretrained_sample_f1": 0.22664965676853793,
+              "random_sample_f1": 0.225749839775651,
+              "matched_updates": 40,
+              "seconds": 1.5481465139999955
+            }
+          ]
+        }
+      ],
+      "development_precision": {
+        "paired_standard_deviation": 0.038963380853264104,
+        "nonnegative_icc_estimate": 0.0,
+        "reference_lower_bound_allowance_at_200_plots_12_balanced_groups": 0.0054000490805822384
+      }
+    },
+    "neon": {
+      "paired": {
+        "mean_gain": -0.00114635174621109,
+        "simultaneous_lower_bound": -0.006045110925313863,
+        "groups": 16,
+        "plots": 37,
+        "largest_group_fraction": 0.08108108108108109
+      },
+      "frequency_sample_f1": 0.04531616041516891,
+      "pretrained_sample_f1": 0.05033848194519476,
+      "random_sample_f1": 0.05148483369140585,
+      "masked_inventory_sensitivity": {
+        "mean_gain": -0.0023668745880564297,
+        "simultaneous_lower_bound": -0.011509817041584538,
+        "groups": 16,
+        "plots": 37,
+        "largest_group_fraction": 0.08108108108108109
+      },
+      "planetary_computer_sensitivity": {
+        "mean_gain": -0.00114635174621109,
+        "simultaneous_lower_bound": -0.006045110925313863,
+        "groups": 16,
+        "plots": 37,
+        "largest_group_fraction": 0.08108108108108109
+      },
+      "confirmed_occurrences_with_adaptation_support": 0.05778756191524491,
+      "folds": [
+        {
+          "fold": 0,
+          "training_plots": 27,
+          "evaluation_plots": 10,
+          "evaluation_groups": 4,
+          "vocabulary_species": 78,
+          "top_k": 50,
+          "frequency_sample_f1": 0.05153170430918323,
+          "seeds": [
+            {
+              "seed": 20261129,
+              "pretrained_sample_f1": 0.053155575812310465,
+              "random_sample_f1": 0.051688158024958984,
+              "matched_updates": 40,
+              "seconds": 1.566822990999981
+            },
+            {
+              "seed": 20261130,
+              "pretrained_sample_f1": 0.05307016584764477,
+              "random_sample_f1": 0.051200601322358374,
+              "matched_updates": 40,
+              "seconds": 1.6312244620000058
+            }
+          ]
+        },
+        {
+          "fold": 1,
+          "training_plots": 28,
+          "evaluation_plots": 9,
+          "evaluation_groups": 4,
+          "vocabulary_species": 75,
+          "top_k": 53,
+          "frequency_sample_f1": 0.03404490901705405,
+          "seeds": [
+            {
+              "seed": 20261129,
+              "pretrained_sample_f1": 0.03983158248525464,
+              "random_sample_f1": 0.0500102172165319,
+              "matched_updates": 40,
+              "seconds": 1.5935104959999933
+            },
+            {
+              "seed": 20261130,
+              "pretrained_sample_f1": 0.04257506671022035,
+              "random_sample_f1": 0.0500102172165319,
+              "matched_updates": 40,
+              "seconds": 1.5665642539999851
+            }
+          ]
+        },
+        {
+          "fold": 2,
+          "training_plots": 28,
+          "evaluation_plots": 9,
+          "evaluation_groups": 4,
+          "vocabulary_species": 66,
+          "top_k": 51,
+          "frequency_sample_f1": 0.056028510082746376,
+          "seeds": [
+            {
+              "seed": 20261129,
+              "pretrained_sample_f1": 0.05924912199901046,
+              "random_sample_f1": 0.05924912199901046,
+              "matched_updates": 40,
+              "seconds": 1.5619680970000047
+            },
+            {
+              "seed": 20261130,
+              "pretrained_sample_f1": 0.063729590309266,
+              "random_sample_f1": 0.05924912199901046,
+              "matched_updates": 40,
+              "seconds": 1.5587367429999972
+            }
+          ]
+        },
+        {
+          "fold": 3,
+          "training_plots": 28,
+          "evaluation_plots": 9,
+          "evaluation_groups": 4,
+          "vocabulary_species": 62,
+          "top_k": 42,
+          "frequency_sample_f1": 0.0389689022634682,
+          "seeds": [
+            {
+              "seed": 20261129,
+              "pretrained_sample_f1": 0.04524011076728314,
+              "random_sample_f1": 0.04524011076728314,
+              "matched_updates": 40,
+              "seconds": 1.592760879999986
+            },
+            {
+              "seed": 20261130,
+              "pretrained_sample_f1": 0.04524011076728314,
+              "random_sample_f1": 0.04524011076728314,
+              "matched_updates": 40,
+              "seconds": 1.5557493439999917
+            }
+          ]
+        }
+      ],
+      "development_precision": {
+        "paired_standard_deviation": 0.009385005022214248,
+        "nonnegative_icc_estimate": 0.5379265495305966,
+        "reference_lower_bound_allowance_at_200_plots_12_balanced_groups": 0.00399368880267599
+      }
+    }
+  },
+  "local_validation": {
+    "numbered_scores_and_gates_reconciled": true,
+    "kernel": "con1los/glc25-sentinel-transfer-development-v1-20261129",
+    "version": 1,
+    "notebook_code_sha256": "5726e4412aebeb12a1f5773b6b31d6eb4f460a1809dc3d73e86c5ab3fa7c604c",
+    "inventory_code_sha256": "f94b794de54cbc3bc8e2f8e467e28b2143de9cfeaea7a76e2696da49d5ffbaf3",
+    "remote_report_sha256": "674b9e3fda18cbef6c0ddc8adc3745647d0e8b81c3f3c58a2ff5ced023f21f86"
+  }
+}

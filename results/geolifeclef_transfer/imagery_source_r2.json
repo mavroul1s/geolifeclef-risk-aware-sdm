@@ -1,0 +1,65 @@
+{
+  "timestamp_utc": "2026-11-28T16:16:31.962102+00:00",
+  "cohorts": {
+    "source": {
+      "attempted": 10,
+      "status_count": {
+        "ready": 8,
+        "incomplete_pixels": 2
+      },
+      "ready": 8,
+      "median_chip_quantiles_01_50_99_rgb_nir": [
+        [
+          0.015347495488822461,
+          0.023697495087981225,
+          0.01224999874830246,
+          0.15303999930620193
+        ],
+        [
+          0.03265000134706497,
+          0.05359999090433121,
+          0.027299992740154266,
+          0.3203999847173691
+        ],
+        [
+          0.1532999873161316,
+          0.13491000011563303,
+          0.10201248712837702,
+          0.4662924945354465
+        ]
+      ],
+      "median_zero_pixel_fraction_rgb_nir": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "median_weighted_acquisition_age_days": 1.03466796875,
+      "median_band_mean_absolute_error": [
+        0.017410236410796642,
+        0.016790213994681835,
+        0.014883660711348057,
+        0.07698298245668411
+      ],
+      "median_band_mean_offset": [
+        -0.0036807253200095147,
+        -0.004970489768311381,
+        -0.005703447153791785,
+        0.027569730300456285
+      ]
+    }
+  },
+  "engineering_sample": true,
+  "target_labels_read": false,
+  "collection": "sentinel-2-c1-l2a",
+  "field_lookback_days": 120,
+  "source_query_uses_observation_year_only": true,
+  "source_QA_cutoff_mm_dd": "08-31",
+  "max_scenes": 8,
+  "clear_pixel_fraction_required": 1.0,
+  "catalog_spatial_granularity": "Fixed one-degree cells. Exact plot matching and cropping are local.",
+  "catalog_temporal_granularity": "Full calendar months, split into fixed subranges only if paginated.",
+  "cog_contract": "Native 64 \u00d7 64 at 10 m, aligned RGB\u2013NIR, nearest SCL 4/5/6, catalog and COG scale/offset agreement",
+  "local_provenance_sha256": "1417d901235913d79d7007d43961c7f12a59779ec643cc047311b4e0bc003d5b",
+  "script_sha256": "23380e4dae454287c7d269285fae53b6668d1f9be89d859929a10064ce853b20"
+}

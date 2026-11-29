@@ -1,10 +1,163 @@
-# Thesis progress and paper path — 28 November 2026
+# Thesis progress and paper path — 29 November 2026
 
-This note separates completed evidence from a proposed paper contribution and
-future validation. More runs, software tests or new split names cannot by
-themselves establish novelty or independent confirmation.
+## Current thesis goal
 
-## What has been built
+Use the GeoLifeCLEF 2025 neural model as the flagship for the thesis. Test whether
+its Sentinel-2 encoder, pretrained to predict plant species in Europe, improves
+species-set predictions in independently held-out regions of Australia's AusPlots
+and North America's NEON. The matched comparison uses the same network, target
+inputs, inventory labels and adaptation budget for pretrained and randomly
+initialized weights. The historical v32 competition score is the source benchmark.
+Target performance will be measured separately with paired sample-F1.
+
+The proposed publication criterion is a held-out improvement of at least
+**0.01 sample-F1 in each dataset**, with simultaneous 95% lower confidence bounds
+above zero. The design targets at least 200 distinct assessment plots and
+12 spatial groups per dataset, subject to field-record quality, satellite
+coverage and geographic independence. Check feasible precision before opening
+assessment inventories. Report realized counts, uncertainty and any failed gates.
+[Transfer protocol](geolifeclef_transfer_protocol.md) ·
+[Target inventory and adaptation design](geolifeclef_target_transfer_v1.md).
+
+## Current transfer work
+
+1. **Source model.** The Sentinel-only port reuses the image CNN and attention
+   blocks from one v32 specialist. The first private Kaggle version stopped
+   at the fixed 128×128 assertion. Version 2 used the v32 resizing rule and
+   confirmed **64×64 at 10 m** across all 2,432 files. On Tesla T4 it fit
+   2,048 GeoLifeCLEF surveys and scored **.19608 sample-F1** across 384
+   spatial development surveys. The training-frequency baseline scored
+   **.18201**. The weights-only checkpoint reproduced its features exactly
+   and loaded into a new classifier locally.
+   [Initial run](../results/geolifeclef_transfer/source_pilot_attempt1.json) ·
+   [Completed source pilot](../results/geolifeclef_transfer/source_pilot.json).
+   The larger private run finished eight epochs on Tesla T4 with 20,000
+   training and 2,048 development surveys. The fixed epoch-eight export scored
+   **.21789 source development sample-F1**, with **.18404** for the frequency
+   reference and 2,778 source classes. All 22,048 TIFFs were native 64 × 64
+   at 10 m. Local checks reproduced both geographic split hashes and verified
+   the downloaded encoder, including identical synthetic activations with two
+   fresh target heads. Image reads took 126.64 of 128.28 minutes.
+   [Completed scale run](../results/geolifeclef_transfer/source_scale.json).
+2. **Field cohorts.** The expanded AusPlots metadata pass identifies **422
+   candidate sites in 120 100-km blocks**, from 524 date-eligible sites. These
+   sites passed the recorded effort, voucher-linkage metadata and geographic
+   screens. Satellite and species-level checks remain.
+   [Aggregate AusPlots receipt](../results/geolifeclef_transfer/ausplots_metadata.json).
+   The corresponding NEON audit identifies **733 candidate plots across 31
+   stations**, after reserving all 16 previously inspected stations. The
+   RELEASE-2026 manifest supplied data for 2022–2024 and returned no 2025
+   packages. [Aggregate NEON receipt](../results/geolifeclef_transfer/neon_metadata.json).
+3. **Spatial feasibility.** Grouping AusPlots by 100-km blocks, NEON by whole
+   stations, and joining locations within 20 km leaves **102 and 30 groups**
+   respectively. Five metadata-only folds preserve a minimum interfold distance
+   of 21.07 km in AusPlots and 22.69 km in NEON.
+   [Geographic feasibility receipt](../results/geolifeclef_transfer/geographic_feasibility.json).
+   A planning illustration with a .10 standard deviation in paired plot
+   differences and .05 within-group correlation gives a .0185 lower-bound
+   allowance at 200 plots in 12 balanced groups. The allowance falls to about
+   .011 with all metadata candidates. Use development estimates and realized
+   group counts to assess precision before freezing the assessment.
+   [Precision scenarios](../results/geolifeclef_transfer/precision_planning.json).
+4. **Sentinel inputs.** The preflight uses a 640 m window at 10 m resolution
+   to match the observed Kaggle source files. Seven matched public scene
+   windows expose a 1,000-DN offset discrepancy in the older Earth Search
+   archive. Use Collection 1 with agreement between the catalog and GeoTIFF
+   scale and offset. The corrected fixed pilot yields **11/12 AusPlots** and
+   **5/12 NEON** chips. Five of its NEON visits lack a suitable catalog scene
+   and the median image age among the usable NEON chips is 103 days.
+   [Offset check](../results/geolifeclef_transfer/earth_search_public_offset_check.json) ·
+   [Fixed field pilot](../results/geolifeclef_transfer/imagery_field_r4.json).
+   On the same fixed NEON visits, the Microsoft Planetary Computer pilot
+   yields **9/12** complete chips within 30 days, with a **3-day** median lag.
+   Three matched public acquisitions provide an independent four-band
+   check of its processing-baseline offset.
+   [Alternate NEON pilot](../results/geolifeclef_transfer/imagery_neon_alternate.json) ·
+   [Four-band check](../results/geolifeclef_transfer/alternate_archive_reflectance_probe.json).
+5. **Resumable field preparation.** A separate first batch caches **12/12
+   AusPlots** and **9/12 NEON** images. One AusPlots site and three NEON plots
+   use a later qualified visit. Median acquisition lags are five and 16 days.
+   The current combined cache verifies **112/156 AusPlots** and **122/156 NEON**
+   images. All contributing scenes are within 30 days for 103 AusPlots images
+   and all 122 NEON images. The near-visit shortlist spans 95 and 28 provisional
+   20-km groups in the initial cache. The larger Collection 1 AusPlots batch stopped after 44 read
+   failures in 60 locations. A second archive recovered 25 of 32 tested sites.
+   [Verified field cache](../results/geolifeclef_transfer/field_cache_progress_latest.json) ·
+   [Collection 1 interruption](../results/geolifeclef_transfer/ausplots_collection1_batch_interruption.json) ·
+   [Alternate archive recovery](../results/geolifeclef_transfer/ausplots_alternate_recovery_300ae5916fb1.json).
+   A geographically dispersed follow-up reconstructs eight of ten official
+   reference locations. Median per-chip absolute reflectance differences
+   range from .015 to .017 in RGB and reach .077 in NIR. The source metadata
+   gives an observation year, so this comparison includes differences in
+   acquisition timing and processing. Four of 13 independently checked source
+   TIFFs mark over 10% of pixels as nodata. The NIR difference remains .075
+   when the paired comparison uses only observed source pixels.
+   [Batch validation](../results/geolifeclef_transfer/field_cache_batch1_validation.json) ·
+   [Source image pairing](../results/geolifeclef_transfer/imagery_source_r2.json) ·
+   [Observed-pixel check](../results/geolifeclef_transfer/source_reflectance_valid_pixels.json).
+6. **Inventory preparation.** The public schemas confirm AusPlots voucher
+   identifiers, standardized scientific names and uncertainty flags, and
+   NEON taxon identifiers, record types and identification qualifiers.
+   Both providers publish their field data under CC BY 4.0. The checked
+   development inputs admit all 40 AusPlots and 37 NEON inventories. In
+   AusPlots, an exact published Australian Plant Census match recovered
+   1,167 otherwise unnamed vouchers with an unambiguous herbarium entry.
+   NEON checks reproduced the selected nested plot visits against 50 pinned
+   public files. The remaining unresolved records are retained in a sensitivity.
+   [AusPlots schema](../results/geolifeclef_transfer/ausplots_voucher_schema.json) ·
+   [NEON schema](../results/geolifeclef_transfer/neon_taxon_schema.json) ·
+   [TERN attribution](https://github.com/ternaustralia/ausplotsR) ·
+   [NEON data policy](https://data.neonscience.org/data-api/data-use-policy/) ·
+   [Development inventory receipt](../results/geolifeclef_transfer/development_inventory_v1.json).
+7. **Development pilot.** One private Tesla T4 run completed in 29.98 seconds
+   with four spatial folds and two paired seeds in each cohort. Local
+   validation reconciled the fold budgets and all published scores from the
+   numbered output. The pilot uses previously inspected geographic groups.
+
+   | Cohort | Plots / groups | Pretrained F1 | Random F1 | Frequency F1 | Paired gain | Simultaneous lower bound |
+   |---|---:|---:|---:|---:|---:|---:|
+   | AusPlots | 40 / 18 | .18620 | .17609 | .14839 | +.01011 | −.00110 |
+   | NEON | 37 / 16 | .05034 | .05148 | .04532 | −.00115 | −.00605 |
+
+   Training-vocabulary support covers 24.25% and 5.78% of confirmed occurrence
+   entries across the held-out development folds. Report these pilot results
+   as an implementation and precision check. The primary test is on separately
+   withheld geography. [Verified pilot](../results/geolifeclef_transfer/target_development_v1.json).
+8. **Assessment inputs.** The 30-day image cache verifies 348 of 422 candidate
+   AusPlots sites and 600 of 733 candidate NEON plots. Excluding all connected
+   groups touching eligible prior visits leaves 291 images in 81 geographic
+   groups and 500 images in 24 groups. The minimum distances across five
+   held-out folds are 21.07 and 22.69 km. The nearest eligible prior visits
+   are 31.20 and 60.16 km away. Confirmed species inventories admit 288 and
+   500 plots in the same 81 and 24 groups. Three AusPlots inventories have no
+   confirmed species. Reproduce the NEON nested survey screen with 142 public
+   files. The pilot-based lower-bound allowances before inventory attrition
+   are about .00448 and .00322 sample-F1. These estimates are conditional on
+   the development differences and the observed geographic concentration.
+   [Frozen assessment inputs](../results/geolifeclef_transfer/assessment_input_v1.json) ·
+   [Precision calculation](../results/geolifeclef_transfer/assessment_precision_v1.json) ·
+   [Assessment inventory](../results/geolifeclef_transfer/assessment_inventory_v1.json).
+9. **Primary assessment.** Kaggle completed 60 matched model fits on a Tesla
+   T4 in 315.69 seconds. Both cohorts pass geographic and inventory admission.
+   The joint primary criterion fails. AusPlots misses the .01 effect threshold
+   and has a negative lower bound. The NEON mean exceeds .01 while its lower
+   bound remains slightly below zero. Reconciled scores follow.
+
+   | Cohort | Plots / groups | Pretrained F1 | Random F1 | Frequency F1 | Paired gain | Simultaneous lower bound |
+   |---|---:|---:|---:|---:|---:|---:|
+   | AusPlots | 288 / 81 | .11701 | .11456 | .08368 | +.00245 | −.00749 |
+   | NEON | 500 / 24 | .14985 | .13547 | .07250 | +.01438 | −.00027 |
+
+   Adaptation vocabularies cover 47.11% and 40.23% of confirmed held-out
+   occurrences. Masking predictions compatible with unresolved records yields
+   gains of .00238 and .02090 with lower bounds −.01237 and −.00341. Restricting
+   AusPlots to the archive shared by both cohorts yields .00398 with a lower
+   bound of −.00673. The realized differences between each estimate and its
+   lower bound exceed the small pilot's planning allowances. The evidence
+   supports reporting cohort-specific estimates for agreement with field
+   records. [Verified primary assessment](../results/geolifeclef_transfer/target_assessment_v1.json).
+
+## Completed GeoLifeCLEF and reliability work
 
 The project contains a working multimodal GeoLifeCLEF pipeline, archived scored
 models, presence-only training components, species-set decoding/calibration and
@@ -69,7 +222,7 @@ These are conditional simulator findings, not measured field error rates or time
 See [T3 results and figure](linkage_robustness_t3_results.md). T2/T3 failed criteria
 are preserved; no new general-method success is claimed.
 
-## What a paper could contribute
+## Evidence for a paper on ecological model evaluation
 
 The [T4 stronger-baseline package](adaptive_baselines_t4_results.md) is now
 completed: **300 executed CPU trajectories / 360 priced paths**, six generic
@@ -86,11 +239,11 @@ adaptive controls are competitive. No new algorithm or published-method
 superiority follows. **426 tests**, 288 independent dense prefixes, 108 batch
 choices and 720 cost endpoints validate the implementation, not external truth.
 
-The strongest current direction is **observation contracts and verification costs
-in ecological model evaluation**: quantify how apparent quality, policy ordering
-and verification effort depend on what labels are known and what a query truly
-reveals. The paper should connect the measurement diagnosis to a valid, fairly
-costed procedure and its limitations.
+The existing reliability manuscript studies **observation contracts and
+verification costs in ecological model evaluation**. It quantifies how apparent
+quality, policy ordering and verification effort depend on which labels are
+known and what a query reveals. This evidence can inform the interpretation
+of field inventories in the transfer study.
 
 Active testing, paired model selection, linkage-error propagation and performance
 partial identification already have prior art. The current static heuristic is
@@ -143,14 +296,13 @@ benchmark. Reviewers who share errors give a smaller benefit, and the higher
 assumed audit price increases cost relative to local identification.
 [Imperfect-audit results](imperfect_audit_results.md).
 
-## What remains for the paper
+## Pending work on the reliability manuscript
 
-Lead with the effect of unresolved species on **which ecological model
-comparisons the observations support**. Use charged verification and the
-NEON taxonomy audit to explain how that uncertainty arises and what resolving
-it could cost. Put the competition and earlier confidence experiments in the
-thesis background or paper supplement. Separately report old failed primary
-criteria and the exploratory T6 status.
+The draft leads with the effect of unresolved species on **which ecological
+model comparisons the observations support**. The charged verification results
+and the NEON taxonomy audit explain how that uncertainty arises and what resolving
+it could cost. Preserve the earlier failed primary criteria and the exploratory
+status of T6.
 
 Within-benchmark replication is complete. The outcome-blinded AusPlots follow-up
 checks 151 visits against both released presence-only training grids. The
@@ -158,6 +310,10 @@ combined record, region and >1 km screen leaves 87 sites across 84 input cells
 and 45 blocks. A second model passes its prediction reference, and 44 of 52
 features reproduce exactly on fixed released rows. The eight Human Footprint
 components still require the original archive. The species-level observation
-contract, external outcome comparison and measured verification effort remain
-open. [AusPlots follow-up](ausplots_followup_results.md) ·
+contract, external score comparison and measured verification effort remain
+open. An exact metadata join on 29 November finds that GeoLifeCLEF transfer
+read outcomes at 64 of the 87 candidate SAGE sites, including the exact
+earliest screened visit at 53. Reserve that exposure in any later SAGE
+assessment design. [AusPlots follow-up](ausplots_followup_results.md) ·
+[Transfer overlap receipt](../results/geolifeclef_transfer/transfer_sage_ausplots_overlap_v1.json) ·
 [Next evidence packages](next_experiment_budget.md).

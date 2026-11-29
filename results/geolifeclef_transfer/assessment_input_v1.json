@@ -1,0 +1,76 @@
+{
+  "snapshot_utc": "2026-11-29T11:18:59.509221+00:00",
+  "role": "assessment",
+  "species_outcome_fields_decoded": false,
+  "geographic_buffer_km": 20,
+  "maximum_contributing_scene_age_days": 30,
+  "cohorts": {
+    "ausplots": {
+      "candidate_locations": 422,
+      "candidate_locations_outside_prior_groups": 343,
+      "ready_locations_before_prior_buffer": 348,
+      "ready_locations": 291,
+      "prior_groups_removed_before_outcomes": true,
+      "candidate_metadata_sha256": "4fa5ebf47bf661e2f55cf1e4e7f13526f433f04ff324297425f2c6ce139229b0",
+      "label_outcomes_opened": false,
+      "independent_groups": 81,
+      "groups_per_fold": [
+        16,
+        16,
+        16,
+        16,
+        17
+      ],
+      "locations_per_fold": [
+        59,
+        58,
+        58,
+        58,
+        58
+      ],
+      "minimum_between_folds_km": 21.070399918190684,
+      "minimum_to_prior_eligible_visit_km": 31.19764316334595,
+      "minimum_source_distance_km": 11420.70190226836,
+      "image_provider_counts": {
+        "planetary_computer": 230,
+        "earth_search_collection_1": 61
+      },
+      "median_pixel_mean_lag_days": 3.0,
+      "private_input_manifest_sha256": "af72f6fe08225b2041414d7224b779dd22f117a2ab416ebc28721d1ecdf37665"
+    },
+    "neon": {
+      "candidate_locations": 733,
+      "candidate_locations_outside_prior_groups": 611,
+      "ready_locations_before_prior_buffer": 600,
+      "ready_locations": 500,
+      "prior_groups_removed_before_outcomes": true,
+      "candidate_metadata_sha256": "d336139b874ee3f46a87c325d0658c7f39dc2a1c507cbe229cda3466c980b146",
+      "label_outcomes_opened": false,
+      "independent_groups": 24,
+      "groups_per_fold": [
+        4,
+        5,
+        5,
+        5,
+        5
+      ],
+      "locations_per_fold": [
+        98,
+        99,
+        102,
+        100,
+        101
+      ],
+      "minimum_between_folds_km": 22.69034571449833,
+      "minimum_to_prior_eligible_visit_km": 60.162966913165114,
+      "minimum_source_distance_km": 4877.278476380308,
+      "image_provider_counts": {
+        "planetary_computer": 500
+      },
+      "median_pixel_mean_lag_days": 4.88232421875,
+      "private_input_manifest_sha256": "f934d6beae68aeef7a81e1bc92d5e3afa5b58daec80167b7b1120ede74f5ea0a"
+    }
+  },
+  "planner_sha256": "9f897deeebbb33f6e7ce0b15108bf7fd05ce43fd3c29ae00b5e536757822f24c",
+  "target_policy_sha256": "6356a946d86fe6891e5d59337f8db26e43c20324011d3e9890e1f5f3b7f596ab"
+}

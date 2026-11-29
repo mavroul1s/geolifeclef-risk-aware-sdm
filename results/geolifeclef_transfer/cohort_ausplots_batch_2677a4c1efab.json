@@ -1,0 +1,18 @@
+{
+  "timestamp_utc": "2026-11-28T16:34:28.829869+00:00",
+  "target_labels_read": false,
+  "cohort": "ausplots",
+  "batch_locations": 48,
+  "candidate_locations": 422,
+  "cached_locations": 96,
+  "ready_locations": 75,
+  "pending_or_retryable": 334,
+  "later_visit_chosen": 2,
+  "contract": {
+    "cohort": "ausplots",
+    "metadata_sha256": "4fa5ebf47bf661e2f55cf1e4e7f13526f433f04ff324297425f2c6ce139229b0",
+    "extractor_sha256": "23380e4dae454287c7d269285fae53b6668d1f9be89d859929a10064ce853b20",
+    "runner_sha256": "332d2df21af8504fc1f81cf9eb37e31c6489f3a35eb77d25c8344fa5160590c8",
+    "protocol_sha256": "4a93e9639ed27bd52f923188846ce9d969b53f00b797f07b29d55a55216a0434"
+  }
+}

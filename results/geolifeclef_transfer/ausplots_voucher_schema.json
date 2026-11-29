@@ -1,0 +1,46 @@
+{
+  "source": "Public TERN API OpenAPI schema",
+  "no_field_rows_requested": true,
+  "voucher_columns": {
+    "herbarium_determination": {
+      "type": "string",
+      "format": "text"
+    },
+    "is_uncertain_determination": {
+      "type": "boolean",
+      "format": "boolean"
+    },
+    "veg_barcode": {
+      "type": "string",
+      "format": "text"
+    },
+    "standardised_scientific_name": {
+      "type": "string",
+      "format": "text"
+    },
+    "genus_species": {
+      "type": "string",
+      "format": "text"
+    },
+    "primary_gen_barcode": {
+      "type": "string",
+      "format": "text"
+    },
+    "secondary_gen_barcode_1": {
+      "type": "string",
+      "format": "text"
+    },
+    "secondary_gen_barcode_2": {
+      "type": "string",
+      "format": "text"
+    },
+    "secondary_gen_barcode_3": {
+      "type": "string",
+      "format": "text"
+    },
+    "secondary_gen_barcode_4": {
+      "type": "string",
+      "format": "text"
+    }
+  }
+}

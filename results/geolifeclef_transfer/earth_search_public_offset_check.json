@@ -1,0 +1,187 @@
+{
+  "description": "Same-acquisition red-band reads from fixed public calibration locations unrelated to plots",
+  "pairs": [
+    {
+      "calibration_cell": "North America 2023",
+      "scenes": [
+        {
+          "collection": "sentinel-2-l2a",
+          "id": "S2B_15TVK_20230603_0_L2A",
+          "declared_offset": -0.1,
+          "COG_offset": 0.0,
+          "raw_median_dn": 591.0,
+          "offset_applied_flag": true
+        },
+        {
+          "collection": "sentinel-2-c1-l2a",
+          "id": "S2B_T15TVK_20230603T171403_L2A",
+          "declared_offset": -0.1,
+          "COG_offset": -0.1,
+          "raw_median_dn": 1591.0,
+          "offset_applied_flag": null
+        }
+      ],
+      "raw_c1_minus_older_archive_quantiles_dn_q25_q50_q75": [
+        1000.0,
+        1000.0,
+        1000.0
+      ]
+    },
+    {
+      "calibration_cell": "North America 2023",
+      "scenes": [
+        {
+          "collection": "sentinel-2-l2a",
+          "id": "S2A_15TVK_20230608_0_L2A",
+          "declared_offset": -0.1,
+          "COG_offset": 0.0,
+          "raw_median_dn": 1116.0,
+          "offset_applied_flag": true
+        },
+        {
+          "collection": "sentinel-2-c1-l2a",
+          "id": "S2A_T15TVK_20230608T171514_L2A",
+          "declared_offset": -0.1,
+          "COG_offset": -0.1,
+          "raw_median_dn": 2116.0,
+          "offset_applied_flag": null
+        }
+      ],
+      "raw_c1_minus_older_archive_quantiles_dn_q25_q50_q75": [
+        1000.0,
+        1000.0,
+        1000.0
+      ]
+    },
+    {
+      "calibration_cell": "Australia 2021",
+      "scenes": [
+        {
+          "collection": "sentinel-2-l2a",
+          "id": "S2B_55HDA_20210102_1_L2A",
+          "declared_offset": -0.1,
+          "COG_offset": 0.0,
+          "raw_median_dn": 7108.0,
+          "offset_applied_flag": true
+        },
+        {
+          "collection": "sentinel-2-c1-l2a",
+          "id": "S2B_T55HDA_20210102T001107_L2A",
+          "declared_offset": -0.1,
+          "COG_offset": -0.1,
+          "raw_median_dn": 8108.0,
+          "offset_applied_flag": null
+        }
+      ],
+      "raw_c1_minus_older_archive_quantiles_dn_q25_q50_q75": [
+        1000.0,
+        1000.0,
+        1000.0
+      ]
+    },
+    {
+      "calibration_cell": "Australia 2021",
+      "scenes": [
+        {
+          "collection": "sentinel-2-l2a",
+          "id": "S2B_55HDA_20210112_1_L2A",
+          "declared_offset": -0.1,
+          "COG_offset": 0.0,
+          "raw_median_dn": 1698.0,
+          "offset_applied_flag": true
+        },
+        {
+          "collection": "sentinel-2-c1-l2a",
+          "id": "S2B_T55HDA_20210112T001108_L2A",
+          "declared_offset": -0.1,
+          "COG_offset": -0.1,
+          "raw_median_dn": 2698.0,
+          "offset_applied_flag": null
+        }
+      ],
+      "raw_c1_minus_older_archive_quantiles_dn_q25_q50_q75": [
+        1000.0,
+        1000.0,
+        1000.0
+      ]
+    },
+    {
+      "calibration_cell": "Australia 2024",
+      "scenes": [
+        {
+          "collection": "sentinel-2-l2a",
+          "id": "S2A_55HDA_20240302_0_L2A",
+          "declared_offset": -0.1,
+          "COG_offset": 0.0,
+          "raw_median_dn": 2088.0,
+          "offset_applied_flag": true
+        },
+        {
+          "collection": "sentinel-2-c1-l2a",
+          "id": "S2A_T55HDA_20240302T001110_L2A",
+          "declared_offset": -0.1,
+          "COG_offset": -0.1,
+          "raw_median_dn": 3088.0,
+          "offset_applied_flag": null
+        }
+      ],
+      "raw_c1_minus_older_archive_quantiles_dn_q25_q50_q75": [
+        1000.0,
+        1000.0,
+        1000.0
+      ]
+    },
+    {
+      "calibration_cell": "Australia 2024",
+      "scenes": [
+        {
+          "collection": "sentinel-2-l2a",
+          "id": "S2A_55HDA_20240312_0_L2A",
+          "declared_offset": -0.1,
+          "COG_offset": 0.0,
+          "raw_median_dn": 1320.0,
+          "offset_applied_flag": true
+        },
+        {
+          "collection": "sentinel-2-c1-l2a",
+          "id": "S2A_T55HDA_20240312T001110_L2A",
+          "declared_offset": -0.1,
+          "COG_offset": -0.1,
+          "raw_median_dn": 2320.0,
+          "offset_applied_flag": null
+        }
+      ],
+      "raw_c1_minus_older_archive_quantiles_dn_q25_q50_q75": [
+        1000.0,
+        1000.0,
+        1000.0
+      ]
+    },
+    {
+      "calibration_cell": "Europe 2018",
+      "scenes": [
+        {
+          "collection": "sentinel-2-l2a",
+          "id": "S2B_31TDN_20180903_1_L2A",
+          "declared_offset": -0.1,
+          "COG_offset": 0.0,
+          "raw_median_dn": 2674.0,
+          "offset_applied_flag": true
+        },
+        {
+          "collection": "sentinel-2-c1-l2a",
+          "id": "S2B_T31TDN_20180903T105654_L2A",
+          "declared_offset": -0.1,
+          "COG_offset": -0.1,
+          "raw_median_dn": 3674.0,
+          "offset_applied_flag": null
+        }
+      ],
+      "raw_c1_minus_older_archive_quantiles_dn_q25_q50_q75": [
+        1000.0,
+        1000.0,
+        1000.0
+      ]
+    }
+  ]
+}

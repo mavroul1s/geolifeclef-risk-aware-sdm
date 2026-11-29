@@ -1,16 +1,20 @@
 # GeoLifeCLEF Risk-Aware SDM
 
-MSc thesis research on plant-community prediction: when species-set predictions
-are reliable, which surveys a model should accept, and whether that selection
-preserves geographic and rare-species service. The project combines a
-GeoLifeCLEF 2025 competition pipeline with separate reliability studies using
-released SAGE models and NEON data.
+MSc thesis research on plant-community prediction from satellite imagery. The
+flagship is the GeoLifeCLEF 2025 neural encoder. The main study asks whether
+GeoLifeCLEF pretraining improves predictions in geographically held-out regions
+of AusPlots and NEON. The existing reliability studies use released SAGE models
+and NEON data to examine what incomplete field inventories can support.
 
-**Current status — 22 November 2026:** the strongest paper direction is
-taxonomic observability and verification in ecological model evaluation.
-Fixed-prediction replays show model-dependent F1 bias, and shared inventory
-completions clarify which model orderings survive missing labels. The competition
-pipeline and selective-reliability studies supply supporting thesis evidence.
+**Current status — 29 November 2026.** The field transfer comparison finished
+on Kaggle with 288 AusPlots and 500 NEON plots in independent held-out groups.
+GeoLifeCLEF pretraining improves mean sample-F1 by .00245 and .01438,
+respectively. Both simultaneous lower bounds are below zero, and the joint
+primary criterion fails. The verified source checkpoint scores .21789 on
+2,048 GeoLifeCLEF development surveys against .18404 for the frequency control.
+[Thesis goals and progress](docs/thesis_paper_status.md) ·
+[Target adaptation design](docs/geolifeclef_target_transfer_v1.md) ·
+[Primary assessment receipt](results/geolifeclef_transfer/target_assessment_v1.json).
 
 ## What we have achieved
 
@@ -35,7 +39,14 @@ simulator's positive-genus information narrows completion ranges by 64–66% at
 the moderate dose. These are **post-hoc, synthetic findings**; the constraints
 are not automatically valid for real NEON observations.
 
-## What we are doing now
+## GeoLifeCLEF transfer
+
+The field models share the Sentinel-2 inputs, architecture, fresh target
+classifier and training budget. The comparison changes the encoder's initial
+weights. Each cohort uses five geographically disjoint assessment folds.
+[Verified results and limitations](docs/thesis_paper_status.md#current-transfer-work).
+
+## Completed and pending reliability studies
 
 - **T5** reuses three verified model settings and three survey contributors
   within SAGE. At nominal 20% genus censoring, roughly 98% of eligible

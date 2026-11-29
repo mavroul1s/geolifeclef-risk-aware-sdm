@@ -1,0 +1,32 @@
+{
+  "created_utc": "2026-11-29T11:19:04.039304+00:00",
+  "status": "planned",
+  "assessment_species_outcomes_opened": false,
+  "policy_sha256": "6356a946d86fe6891e5d59337f8db26e43c20324011d3e9890e1f5f3b7f596ab",
+  "assessment_margin_sample_f1": 0.01,
+  "development_report_sha256": "e27fddf91f5231da63a78573703799af7d858ab25dce6b34fe86eb8d7fbef6bd",
+  "inventory_code_sha256": "f94b794de54cbc3bc8e2f8e467e28b2143de9cfeaea7a76e2696da49d5ffbaf3",
+  "frozen_assessment_input_sha256": "116f2be87cdee71b21f69b03a3e8f88b7b6316f78a762371f8e74842e00ab1ba",
+  "cohorts": {
+    "ausplots": {
+      "numbered_images": 291,
+      "geographic_groups": 81,
+      "concentration_effective_group_count": 48.52779369627507,
+      "largest_group_fraction": 0.058419243986254296,
+      "pilot_paired_f1_sd": 0.038963380853264104,
+      "pilot_nonnegative_icc": 0.0,
+      "planning_lower_bound_allowance_before_inventory_attrition": 0.00447678471947603,
+      "reference_allowance_at_minimum_balanced_plot_and_group_counts": 0.0054000490805822384
+    },
+    "neon": {
+      "numbered_images": 500,
+      "geographic_groups": 24,
+      "concentration_effective_group_count": 18.047935316199826,
+      "largest_group_fraction": 0.108,
+      "pilot_paired_f1_sd": 0.009385005022214248,
+      "pilot_nonnegative_icc": 0.5379265495305966,
+      "planning_lower_bound_allowance_before_inventory_attrition": 0.00322454840847862,
+      "reference_allowance_at_minimum_balanced_plot_and_group_counts": 0.00399368880267599
+    }
+  }
+}

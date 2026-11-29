@@ -1,0 +1,14 @@
+{
+  "tested_sites": 8,
+  "original_C1_status": {
+    "no_catalog_scenes": 5,
+    "read_failure": 3
+  },
+  "alternate_archive_status": {
+    "ready": 8
+  },
+  "rescued": 8,
+  "target_labels_read": false,
+  "acceptance_window": "All used pixels from acquisitions within 30 days",
+  "original_field_cache_receipt_all_results_sha256": "295e8b36d57dad5fd24a08d57a36debdb84c2098f4b15fdfd7259b9c54b55938"
+}

@@ -1,0 +1,20 @@
+{
+  "timestamp_utc": "2026-11-28T16:57:53.771669+00:00",
+  "locations_attempted_this_batch": 24,
+  "all_attempted_locations": 32,
+  "original_status_in_batch": {
+    "incomplete_pixels": 7,
+    "read_failure": 15,
+    "no_catalog_scenes": 2
+  },
+  "count_by_recovery_status": {
+    "ready": 25,
+    "image_read_failure": 3,
+    "incomplete_pixels": 3,
+    "catalog_read_failure": 1
+  },
+  "ready_locations": 25,
+  "target_labels_read": false,
+  "imagery_limit_days": 30,
+  "script_sha256": "fff97e3b5603bc04facb9121233ad1c0e72eb9cac9ee654d03db97041d920bbc"
+}

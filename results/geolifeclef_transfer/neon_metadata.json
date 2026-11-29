@@ -1,0 +1,95 @@
+{
+  "audit_utc": "2026-11-28T13:23:44.063468+00:00",
+  "cohort": "neon",
+  "source_pa_training_survey_count": 88987,
+  "candidate_min_distance_from_GLC_train_km": 4877.278,
+  "all_date_eligible": {
+    "visits": 4689,
+    "locations": 1503,
+    "stations": 47,
+    "cells_1km": 860,
+    "blocks_100km": 42
+  },
+  "record_quality": {
+    "visits": 1589,
+    "locations": 1101,
+    "stations": 47,
+    "cells_1km": 700,
+    "blocks_100km": 42
+  },
+  "record_quality_prior_field_groups": {
+    "visits": 410,
+    "locations": 368,
+    "stations": 16,
+    "cells_1km": 209,
+    "blocks_100km": 17
+  },
+  "all_metadata_candidates": {
+    "visits": 1179,
+    "locations": 733,
+    "stations": 31,
+    "cells_1km": 491,
+    "blocks_100km": 30
+  },
+  "earliest_metadata_candidate_per_plot_or_site": {
+    "visits": 733,
+    "locations": 733,
+    "stations": 31,
+    "cells_1km": 491,
+    "blocks_100km": 30
+  },
+  "eligible_locations_by_year": {
+    "2022": {
+      "visits": 492,
+      "locations": 461,
+      "stations": 24,
+      "cells_1km": 304,
+      "blocks_100km": 24
+    },
+    "2023": {
+      "visits": 145,
+      "locations": 145,
+      "stations": 7,
+      "cells_1km": 103,
+      "blocks_100km": 8
+    },
+    "2024": {
+      "visits": 542,
+      "locations": 533,
+      "stations": 24,
+      "cells_1km": 362,
+      "blocks_100km": 24
+    }
+  },
+  "species_outcome_fields_decoded": false,
+  "satellite_input_checked": false,
+  "private_audit_sha256": "d336139b874ee3f46a87c325d0658c7f39dc2a1c507cbe229cda3466c980b146",
+  "retrieval": {
+    "release": "RELEASE-2026",
+    "years": [
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "manifest_files": 565,
+    "total_manifest_bytes": 166824127,
+    "new_raw_transport_bytes": 106658900,
+    "previously_opened_stations_reserved": 16,
+    "raw_outcome_files_retained": false,
+    "metadata_projection": "Transported CSV bytes were projected to the metadata field allowlist before decoding values."
+  },
+  "inputs_sha256": {
+    "data/raw/GLC25_PA_metadata_train.csv": "9081dba275285b2aff7345ff1ace6540acffc9c040a54b651b192363da63b709",
+    "docs/geolifeclef_transfer_protocol.md": "4a93e9639ed27bd52f923188846ce9d969b53f00b797f07b29d55a55216a0434",
+    "scripts/audit_geolifeclef_transfer_cohorts.py": "53665dd4dea000d066ef474e55524720198f60c6aa812c599a1e959039c1eb58",
+    "data/geolifeclef_transfer/neon_manifest_2022.json": "c1307ed2fa218d0b88f6d760d1cc5ae19dd34d754b328277561ccbcf910d0ca4",
+    "data/neon_bridge/neon_2023_manifest.json": "53759e1e4f486589f985ac9735daac95c7bb9e78e16403ef5da024d74bfd6754",
+    "data/geolifeclef_transfer/neon_manifest_2024.json": "5808525ce5da7d4aad6fda2dfb0f974e25e6a1f0b06cd4b2195d6266a6a976f2",
+    "data/geolifeclef_transfer/neon_manifest_2025.json": "3154e08f3a7d5cf90eb9e6654828687c016e3c8431809272980d860ae8de7cb9",
+    "data/neon_confirmation_feasibility/plant_product.json": "722d1876cd0956dd756afacb27560ed5f14b2f60a4d68d6718d8c29d07d35167",
+    "configs/neon_metadata_projection.json": "988092275415eb27e1efc46ab5f11e298cff4edb7f227d74b12acb9597c810a2",
+    "results/neon_bridge/survey_metadata_retrieval.json": "eb53904cecdadb4e31bc0159e009d333e43a7f7fd4697b6e346e6042e7b146e6",
+    "data/confirmation_e4/selected_plots.csv": "a6650c8916b89adb7d1b404fdd56d1726e85269c27f0a84cda32af7567a1c5b4"
+  }
+}

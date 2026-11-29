@@ -1,0 +1,20 @@
+{
+  "cohort": "neon",
+  "timestamp_utc": "2026-11-28T16:34:52.596400+00:00",
+  "candidate_locations": 733,
+  "batch_locations": 36,
+  "status_counts": {
+    "ready": 50,
+    "incomplete_pixels": 10
+  },
+  "ready_locations": 50,
+  "target_labels_read": false,
+  "median_acquisition_lag_days": 4.0,
+  "locations_using_later_qualified_visit": 2,
+  "contract": {
+    "cohort": "neon",
+    "metadata_sha256": "d336139b874ee3f46a87c325d0658c7f39dc2a1c507cbe229cda3466c980b146",
+    "runner_sha256": "dc5424d34a64b2e12282a486ef66350d8ffb912d413fccc20870e5ccd612a131",
+    "location_order_helper_sha256": "332d2df21af8504fc1f81cf9eb37e31c6489f3a35eb77d25c8344fa5160590c8"
+  }
+}

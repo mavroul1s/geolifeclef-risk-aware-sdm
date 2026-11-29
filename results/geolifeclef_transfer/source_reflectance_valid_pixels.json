@@ -1,0 +1,17 @@
+{
+  "paired_locations": 8,
+  "source_with_nodata": 1,
+  "all_pixel_median_absolute_reflectance_difference_rgb_nir": [
+    0.01741017960011959,
+    0.01679016277194023,
+    0.014883758500218391,
+    0.07698505371809006
+  ],
+  "source_observed_pixels_only_median_absolute_difference_rgb_nir": [
+    0.017410166561603546,
+    0.016790170222520828,
+    0.014883756637573242,
+    0.07471011579036713
+  ],
+  "window_note": "Pixelwise diagnostic across separately centered native grids and an assumed seasonal window. Exact source acquisition dates are unavailable."
+}

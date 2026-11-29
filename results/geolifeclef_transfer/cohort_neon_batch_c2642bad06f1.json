@@ -1,0 +1,18 @@
+{
+  "timestamp_utc": "2026-11-28T16:09:07.107104+00:00",
+  "target_labels_read": false,
+  "cohort": "neon",
+  "batch_locations": 12,
+  "candidate_locations": 733,
+  "cached_locations": 12,
+  "ready_locations": 9,
+  "pending_or_retryable": 724,
+  "later_visit_chosen": 3,
+  "contract": {
+    "cohort": "neon",
+    "metadata_sha256": "d336139b874ee3f46a87c325d0658c7f39dc2a1c507cbe229cda3466c980b146",
+    "extractor_sha256": "23380e4dae454287c7d269285fae53b6668d1f9be89d859929a10064ce853b20",
+    "runner_sha256": "332d2df21af8504fc1f81cf9eb37e31c6489f3a35eb77d25c8344fa5160590c8",
+    "protocol_sha256": "4a93e9639ed27bd52f923188846ce9d969b53f00b797f07b29d55a55216a0434"
+  }
+}

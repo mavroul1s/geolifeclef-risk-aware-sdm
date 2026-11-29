@@ -1,0 +1,136 @@
+{
+  "final_split": false,
+  "species_outcomes_read": false,
+  "imagery_admission_applied": false,
+  "role": "Geographic feasibility on metadata candidates with five potential outer folds",
+  "candidate_visit_csv_sha256": {
+    "ausplots": "4fa5ebf47bf661e2f55cf1e4e7f13526f433f04ff324297425f2c6ce139229b0",
+    "neon": "d336139b874ee3f46a87c325d0658c7f39dc2a1c507cbe229cda3466c980b146"
+  },
+  "cohorts": {
+    "ausplots": {
+      "10": {
+        "independent_groups": 110,
+        "unique_locations": 422,
+        "locations_per_fold": [
+          85,
+          85,
+          84,
+          84,
+          84
+        ],
+        "groups_per_fold": [
+          21,
+          23,
+          22,
+          22,
+          22
+        ],
+        "largest_group": 29,
+        "minimum_interfold_km_on_all_candidate_visits": 10.881
+      },
+      "20": {
+        "independent_groups": 102,
+        "unique_locations": 422,
+        "locations_per_fold": [
+          85,
+          85,
+          84,
+          84,
+          84
+        ],
+        "groups_per_fold": [
+          19,
+          21,
+          20,
+          21,
+          21
+        ],
+        "largest_group": 29,
+        "minimum_interfold_km_on_all_candidate_visits": 21.07
+      },
+      "50": {
+        "independent_groups": 80,
+        "unique_locations": 422,
+        "locations_per_fold": [
+          85,
+          85,
+          84,
+          84,
+          84
+        ],
+        "groups_per_fold": [
+          11,
+          17,
+          18,
+          17,
+          17
+        ],
+        "largest_group": 61,
+        "minimum_interfold_km_on_all_candidate_visits": 56.479
+      }
+    },
+    "neon": {
+      "10": {
+        "independent_groups": 31,
+        "unique_locations": 733,
+        "locations_per_fold": [
+          147,
+          146,
+          144,
+          144,
+          152
+        ],
+        "groups_per_fold": [
+          6,
+          6,
+          6,
+          6,
+          7
+        ],
+        "largest_group": 33,
+        "minimum_interfold_km_on_all_candidate_visits": 22.69
+      },
+      "20": {
+        "independent_groups": 30,
+        "unique_locations": 733,
+        "locations_per_fold": [
+          147,
+          146,
+          144,
+          144,
+          152
+        ],
+        "groups_per_fold": [
+          5,
+          6,
+          6,
+          6,
+          7
+        ],
+        "largest_group": 65,
+        "minimum_interfold_km_on_all_candidate_visits": 22.69
+      },
+      "50": {
+        "independent_groups": 29,
+        "unique_locations": 733,
+        "locations_per_fold": [
+          146,
+          149,
+          146,
+          147,
+          145
+        ],
+        "groups_per_fold": [
+          5,
+          6,
+          6,
+          6,
+          6
+        ],
+        "largest_group": 65,
+        "minimum_interfold_km_on_all_candidate_visits": 50.301
+      }
+    }
+  }
+}

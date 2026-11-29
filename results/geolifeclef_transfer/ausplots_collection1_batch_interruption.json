@@ -1,0 +1,20 @@
+{
+  "timestamp_utc": "2026-11-28T16:54:22.079130+00:00",
+  "new_locations_requested": 96,
+  "finished_before_interruption": 60,
+  "new_status_counts": {
+    "ready": 12,
+    "no_catalog_scenes": 1,
+    "read_failure": 44,
+    "incomplete_pixels": 3
+  },
+  "all_primary_status_counts": {
+    "ready": 87,
+    "no_catalog_scenes": 8,
+    "read_failure": 52,
+    "incomplete_pixels": 9
+  },
+  "status": "interrupted_after_repeated_archive_read_errors",
+  "prior_and_successful_cache_entries_retained": true,
+  "target_labels_read": false
+}

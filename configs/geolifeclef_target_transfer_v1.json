@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "study": "geolifeclef_sentinel_transfer",
+  "cohorts": ["ausplots", "neon"],
+  "imagery": {
+    "bands": ["red", "green", "blue", "nir"],
+    "width_pixels": 64,
+    "pixel_metres": 10,
+    "maximum_contributing_scene_age_days": 30,
+    "normalization": "pinned_source_checkpoint"
+  },
+  "development": {
+    "folds": 4,
+    "seeds": [20261129, 20261130]
+  },
+  "assessment": {
+    "folds": 5,
+    "seeds": [20261129, 20261130, 20261201],
+    "minimum_assessed_plots": 200,
+    "minimum_assessed_groups": 12,
+    "minimum_paired_sample_f1_gain": 0.01
+  },
+  "inventory": {
+    "version": "confirmed_species_recorded_at_visit",
+    "minimum_species_per_plot": 1,
+    "minimum_adaptation_plot_occurrences_per_class": 3,
+    "minimum_adaptation_groups_per_class": 2
+  },
+  "fit": {
+    "epochs": 20,
+    "batch_size": 24,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.02,
+    "gradient_norm_limit": 2.0,
+    "maximum_minutes": 35
+  },
+  "bootstrap": {
+    "repetitions": 10000,
+    "seed": 20261129,
+    "per_cohort_lower_tail": 0.025
+  }
+}

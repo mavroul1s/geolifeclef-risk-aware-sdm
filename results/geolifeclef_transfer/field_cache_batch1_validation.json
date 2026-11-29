@@ -1,0 +1,30 @@
+{
+  "field_species_outcomes_read": false,
+  "assessment_status": "engineering only",
+  "validation": "shape, float16, finiteness, reflectance range, clear area, and SHA-256 for every stored chip",
+  "cohorts": {
+    "ausplots": {
+      "cohort_contract_sha256": "7a056917258095afb3804cde4e8d5b8dadb67e447db4b79289a94e1761fd58e8",
+      "cohort_batch_private_receipt_digest": "2e1b16bb1fe8302af3c8a9563630abb4b0363248c2f832d4c98408bd34d06cf6",
+      "status_counts": {
+        "ready": 12
+      },
+      "verified_chips": 12,
+      "median_acquisition_lag_days": 5.0,
+      "within_30_days": 11,
+      "later_qualified_visits_used": 1
+    },
+    "neon": {
+      "cohort_contract_sha256": "bb548fa5d934fdc08405a2a6ba741eb88f7aa9ccc9c76ce9c9656d35cc38da84",
+      "cohort_batch_private_receipt_digest": "d75f7d13f4fc888b05a6d61101411150301a7b47f6ae7aff592950597e6e1647",
+      "status_counts": {
+        "read_failure": 3,
+        "ready": 9
+      },
+      "verified_chips": 9,
+      "median_acquisition_lag_days": 16.0,
+      "within_30_days": 6,
+      "later_qualified_visits_used": 3
+    }
+  }
+}

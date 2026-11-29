@@ -1,0 +1,216 @@
+{
+  "audit_utc": "2026-11-28T13:19:34.025494+00:00",
+  "cohort": "ausplots",
+  "source_pa_training_survey_count": 88987,
+  "candidate_min_distance_from_GLC_train_km": 11420.702,
+  "all_date_eligible": {
+    "visits": 569,
+    "locations": 524,
+    "stations": 524,
+    "cells_1km": 495,
+    "blocks_100km": 127
+  },
+  "record_quality": {
+    "visits": 529,
+    "locations": 492,
+    "stations": 492,
+    "cells_1km": 467,
+    "blocks_100km": 126
+  },
+  "record_quality_prior_field_groups": {
+    "visits": 70,
+    "locations": 70,
+    "stations": 70,
+    "cells_1km": 66,
+    "blocks_100km": 25
+  },
+  "all_metadata_candidates": {
+    "visits": 459,
+    "locations": 422,
+    "stations": 422,
+    "cells_1km": 401,
+    "blocks_100km": 120
+  },
+  "earliest_metadata_candidate_per_plot_or_site": {
+    "visits": 422,
+    "locations": 422,
+    "stations": 422,
+    "cells_1km": 401,
+    "blocks_100km": 120
+  },
+  "eligible_locations_by_year": {
+    "2017": {
+      "visits": 1,
+      "locations": 1,
+      "stations": 1,
+      "cells_1km": 1,
+      "blocks_100km": 1
+    },
+    "2018": {
+      "visits": 126,
+      "locations": 126,
+      "stations": 126,
+      "cells_1km": 121,
+      "blocks_100km": 36
+    },
+    "2019": {
+      "visits": 82,
+      "locations": 82,
+      "stations": 82,
+      "cells_1km": 79,
+      "blocks_100km": 25
+    },
+    "2020": {
+      "visits": 57,
+      "locations": 57,
+      "stations": 57,
+      "cells_1km": 56,
+      "blocks_100km": 14
+    },
+    "2021": {
+      "visits": 126,
+      "locations": 126,
+      "stations": 126,
+      "cells_1km": 116,
+      "blocks_100km": 39
+    },
+    "2022": {
+      "visits": 26,
+      "locations": 26,
+      "stations": 26,
+      "cells_1km": 25,
+      "blocks_100km": 11
+    },
+    "2023": {
+      "visits": 23,
+      "locations": 23,
+      "stations": 23,
+      "cells_1km": 23,
+      "blocks_100km": 8
+    },
+    "2024": {
+      "visits": 18,
+      "locations": 18,
+      "stations": 18,
+      "cells_1km": 18,
+      "blocks_100km": 10
+    }
+  },
+  "species_outcome_fields_decoded": false,
+  "satellite_input_checked": false,
+  "private_audit_sha256": "4fa5ebf47bf661e2f55cf1e4e7f13526f433f04ff324297425f2c6ce139229b0",
+  "retrieval": {
+    "delivery": {
+      "site": {
+        "batches": 12,
+        "rows": 569,
+        "bytes": 55748,
+        "dates": [
+          "Sat, 28 Nov 2026 13:17:31 GMT",
+          "Sat, 28 Nov 2026 13:17:32 GMT",
+          "Sat, 28 Nov 2026 13:17:33 GMT"
+        ]
+      },
+      "veg_voucher": {
+        "batches": 12,
+        "rows": 32618,
+        "bytes": 5632866,
+        "dates": [
+          "Sat, 28 Nov 2026 13:17:34 GMT",
+          "Sat, 28 Nov 2026 13:17:36 GMT",
+          "Sat, 28 Nov 2026 13:17:37 GMT",
+          "Sat, 28 Nov 2026 13:17:39 GMT",
+          "Sat, 28 Nov 2026 13:17:40 GMT"
+        ]
+      },
+      "veg_pi": {
+        "batches": 114,
+        "rows": 706499,
+        "bytes": 92081432,
+        "dates": [
+          "Sat, 28 Nov 2026 13:17:43 GMT",
+          "Sat, 28 Nov 2026 13:17:48 GMT",
+          "Sat, 28 Nov 2026 13:17:52 GMT",
+          "Sat, 28 Nov 2026 13:17:53 GMT",
+          "Sat, 28 Nov 2026 13:17:54 GMT",
+          "Sat, 28 Nov 2026 13:17:56 GMT",
+          "Sat, 28 Nov 2026 13:17:57 GMT",
+          "Sat, 28 Nov 2026 13:17:59 GMT",
+          "Sat, 28 Nov 2026 13:18:00 GMT",
+          "Sat, 28 Nov 2026 13:18:01 GMT",
+          "Sat, 28 Nov 2026 13:18:04 GMT",
+          "Sat, 28 Nov 2026 13:18:05 GMT",
+          "Sat, 28 Nov 2026 13:18:07 GMT",
+          "Sat, 28 Nov 2026 13:18:09 GMT",
+          "Sat, 28 Nov 2026 13:18:10 GMT",
+          "Sat, 28 Nov 2026 13:18:12 GMT",
+          "Sat, 28 Nov 2026 13:18:13 GMT",
+          "Sat, 28 Nov 2026 13:18:17 GMT",
+          "Sat, 28 Nov 2026 13:18:18 GMT",
+          "Sat, 28 Nov 2026 13:18:20 GMT",
+          "Sat, 28 Nov 2026 13:18:22 GMT",
+          "Sat, 28 Nov 2026 13:18:23 GMT",
+          "Sat, 28 Nov 2026 13:18:26 GMT",
+          "Sat, 28 Nov 2026 13:18:27 GMT",
+          "Sat, 28 Nov 2026 13:18:30 GMT",
+          "Sat, 28 Nov 2026 13:18:33 GMT",
+          "Sat, 28 Nov 2026 13:18:34 GMT",
+          "Sat, 28 Nov 2026 13:18:36 GMT",
+          "Sat, 28 Nov 2026 13:18:37 GMT",
+          "Sat, 28 Nov 2026 13:18:38 GMT",
+          "Sat, 28 Nov 2026 13:18:39 GMT",
+          "Sat, 28 Nov 2026 13:18:41 GMT",
+          "Sat, 28 Nov 2026 13:18:42 GMT",
+          "Sat, 28 Nov 2026 13:18:45 GMT",
+          "Sat, 28 Nov 2026 13:18:46 GMT",
+          "Sat, 28 Nov 2026 13:18:49 GMT",
+          "Sat, 28 Nov 2026 13:18:53 GMT",
+          "Sat, 28 Nov 2026 13:18:54 GMT",
+          "Sat, 28 Nov 2026 13:18:57 GMT",
+          "Sat, 28 Nov 2026 13:18:58 GMT",
+          "Sat, 28 Nov 2026 13:19:01 GMT",
+          "Sat, 28 Nov 2026 13:19:02 GMT",
+          "Sat, 28 Nov 2026 13:19:05 GMT",
+          "Sat, 28 Nov 2026 13:19:09 GMT",
+          "Sat, 28 Nov 2026 13:19:12 GMT",
+          "Sat, 28 Nov 2026 13:19:13 GMT",
+          "Sat, 28 Nov 2026 13:19:16 GMT",
+          "Sat, 28 Nov 2026 13:19:19 GMT",
+          "Sat, 28 Nov 2026 13:19:20 GMT",
+          "Sat, 28 Nov 2026 13:19:21 GMT",
+          "Sat, 28 Nov 2026 13:19:22 GMT",
+          "Sat, 28 Nov 2026 13:19:24 GMT",
+          "Sat, 28 Nov 2026 13:19:26 GMT",
+          "Sat, 28 Nov 2026 13:19:27 GMT",
+          "Sat, 28 Nov 2026 13:19:28 GMT",
+          "Sat, 28 Nov 2026 13:19:29 GMT",
+          "Sat, 28 Nov 2026 13:19:31 GMT"
+        ]
+      }
+    },
+    "restored_record_totals": {
+      "point_records": 706499,
+      "voucher_rows": 32618,
+      "voucher_date_disagreements": 0,
+      "voucher_uncertain_true": 3409,
+      "voucher_uncertainty_missing": 923,
+      "voucher_uncertain_false": 28286,
+      "point_records_with_barcode": 434901,
+      "point_barcodes_distinct": 16514,
+      "point_barcodes_unlinked": 7,
+      "point_barcodes_ambiguous": 0,
+      "point_records_uniquely_linked": 434742,
+      "invalid_point_keys": 0,
+      "blank_voucher_barcodes": 0,
+      "duplicate_voucher_keys": 0
+    }
+  },
+  "inputs_sha256": {
+    "data/raw/GLC25_PA_metadata_train.csv": "9081dba275285b2aff7345ff1ace6540acffc9c040a54b651b192363da63b709",
+    "docs/geolifeclef_transfer_protocol.md": "4a93e9639ed27bd52f923188846ce9d969b53f00b797f07b29d55a55216a0434",
+    "scripts/audit_geolifeclef_transfer_cohorts.py": "7b3243256bb430659ac1ced6f7451ac1f8cc438da89299705687b503d343c55f",
+    "data/ausplots_metadata_audit/site_visits.json": "ed069320c84d28869651cdccf3360aa83f546f73b54593e018101b9dc3947f41",
+    "data/ausplots_metadata_audit/site_visits.headers": "b10eea59f27594b6b1b878e315f50cbade08484ecf7a2398bbc6086106030927",
+    "data/independent_data_audit/sage_eval_plot_metadata.csv": "27118ac038e31e5096c99ce2b5d9fb2ba4cdd2261a0e55fd1ed10a96074577a4"
+  }
+}

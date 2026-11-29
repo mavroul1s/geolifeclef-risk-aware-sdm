@@ -1,0 +1,36 @@
+{
+  "role": "development",
+  "assessment_outcomes_opened": false,
+  "cohorts": {
+    "ausplots": {
+      "selected_visits": 40,
+      "scorable_visits": 14,
+      "empty_confirmed_lists": 26,
+      "scorable_groups": 7,
+      "scorable_per_fold": {
+        "0": 3,
+        "1": 6,
+        "2": 3,
+        "3": 2
+      },
+      "confirmed_species": 304,
+      "confirmed_species_occurrences": 443,
+      "unresolved_records": 1901,
+      "visits_with_unresolved_records": 40,
+      "visits_with_broad_unknowns": 40,
+      "derived_arrays_sha256": "13cbc5f3ab27e382a684dbf34e205cfb8c5d1dfd3063965168cbdb34e67c00df",
+      "public_projection_pages": 2,
+      "projection_sha256": [
+        "c064703f05fd2c4fd337b0d31d28666e9a81f057a0287fd9b7023788cf1bcc0c",
+        "fddf10abb904e1e20bdf30dc8e7da9d05f3e841ad87f5bf18afa7ecc87996df0"
+      ],
+      "voucher_metadata_matches_frozen_screen": true
+    }
+  },
+  "inventory_policy_sha256": "6356a946d86fe6891e5d59337f8db26e43c20324011d3e9890e1f5f3b7f596ab",
+  "inventory_code_sha256": "130d476602169259f581c2e3c6d417f8f407d9e13edaab959d5fdd1587a9f8dd",
+  "frozen_input_sha256": "7032cd8514f22b68d5c55b64107cf47c9bdf7d3a1d96664a97c96797f8f62148",
+  "started_utc": "2026-11-29T11:02:53.367273+00:00",
+  "status": "failed",
+  "failure_kind": "HTTPError"
+}

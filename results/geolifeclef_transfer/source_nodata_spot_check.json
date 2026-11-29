@@ -1,0 +1,11 @@
+{
+  "engineering_sample": true,
+  "sampled_official_raw_tiffs": 13,
+  "any_nodata": 4,
+  "over_one_percent_nodata": 4,
+  "over_ten_percent_nodata": 4,
+  "maximum_any_band_nodata_pixel_fraction": 0.668212890625,
+  "median_any_band_nodata_pixel_fraction": 0.0,
+  "source_behavior": "v32 normalization clips negative nodata to zero",
+  "field_behavior": "preflight requires all pixels to pass SCL and all four bands to have nonzero raw values"
+}

@@ -1,0 +1,25 @@
+{
+  "kernel": "con1los/glc25-sentinel-transfer-scale-20261128",
+  "version": 1,
+  "status_at_submission_check": "running",
+  "profile": "scale",
+  "profile_parameters": {
+    "train_limit": 20000,
+    "development_limit": 2048,
+    "epoch_count": 8,
+    "read_workers": 16,
+    "wall_cap_minutes": 165
+  },
+  "source_read_equivalence_official_files": 13,
+  "private": true,
+  "target_data_uploaded": false,
+  "notebook_code_sha256": "4a7ee87fb3950efe8c02b74685cb44e871ef82224f87d8e142d1b71a977c62aa",
+  "files_sha256": {
+    "scripts/build_geolifeclef_transfer_source_job.py": "2894ce7b96880c1781e701d090ca419c5078bb1d06249434182a7b857cb0e04c",
+    "scripts/run_geolifeclef_transfer_source.py": "8c2e94b3062e48fb845de8094db21fa2ea542559383315f1b99f442f3801c995",
+    "src/geolifeclef/transfer_sentinel.py": "c43b55607bd07f292aa2c063cee225f8a0e148d79501b85f90a5188661b8649b",
+    "scripts/v27_notebook_core.py": "69a2d3952fa6324d9a05f4edb6fa7662388a198df89c407f7f034b94099f1dc0",
+    "scripts/v29_notebook_core.py": "bdb162dbc822622d34e9cdc0c4f9e91ee89fd7e11c33ad3113b4b6adccb5f3e1"
+  },
+  "local_package_timestamp_utc": "2026-11-28T16:16:12.238920+00:00"
+}

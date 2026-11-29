@@ -1,0 +1,75 @@
+{
+  "timestamp_utc": "2026-11-28T13:34:30.812813+00:00",
+  "cohorts": {
+    "ausplots": {
+      "attempted": 12,
+      "status_count": {
+        "ready": 10,
+        "incomplete_pixels": 2
+      },
+      "ready": 10,
+      "median_chip_quantiles_01_50_99_rgb_nir": [
+        [
+          0.0023038645973429083,
+          0.0,
+          0.0,
+          0.062488351576030256
+        ],
+        [
+          0.06011796463280916,
+          0.025404295360203832,
+          0.012777734082192183,
+          0.15041640028357506
+        ],
+        [
+          0.13424722570925957,
+          0.06574280811473728,
+          0.02656816695816815,
+          0.28042255714535724
+        ]
+      ],
+      "median_weighted_acquisition_age_days": 4.0
+    },
+    "neon": {
+      "attempted": 12,
+      "status_count": {
+        "ready": 9,
+        "incomplete_pixels": 3
+      },
+      "ready": 9,
+      "median_chip_quantiles_01_50_99_rgb_nir": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.11756452023983002
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.1715359389781952
+        ],
+        [
+          0.009941401798278095,
+          0.00580507505219431,
+          0.002197028289083392,
+          0.2925996854901314
+        ]
+      ],
+      "median_weighted_acquisition_age_days": 3.0469970703125
+    }
+  },
+  "engineering_sample": true,
+  "target_labels_read": false,
+  "collection": "sentinel-2-l2a",
+  "field_lookback_days": 120,
+  "source_query_uses_observation_year_only": false,
+  "max_scenes": 8,
+  "clear_pixel_fraction_required": 1.0,
+  "catalog_spatial_granularity": "Fixed one-degree cells. Exact plot matching and cropping are local.",
+  "catalog_temporal_granularity": "Full calendar months, split into fixed subranges only if paginated.",
+  "cog_contract": "10 m aligned RGB\u2013NIR, nearest SCL 4/5/6, declared scale/offset, bilinear 64 px",
+  "local_provenance_sha256": "e77bfa5503032c71e03835cc590163ccb5553da8e5dac29898b61078a4c1c465",
+  "script_sha256": "042ded78fce778beac3604cca4b7522423d594ec2852edd6e2a2f2fdac17b5ba"
+}

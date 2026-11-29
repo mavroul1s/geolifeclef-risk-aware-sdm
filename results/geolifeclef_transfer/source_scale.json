@@ -1,0 +1,187 @@
+{
+  "status": "passed",
+  "profile": "scale",
+  "parameters": {
+    "train_limit": 20000,
+    "development_limit": 2048,
+    "maximum_species": 5016,
+    "epochs": 8,
+    "maximum_minutes": 165,
+    "read_workers": 16
+  },
+  "finished_utc": "2026-11-28T18:44:53.155439+00:00",
+  "elapsed_seconds": 7696.510008257,
+  "gpu": "Tesla T4",
+  "torch": "2.11.0+cu130",
+  "source_species": 2778,
+  "model_parameters": 2419578,
+  "metadata_sha256": "9081dba275285b2aff7345ff1ace6540acffc9c040a54b651b192363da63b709",
+  "source_roles": {
+    "train": {
+      "rows": 20000,
+      "spatial_blocks": 220,
+      "survey_ids_sha256": "ee650f05504435924133e14867cf7638da63e6d6e7bfb47124e26115a9cdbce4"
+    },
+    "development": {
+      "rows": 2048,
+      "spatial_blocks": 18,
+      "survey_ids_sha256": "7fb23947bee176ced3053b380894455e1c315e6048b574a32368bccd99811aa2"
+    }
+  },
+  "source_tiff_formats": {
+    "train": [
+      {
+        "dtype": "int16",
+        "crs": "IGNF:ETRS89LAEA",
+        "band_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "nodata": "-1.0",
+        "native_shape": [
+          64,
+          64
+        ],
+        "native_resolution": [
+          10.0,
+          10.0
+        ],
+        "surveys": 20000
+      }
+    ],
+    "development": [
+      {
+        "dtype": "int16",
+        "crs": "IGNF:ETRS89LAEA",
+        "band_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "nodata": "-1.0",
+        "native_shape": [
+          64,
+          64
+        ],
+        "native_resolution": [
+          10.0,
+          10.0
+        ],
+        "surveys": 2048
+      }
+    ]
+  },
+  "image_loading_seconds": {
+    "train": 6898.522450863001,
+    "development": 699.8897408859993
+  },
+  "reflectance_mean_rgb_nir": [
+    0.06273616850376129,
+    0.06872837990522385,
+    0.04598982632160187,
+    0.2903881072998047
+  ],
+  "reflectance_std_rgb_nir": [
+    0.04511541128158569,
+    0.03874579071998596,
+    0.035415902733802795,
+    0.09793169051408768
+  ],
+  "reflectance_quantiles_01_50_99_rgb_nir": [
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.05389404296875,
+      0.0662841796875,
+      0.041290283203125,
+      0.305419921875
+    ],
+    [
+      0.144775390625,
+      0.128173828125,
+      0.1033935546875,
+      0.48681640625
+    ]
+  ],
+  "source_occurrence_coverage": {
+    "train": 0.9951491961613231,
+    "development": 0.9946854490155275
+  },
+  "training": {
+    "history": [
+      {
+        "epoch": 1,
+        "mean_loss": 0.17434587947130203,
+        "development_sample_f1": 0.18991462852520016,
+        "seconds": 14.608
+      },
+      {
+        "epoch": 2,
+        "mean_loss": 0.14165401681661605,
+        "development_sample_f1": 0.21411455168449756,
+        "seconds": 10.406
+      },
+      {
+        "epoch": 3,
+        "mean_loss": 0.13021944167613983,
+        "development_sample_f1": 0.24661333301709576,
+        "seconds": 10.329
+      },
+      {
+        "epoch": 4,
+        "mean_loss": 0.12228361227512359,
+        "development_sample_f1": 0.22704453648866543,
+        "seconds": 10.323
+      },
+      {
+        "epoch": 5,
+        "mean_loss": 0.11796344547271728,
+        "development_sample_f1": 0.22314496914117138,
+        "seconds": 10.357
+      },
+      {
+        "epoch": 6,
+        "mean_loss": 0.11356620855331422,
+        "development_sample_f1": 0.19397139711469744,
+        "seconds": 10.235
+      },
+      {
+        "epoch": 7,
+        "mean_loss": 0.11046875965595246,
+        "development_sample_f1": 0.19743225751889562,
+        "seconds": 10.894
+      },
+      {
+        "epoch": 8,
+        "mean_loss": 0.10752102642059326,
+        "development_sample_f1": 0.21789104384876679,
+        "seconds": 11.26
+      }
+    ],
+    "frequency_baseline_sample_f1": 0.18403634661265234,
+    "training_median_top_k": 14
+  },
+  "checkpoint_sha256": "8b56057ab9c32809d18b25f99ec2ab4968de78d1c0b94b9fe5b221c071afdb6d",
+  "checkpoint_bytes": 5420569,
+  "checkpoint_feature_reproduction_max_absolute_error": 0.0,
+  "private_reference_images": null,
+  "target_labels_read": false,
+  "competition_submission": false,
+  "validation": {
+    "kernel": "con1los/glc25-sentinel-transfer-scale-20261128",
+    "version": 1,
+    "notebook_code_sha256": "4a7ee87fb3950efe8c02b74685cb44e871ef82224f87d8e142d1b71a977c62aa",
+    "remote_report_sha256": "72d6d56689057c849b0f30cf80ec20bfdac7839141f8b2a0926e3b54bf9e3c14",
+    "source_metadata_rows": 88987,
+    "source_splits_reproduced": true,
+    "local_synthetic_encoder_activations_identical_across_two_target_heads": true,
+    "checkpoint_epoch": 8
+  }
+}

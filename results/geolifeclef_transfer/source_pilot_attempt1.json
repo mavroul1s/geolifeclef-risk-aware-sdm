@@ -1,0 +1,14 @@
+{
+  "kernel": "con1los/glc25-sentinel-transfer-pilot-20261128",
+  "kernel_version": 1,
+  "profile": "pilot",
+  "status": "error",
+  "notebook_seconds_at_failure": 19.731,
+  "cause": "The mounted Sentinel TIFF did not match the fixed 4 x 128 x 128 assertion.",
+  "outputs_exported": false,
+  "target_labels_read": false,
+  "competition_submission": false,
+  "private_log_sha256": "807fbdf90800008f33491999ba59d410476a449b6eef8ca60d5b1ef83efb1a6b",
+  "code_sha256": "bd905cdb04b0d0c47d0e9cb653681701bed285b598647035b5ab23e7ede25ab6",
+  "recovery": "Release the unsupported fixed width/height assertion. Reuse the v32 resize and record native dimensions."
+}

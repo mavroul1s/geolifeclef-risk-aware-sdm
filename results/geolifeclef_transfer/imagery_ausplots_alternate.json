@@ -1,0 +1,15 @@
+{
+  "cohort": "ausplots",
+  "n": 12,
+  "status_counts": {
+    "ready": 8,
+    "incomplete_pixels": 4
+  },
+  "ready": 8,
+  "median_acquisition_lag_days": 4.0,
+  "source": "Microsoft Planetary Computer Sentinel-2 L2A",
+  "maximum_lag_days": 30,
+  "target_labels_read": false,
+  "private_provenance_sha256": "ee8e145c8a60a2be689840b241534fbea97f8ae8a29a70d45c3486cba221abc2",
+  "script_sha256": "6420ce9c3b306cb4666f79aaeedbd8c143982bf88bd66e5b0c83d4a94349ce33"
+}

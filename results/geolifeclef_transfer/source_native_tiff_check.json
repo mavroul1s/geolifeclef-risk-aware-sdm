@@ -1,0 +1,119 @@
+{
+  "role": "Independent header check on three deterministic official training patches",
+  "files": [
+    {
+      "sha256": "31c9725ab9465c2b1b2f5dd41ea85b6f8519dde55263dabe874893e9be6382e5",
+      "dtype": "int16",
+      "size": [
+        4,
+        64,
+        64
+      ],
+      "CRS": "IGNF:ETRS89LAEA",
+      "resolution_m": [
+        10.0,
+        10.0
+      ],
+      "survey_offset_from_center_m": [
+        4.72,
+        1.88
+      ],
+      "median_reflectance_rgb_nir": [
+        0.05218505859375,
+        0.06378173828125,
+        0.0382080078125,
+        0.22637939453125
+      ],
+      "nodata": -1.0,
+      "COG_offsets": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "COG_scales": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "year": 2017
+    },
+    {
+      "sha256": "cdc0ef34ec99970d166b0759a1768a20ea09a14e10b91be8159735aa0ba3d2eb",
+      "dtype": "int16",
+      "size": [
+        4,
+        64,
+        64
+      ],
+      "CRS": "IGNF:ETRS89LAEA",
+      "resolution_m": [
+        10.0,
+        10.0
+      ],
+      "survey_offset_from_center_m": [
+        4.46,
+        2.72
+      ],
+      "median_reflectance_rgb_nir": [
+        0.09100341796875,
+        0.08740234375,
+        0.0609130859375,
+        0.2293701171875
+      ],
+      "nodata": -1.0,
+      "COG_offsets": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "COG_scales": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "year": 2020
+    },
+    {
+      "sha256": "b564081f61a869facf27c9f154969159f1012067498d7810ea7e458b99c24334",
+      "dtype": "int16",
+      "size": [
+        4,
+        64,
+        64
+      ],
+      "CRS": "IGNF:ETRS89LAEA",
+      "resolution_m": [
+        10.0,
+        10.0
+      ],
+      "survey_offset_from_center_m": [
+        0.97,
+        -2.46
+      ],
+      "median_reflectance_rgb_nir": [
+        0.060394287109375,
+        0.07000732421875,
+        0.0416412353515625,
+        0.3277587890625
+      ],
+      "nodata": -1.0,
+      "COG_offsets": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "COG_scales": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "year": 2018
+    }
+  ]
+}

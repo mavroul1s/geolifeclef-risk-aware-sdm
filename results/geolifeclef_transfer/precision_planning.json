@@ -1,0 +1,192 @@
+{
+  "target_results_used": false,
+  "kind": "Analytic precision scenarios using hypothetical variation and observed geographic sizes",
+  "interpretation": "Conditional planning only. Model fitting, missing labels, image screening and spatial dependence can change realized precision.",
+  "lower_bound_probability_per_dataset": 0.975,
+  "cohorts": {
+    "ausplots": {
+      "metadata_locations": 422,
+      "metadata_groups": 102,
+      "effective_groups_under_metadata_concentration": 53.32,
+      "maximum_group_locations": 29,
+      "scenarios": [
+        {
+          "support": "all_metadata_candidates_upper_bound",
+          "hypothetical_plot_difference_sd": 0.05,
+          "hypothetical_within_group_ICC": 0.0,
+          "normal_approximation_interval_allowance": 0.00477,
+          "approximate_gain_for_80_percent_per_dataset_power": 0.00682
+        },
+        {
+          "support": "all_metadata_candidates_upper_bound",
+          "hypothetical_plot_difference_sd": 0.05,
+          "hypothetical_within_group_ICC": 0.05,
+          "normal_approximation_interval_allowance": 0.00553,
+          "approximate_gain_for_80_percent_per_dataset_power": 0.00791
+        },
+        {
+          "support": "all_metadata_candidates_upper_bound",
+          "hypothetical_plot_difference_sd": 0.05,
+          "hypothetical_within_group_ICC": 0.15,
+          "normal_approximation_interval_allowance": 0.00681,
+          "approximate_gain_for_80_percent_per_dataset_power": 0.00973
+        },
+        {
+          "support": "all_metadata_candidates_upper_bound",
+          "hypothetical_plot_difference_sd": 0.1,
+          "hypothetical_within_group_ICC": 0.0,
+          "normal_approximation_interval_allowance": 0.00954,
+          "approximate_gain_for_80_percent_per_dataset_power": 0.01364
+        },
+        {
+          "support": "all_metadata_candidates_upper_bound",
+          "hypothetical_plot_difference_sd": 0.1,
+          "hypothetical_within_group_ICC": 0.05,
+          "normal_approximation_interval_allowance": 0.01107,
+          "approximate_gain_for_80_percent_per_dataset_power": 0.01582
+        },
+        {
+          "support": "all_metadata_candidates_upper_bound",
+          "hypothetical_plot_difference_sd": 0.1,
+          "hypothetical_within_group_ICC": 0.15,
+          "normal_approximation_interval_allowance": 0.01362,
+          "approximate_gain_for_80_percent_per_dataset_power": 0.01947
+        },
+        {
+          "support": "planning_floor_200_over_12_balanced_groups",
+          "hypothetical_plot_difference_sd": 0.05,
+          "hypothetical_within_group_ICC": 0.0,
+          "normal_approximation_interval_allowance": 0.00693,
+          "approximate_gain_for_80_percent_per_dataset_power": 0.00991
+        },
+        {
+          "support": "planning_floor_200_over_12_balanced_groups",
+          "hypothetical_plot_difference_sd": 0.05,
+          "hypothetical_within_group_ICC": 0.05,
+          "normal_approximation_interval_allowance": 0.00926,
+          "approximate_gain_for_80_percent_per_dataset_power": 0.01323
+        },
+        {
+          "support": "planning_floor_200_over_12_balanced_groups",
+          "hypothetical_plot_difference_sd": 0.05,
+          "hypothetical_within_group_ICC": 0.15,
+          "normal_approximation_interval_allowance": 0.01269,
+          "approximate_gain_for_80_percent_per_dataset_power": 0.01813
+        },
+        {
+          "support": "planning_floor_200_over_12_balanced_groups",
+          "hypothetical_plot_difference_sd": 0.1,
+          "hypothetical_within_group_ICC": 0.0,
+          "normal_approximation_interval_allowance": 0.01386,
+          "approximate_gain_for_80_percent_per_dataset_power": 0.01981
+        },
+        {
+          "support": "planning_floor_200_over_12_balanced_groups",
+          "hypothetical_plot_difference_sd": 0.1,
+          "hypothetical_within_group_ICC": 0.05,
+          "normal_approximation_interval_allowance": 0.01851,
+          "approximate_gain_for_80_percent_per_dataset_power": 0.02646
+        },
+        {
+          "support": "planning_floor_200_over_12_balanced_groups",
+          "hypothetical_plot_difference_sd": 0.1,
+          "hypothetical_within_group_ICC": 0.15,
+          "normal_approximation_interval_allowance": 0.02537,
+          "approximate_gain_for_80_percent_per_dataset_power": 0.03627
+        }
+      ]
+    },
+    "neon": {
+      "metadata_locations": 733,
+      "metadata_groups": 30,
+      "effective_groups_under_metadata_concentration": 24.96,
+      "maximum_group_locations": 65,
+      "scenarios": [
+        {
+          "support": "all_metadata_candidates_upper_bound",
+          "hypothetical_plot_difference_sd": 0.05,
+          "hypothetical_within_group_ICC": 0.0,
+          "normal_approximation_interval_allowance": 0.00362,
+          "approximate_gain_for_80_percent_per_dataset_power": 0.00517
+        },
+        {
+          "support": "all_metadata_candidates_upper_bound",
+          "hypothetical_plot_difference_sd": 0.05,
+          "hypothetical_within_group_ICC": 0.05,
+          "normal_approximation_interval_allowance": 0.00563,
+          "approximate_gain_for_80_percent_per_dataset_power": 0.00805
+        },
+        {
+          "support": "all_metadata_candidates_upper_bound",
+          "hypothetical_plot_difference_sd": 0.05,
+          "hypothetical_within_group_ICC": 0.15,
+          "normal_approximation_interval_allowance": 0.0083,
+          "approximate_gain_for_80_percent_per_dataset_power": 0.01186
+        },
+        {
+          "support": "all_metadata_candidates_upper_bound",
+          "hypothetical_plot_difference_sd": 0.1,
+          "hypothetical_within_group_ICC": 0.0,
+          "normal_approximation_interval_allowance": 0.00724,
+          "approximate_gain_for_80_percent_per_dataset_power": 0.01035
+        },
+        {
+          "support": "all_metadata_candidates_upper_bound",
+          "hypothetical_plot_difference_sd": 0.1,
+          "hypothetical_within_group_ICC": 0.05,
+          "normal_approximation_interval_allowance": 0.01126,
+          "approximate_gain_for_80_percent_per_dataset_power": 0.01609
+        },
+        {
+          "support": "all_metadata_candidates_upper_bound",
+          "hypothetical_plot_difference_sd": 0.1,
+          "hypothetical_within_group_ICC": 0.15,
+          "normal_approximation_interval_allowance": 0.0166,
+          "approximate_gain_for_80_percent_per_dataset_power": 0.02372
+        },
+        {
+          "support": "planning_floor_200_over_12_balanced_groups",
+          "hypothetical_plot_difference_sd": 0.05,
+          "hypothetical_within_group_ICC": 0.0,
+          "normal_approximation_interval_allowance": 0.00693,
+          "approximate_gain_for_80_percent_per_dataset_power": 0.00991
+        },
+        {
+          "support": "planning_floor_200_over_12_balanced_groups",
+          "hypothetical_plot_difference_sd": 0.05,
+          "hypothetical_within_group_ICC": 0.05,
+          "normal_approximation_interval_allowance": 0.00926,
+          "approximate_gain_for_80_percent_per_dataset_power": 0.01323
+        },
+        {
+          "support": "planning_floor_200_over_12_balanced_groups",
+          "hypothetical_plot_difference_sd": 0.05,
+          "hypothetical_within_group_ICC": 0.15,
+          "normal_approximation_interval_allowance": 0.01269,
+          "approximate_gain_for_80_percent_per_dataset_power": 0.01813
+        },
+        {
+          "support": "planning_floor_200_over_12_balanced_groups",
+          "hypothetical_plot_difference_sd": 0.1,
+          "hypothetical_within_group_ICC": 0.0,
+          "normal_approximation_interval_allowance": 0.01386,
+          "approximate_gain_for_80_percent_per_dataset_power": 0.01981
+        },
+        {
+          "support": "planning_floor_200_over_12_balanced_groups",
+          "hypothetical_plot_difference_sd": 0.1,
+          "hypothetical_within_group_ICC": 0.05,
+          "normal_approximation_interval_allowance": 0.01851,
+          "approximate_gain_for_80_percent_per_dataset_power": 0.02646
+        },
+        {
+          "support": "planning_floor_200_over_12_balanced_groups",
+          "hypothetical_plot_difference_sd": 0.1,
+          "hypothetical_within_group_ICC": 0.15,
+          "normal_approximation_interval_allowance": 0.02537,
+          "approximate_gain_for_80_percent_per_dataset_power": 0.03627
+        }
+      ]
+    }
+  }
+}

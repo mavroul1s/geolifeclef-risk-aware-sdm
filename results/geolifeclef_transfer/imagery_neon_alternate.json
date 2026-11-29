@@ -1,0 +1,14 @@
+{
+  "n": 12,
+  "status_counts": {
+    "ready": 9,
+    "incomplete_pixels": 3
+  },
+  "ready": 9,
+  "median_acquisition_lag_days": 3.0,
+  "source": "Microsoft Planetary Computer Sentinel-2 L2A",
+  "maximum_lag_days": 30,
+  "target_labels_read": false,
+  "private_provenance_sha256": "5084e3e9ab1ef62d5adeb294938a3c53f1e8284ce837a9bfd16401885b19139e",
+  "script_sha256": "6f6ad2c29dce42fd2ed0813d1bcc3c5255196554844fe924d31cc38dc391499f"
+}

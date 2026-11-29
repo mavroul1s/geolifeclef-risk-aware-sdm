@@ -1,0 +1,15 @@
+{
+  "source": "NEON RELEASE-2026 plant presence and cover variable dictionary",
+  "name": "NEON.D16.ABBY.DP1.10058.001.variables.20251206T172027Z.csv",
+  "dictionary_MD5": "8607736627782bee60dc7a164df0431f",
+  "species_records_requested": false,
+  "confirmed_columns": [
+    "boutNumber",
+    "dataQF",
+    "divDataType",
+    "identificationQualifier",
+    "plotID",
+    "targetTaxaPresent",
+    "taxonID"
+  ]
+}

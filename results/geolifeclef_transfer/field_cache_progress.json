@@ -1,0 +1,37 @@
+{
+  "through_utc": "2026-11-28T16:35:32.031782+00:00",
+  "target_species_outcomes_read": false,
+  "stage": "Metadata and image feasibility. Chronological and species admission still under review.",
+  "cohorts": {
+    "ausplots": {
+      "metadata_candidates": 422,
+      "checked_locations": 96,
+      "ready_locations": 75,
+      "median_acquisition_lag_days": 4.0,
+      "all_used_scenes_within_30_days": 68,
+      "provisional_20km_groups_on_ready_locations": 74,
+      "provisional_20km_groups_on_30_day_locations": 67,
+      "status_counts": {
+        "ready": 75,
+        "no_catalog_scenes": 7,
+        "read_failure": 8,
+        "incomplete_pixels": 6
+      },
+      "private_records_sha256": "d7586842e06ea83e26169c2ed428b61280808f25773ee16107a8403a8ed8be16"
+    },
+    "neon": {
+      "metadata_candidates": 733,
+      "checked_locations": 60,
+      "ready_locations": 50,
+      "median_acquisition_lag_days": 4.0,
+      "all_used_scenes_within_30_days": 50,
+      "provisional_20km_groups_on_ready_locations": 27,
+      "provisional_20km_groups_on_30_day_locations": 27,
+      "status_counts": {
+        "ready": 50,
+        "incomplete_pixels": 10
+      },
+      "private_records_sha256": "a56c5d827e5f82c9e0239ef4551179257e66d63741b5e27477ab5e81ead9506f"
+    }
+  }
+}

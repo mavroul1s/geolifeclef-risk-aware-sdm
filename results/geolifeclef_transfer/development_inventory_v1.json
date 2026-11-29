@@ -1,0 +1,68 @@
+{
+  "role": "development",
+  "assessment_outcomes_opened": false,
+  "cohorts": {
+    "ausplots": {
+      "selected_visits": 40,
+      "scorable_visits": 40,
+      "empty_confirmed_lists": 0,
+      "scorable_groups": 18,
+      "scorable_per_fold": {
+        "0": 10,
+        "1": 10,
+        "2": 10,
+        "3": 10
+      },
+      "confirmed_species": 753,
+      "confirmed_species_occurrences": 1559,
+      "unresolved_records": 734,
+      "visits_with_unresolved_records": 40,
+      "visits_with_broad_unknowns": 40,
+      "derived_arrays_sha256": "446c03f69ef8a4a835c37bfdd768c636c9dc8b374e7f1f7e3e91bdde1307632b",
+      "public_projection_pages": 2,
+      "projection_sha256": [
+        "ac25c75937ee191ca3bd812fbf3812bfcfa2047ff1e1c6663ae1cb582196c1ff",
+        "b5163f5490ddc15baa96bf749a6306ac750d61e022b9bb07a8525349f08226a1"
+      ],
+      "voucher_metadata_matches_frozen_screen": true,
+      "apc_reference_sha256": "1b62c05860ab5f74b06609f1a2348239d51eb661a14cb038e5efb133608bc044",
+      "apc_exact_aliases": 107553,
+      "visits_with_tern_standardized_species": 14,
+      "resolved_vouchers_by_method": {
+        "tern_standardized": 481,
+        "exact_apc_herbarium": 1167
+      }
+    },
+    "neon": {
+      "selected_visits": 37,
+      "scorable_visits": 37,
+      "empty_confirmed_lists": 0,
+      "scorable_groups": 16,
+      "scorable_per_fold": {
+        "0": 10,
+        "1": 9,
+        "2": 9,
+        "3": 9
+      },
+      "confirmed_species": 968,
+      "confirmed_species_occurrences": 1817,
+      "unresolved_records": 1141,
+      "visits_with_unresolved_records": 37,
+      "visits_with_broad_unknowns": 34,
+      "derived_arrays_sha256": "f5436bc5fbeb0aa72b9ae0619db933ca449cd0bf2248b5c6b4b6f80c597c59cc",
+      "public_files_md5_verified": 50,
+      "raw_files_retained": false,
+      "refreshed_links_match_pinned_release": true,
+      "files_with_record_quality_column": 0,
+      "private_file_manifest_sha256_by_year": {
+        "2023": "53759e1e4f486589f985ac9735daac95c7bb9e78e16403ef5da024d74bfd6754"
+      },
+      "neon_nested_plot_checks_reproduced": true
+    }
+  },
+  "inventory_policy_sha256": "6356a946d86fe6891e5d59337f8db26e43c20324011d3e9890e1f5f3b7f596ab",
+  "inventory_code_sha256": "f94b794de54cbc3bc8e2f8e467e28b2143de9cfeaea7a76e2696da49d5ffbaf3",
+  "frozen_input_sha256": "7032cd8514f22b68d5c55b64107cf47c9bdf7d3a1d96664a97c96797f8f62148",
+  "started_utc": "2026-11-29T11:10:07.789168+00:00",
+  "status": "passed"
+}

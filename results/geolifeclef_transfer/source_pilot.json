@@ -1,0 +1,145 @@
+{
+  "status": "passed",
+  "profile": "pilot",
+  "parameters": {
+    "train_limit": 2048,
+    "development_limit": 384,
+    "maximum_species": 512,
+    "epochs": 2,
+    "maximum_minutes": 22
+  },
+  "finished_utc": "2026-11-28T16:13:19.612021+00:00",
+  "elapsed_seconds": 860.1658040380001,
+  "gpu": "Tesla T4",
+  "torch": "2.11.0+cu130",
+  "source_species": 512,
+  "model_parameters": 1547168,
+  "metadata_sha256": "9081dba275285b2aff7345ff1ace6540acffc9c040a54b651b192363da63b709",
+  "source_roles": {
+    "train": {
+      "rows": 2048,
+      "spatial_blocks": 151,
+      "survey_ids_sha256": "549bd6a7b7d2d255b0a7484c925116ae1f224928cc5dac093e69d7c0631c1ad1"
+    },
+    "development": {
+      "rows": 384,
+      "spatial_blocks": 12,
+      "survey_ids_sha256": "ef3a15292c040b6029edcfd5ef961e080a299e41f4a60ae17eff4125f7bbc273"
+    }
+  },
+  "source_tiff_formats": {
+    "train": [
+      {
+        "dtype": "int16",
+        "crs": "IGNF:ETRS89LAEA",
+        "band_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "nodata": "-1.0",
+        "native_shape": [
+          64,
+          64
+        ],
+        "native_resolution": [
+          10.0,
+          10.0
+        ],
+        "surveys": 2048
+      }
+    ],
+    "development": [
+      {
+        "dtype": "int16",
+        "crs": "IGNF:ETRS89LAEA",
+        "band_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "nodata": "-1.0",
+        "native_shape": [
+          64,
+          64
+        ],
+        "native_resolution": [
+          10.0,
+          10.0
+        ],
+        "surveys": 384
+      }
+    ]
+  },
+  "reflectance_mean_rgb_nir": [
+    0.06198280304670334,
+    0.06795806437730789,
+    0.04544733092188835,
+    0.2884131073951721
+  ],
+  "reflectance_std_rgb_nir": [
+    0.044749632477760315,
+    0.03831811994314194,
+    0.034661389887332916,
+    0.09844735264778137
+  ],
+  "reflectance_quantiles_01_50_99_rgb_nir": [
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.055511474609375,
+      0.065185546875,
+      0.04168701171875,
+      0.28759765625
+    ],
+    [
+      0.20429321289062585,
+      0.1751708984375,
+      0.1435546875,
+      0.474853515625
+    ]
+  ],
+  "source_occurrence_coverage": {
+    "train": 0.8602601635831346,
+    "development": 0.9397739314729777
+  },
+  "training": {
+    "history": [
+      {
+        "epoch": 1,
+        "mean_loss": 0.48327883146703243,
+        "development_sample_f1": 0.1875587030687708,
+        "seconds": 11.474
+      },
+      {
+        "epoch": 2,
+        "mean_loss": 0.41291298088617623,
+        "development_sample_f1": 0.19608242545406096,
+        "seconds": 1.036
+      }
+    ],
+    "frequency_baseline_sample_f1": 0.1820135288450296,
+    "training_median_top_k": 13
+  },
+  "checkpoint_sha256": "5bcdd3b6b7a2aaa6488d1018750f073bbb272422b9fca9712095f407572d8ac5",
+  "checkpoint_bytes": 5420569,
+  "checkpoint_feature_reproduction_max_absolute_error": 0.0,
+  "private_reference_images": {
+    "count": 12,
+    "sha256": "352432c9441dafe62837bc64c03e6ebd5c01527f8595a22944aa0ad461fa2dc5"
+  },
+  "target_labels_read": false,
+  "competition_submission": false,
+  "kernel": "con1los/glc25-sentinel-transfer-pilot-20261128",
+  "kernel_version": 2,
+  "notebook_code_sha256": "cef7a3fd38c8a3bf94ed7d31a299a2d5bcbde9c6a3946a3ac6db3d42f8707807",
+  "local_target_head_smoke_verified": true,
+  "local_target_head_species_for_software_check": 7,
+  "local_checkpoint_and_source_signatures_verified": true
+}

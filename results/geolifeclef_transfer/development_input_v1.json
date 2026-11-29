@@ -1,0 +1,63 @@
+{
+  "snapshot_utc": "2026-11-29T11:02:33.605532+00:00",
+  "role": "development",
+  "species_outcome_fields_decoded": false,
+  "geographic_buffer_km": 20,
+  "maximum_contributing_scene_age_days": 30,
+  "cohorts": {
+    "ausplots": {
+      "candidate_locations": 48,
+      "ready_locations": 40,
+      "candidate_metadata_sha256": "4fa5ebf47bf661e2f55cf1e4e7f13526f433f04ff324297425f2c6ce139229b0",
+      "label_outcomes_opened": false,
+      "independent_groups": 18,
+      "groups_per_fold": [
+        4,
+        4,
+        5,
+        5
+      ],
+      "locations_per_fold": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "minimum_between_folds_km": 61.04658326807161,
+      "minimum_source_distance_km": 12304.060317045827,
+      "image_provider_counts": {
+        "planetary_computer": 40
+      },
+      "median_pixel_mean_lag_days": 4.0,
+      "private_input_manifest_sha256": "19398be85191632fa83006a23786e34fbf0c70e1a963e75db5e567857bfab09a"
+    },
+    "neon": {
+      "candidate_locations": 48,
+      "ready_locations": 37,
+      "candidate_metadata_sha256": "d336139b874ee3f46a87c325d0658c7f39dc2a1c507cbe229cda3466c980b146",
+      "label_outcomes_opened": false,
+      "independent_groups": 16,
+      "groups_per_fold": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "locations_per_fold": [
+        10,
+        9,
+        9,
+        9
+      ],
+      "minimum_between_folds_km": 63.20780525746944,
+      "minimum_source_distance_km": 4718.829186547673,
+      "image_provider_counts": {
+        "planetary_computer": 37
+      },
+      "median_pixel_mean_lag_days": 4.525390625,
+      "private_input_manifest_sha256": "e999e0459f41510be6bed7559be24bb3e499cd7a6c519d74f8d791bdf0bc64cf"
+    }
+  },
+  "planner_sha256": "ce7635f330b4ec5fc1413738aa0d18a26dd7c8318280cd6520bdea2cf30d1f48",
+  "target_policy_sha256": "6356a946d86fe6891e5d59337f8db26e43c20324011d3e9890e1f5f3b7f596ab"
+}

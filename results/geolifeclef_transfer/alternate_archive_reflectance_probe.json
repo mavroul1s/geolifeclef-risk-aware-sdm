@@ -1,0 +1,42 @@
+{
+  "role": "Public calibration points unrelated to field sites",
+  "coincident_acquisition_pairs": [
+    {
+      "calibration_cell": "North America",
+      "C1_item": "S2B_T15TVK_20230613T171436_L2A",
+      "alternate_item": "S2B_MSIL2A_20230613T170859_R112_T15TVK_20240928T175109",
+      "mean_absolute_reflectance_difference": [
+        0.0009162109345197678,
+        0.0008170410292223096,
+        0.0006451904773712158,
+        0.00375632313080132
+      ],
+      "status": "ready"
+    },
+    {
+      "calibration_cell": "North America",
+      "C1_item": "S2A_T15TVK_20230615T170109_L2A",
+      "alternate_item": "S2A_MSIL2A_20230615T165901_R069_T15TVK_20240913T161323",
+      "mean_absolute_reflectance_difference": [
+        0.004804125986993313,
+        0.004238428082317114,
+        0.00877412036061287,
+        0.021464645862579346
+      ],
+      "status": "ready"
+    },
+    {
+      "calibration_cell": "Australia",
+      "C1_item": "S2A_T55HDA_20240312T001110_L2A",
+      "alternate_item": "S2A_MSIL2A_20240312T001111_R073_T55HDA_20240313T151857",
+      "mean_absolute_reflectance_difference": [
+        0.0014654299011453986,
+        0.0010154054034501314,
+        0.0007537595229223371,
+        0.0018903075251728296
+      ],
+      "status": "ready"
+    }
+  ],
+  "past_04_00_alternate_rule": "mask DN zero, subtract 1,000 and divide by 10,000"
+}

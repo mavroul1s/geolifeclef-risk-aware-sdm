@@ -1,0 +1,66 @@
+{
+  "timestamp_utc": "2026-11-28T16:06:32.252606+00:00",
+  "cohorts": {
+    "source": {
+      "attempted": 3,
+      "status_count": {
+        "no_catalog_scenes": 1,
+        "ready": 1,
+        "read_failure": 1
+      },
+      "ready": 1,
+      "median_chip_quantiles_01_50_99_rgb_nir": [
+        [
+          0.01839499846100807,
+          0.028799988329410553,
+          0.016499996185302734,
+          0.18127998560667039
+        ],
+        [
+          0.051600001752376556,
+          0.06449999660253525,
+          0.03699999302625656,
+          0.3027999997138977
+        ],
+        [
+          0.14162998348474515,
+          0.14901998937129982,
+          0.12783998847007766,
+          0.4615999758243561
+        ]
+      ],
+      "median_zero_pixel_fraction_rgb_nir": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "median_weighted_acquisition_age_days": 5.0,
+      "median_band_mean_absolute_error": [
+        0.01878363825380802,
+        0.011698656715452671,
+        0.011131325736641884,
+        0.04720715433359146
+      ],
+      "median_band_mean_offset": [
+        -0.007614179980009794,
+        -0.003976762294769287,
+        -0.00314084580168128,
+        -0.01749439351260662
+      ]
+    }
+  },
+  "engineering_sample": true,
+  "target_labels_read": false,
+  "collection": "sentinel-2-c1-l2a",
+  "field_lookback_days": 120,
+  "source_query_uses_observation_year_only": true,
+  "source_QA_cutoff_mm_dd": "08-31",
+  "max_scenes": 8,
+  "clear_pixel_fraction_required": 1.0,
+  "catalog_spatial_granularity": "Fixed one-degree cells. Exact plot matching and cropping are local.",
+  "catalog_temporal_granularity": "Full calendar months, split into fixed subranges only if paginated.",
+  "cog_contract": "Native 64 \u00d7 64 at 10 m, aligned RGB\u2013NIR, nearest SCL 4/5/6, catalog and COG scale/offset agreement",
+  "local_provenance_sha256": "68710d7d26f4f92fa483f0bb91ba0bdbae1e7875722af832734a86c8c005e4d7",
+  "script_sha256": "23380e4dae454287c7d269285fae53b6668d1f9be89d859929a10064ce853b20"
+}

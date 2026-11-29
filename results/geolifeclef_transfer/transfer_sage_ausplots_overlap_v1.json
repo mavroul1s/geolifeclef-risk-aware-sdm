@@ -1,0 +1,22 @@
+{
+  "status": "checked",
+  "sage_visits_in_strict_metadata_screen": 103,
+  "sage_sites_in_earliest_metadata_screen": 87,
+  "sage_training_overlap_metadata_sha256": "240805467fcd23b59fce84b565060dfafbd513e0b79160b2dc6b67bf3620609c",
+  "checks_by_transfer_role": {
+    "development": {
+      "exact_match_to_earliest_screened_sage_visit": 0,
+      "sage_candidate_sites_with_a_decoded_transfer_visit": 0,
+      "exact_match_to_any_strict_sage_visit": 0,
+      "transfer_input_sha256": "19398be85191632fa83006a23786e34fbf0c70e1a963e75db5e567857bfab09a"
+    },
+    "assessment": {
+      "exact_match_to_earliest_screened_sage_visit": 53,
+      "sage_candidate_sites_with_a_decoded_transfer_visit": 64,
+      "exact_match_to_any_strict_sage_visit": 64,
+      "transfer_input_sha256": "af72f6fe08225b2041414d7224b779dd22f117a2ab416ebc28721d1ecdf37665"
+    }
+  },
+  "new_species_rows_requested": false,
+  "sage_scores_computed": false
+}

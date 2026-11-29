@@ -1,0 +1,90 @@
+{
+  "timestamp_utc": "2026-11-28T16:07:04.084008+00:00",
+  "cohorts": {
+    "ausplots": {
+      "attempted": 12,
+      "status_count": {
+        "ready": 11,
+        "incomplete_pixels": 1
+      },
+      "ready": 11,
+      "median_chip_quantiles_01_50_99_rgb_nir": [
+        [
+          0.07199498936533928,
+          0.055199988186359406,
+          0.03679998964071274,
+          0.16260001063346863
+        ],
+        [
+          0.10699998587369919,
+          0.07530000060796738,
+          0.04800000041723251,
+          0.21559998393058777
+        ],
+        [
+          0.204640005528927,
+          0.11600998938083652,
+          0.07530000060796738,
+          0.28939998149871826
+        ]
+      ],
+      "median_zero_pixel_fraction_rgb_nir": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "median_weighted_acquisition_age_days": 4.0
+    },
+    "neon": {
+      "attempted": 12,
+      "status_count": {
+        "ready": 5,
+        "no_catalog_scenes": 5,
+        "read_failure": 1,
+        "incomplete_pixels": 1
+      },
+      "ready": 5,
+      "median_chip_quantiles_01_50_99_rgb_nir": [
+        [
+          0.08779998868703842,
+          0.07599499747157097,
+          0.06359999626874924,
+          0.14159998297691345
+        ],
+        [
+          0.13359999656677246,
+          0.11139998584985733,
+          0.09079999476671219,
+          0.21170000731945038
+        ],
+        [
+          0.2254100009799004,
+          0.1857999861240387,
+          0.15779998898506165,
+          0.2808199852705003
+        ]
+      ],
+      "median_zero_pixel_fraction_rgb_nir": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "median_weighted_acquisition_age_days": 103.0
+    }
+  },
+  "engineering_sample": true,
+  "target_labels_read": false,
+  "collection": "sentinel-2-c1-l2a",
+  "field_lookback_days": 120,
+  "source_query_uses_observation_year_only": false,
+  "source_QA_cutoff_mm_dd": null,
+  "max_scenes": 8,
+  "clear_pixel_fraction_required": 1.0,
+  "catalog_spatial_granularity": "Fixed one-degree cells. Exact plot matching and cropping are local.",
+  "catalog_temporal_granularity": "Full calendar months, split into fixed subranges only if paginated.",
+  "cog_contract": "Native 64 \u00d7 64 at 10 m, aligned RGB\u2013NIR, nearest SCL 4/5/6, catalog and COG scale/offset agreement",
+  "local_provenance_sha256": "9e16d603e0371ad07f0671894379f658c233c670249cbfca1ea0651bcb27f575",
+  "script_sha256": "23380e4dae454287c7d269285fae53b6668d1f9be89d859929a10064ce853b20"
+}

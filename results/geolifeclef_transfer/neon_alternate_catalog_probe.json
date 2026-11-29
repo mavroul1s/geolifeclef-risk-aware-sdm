@@ -1,0 +1,23 @@
+{
+  "n": 12,
+  "check": "Catalog geometry and relevant assets only, before image download or cloud masking",
+  "search_granularity": "One-degree fixed boxes and calendar months",
+  "source": "Microsoft Planetary Computer Sentinel-2 L2A",
+  "within_days": 30,
+  "max_tile_cloud": 45,
+  "target_labels_read": false,
+  "status_counts": {
+    "candidate": 8,
+    "catalog_page_incomplete": 4
+  },
+  "sorted_candidate_days": [
+    0,
+    0,
+    0,
+    2,
+    3,
+    4,
+    5,
+    9
+  ]
+}

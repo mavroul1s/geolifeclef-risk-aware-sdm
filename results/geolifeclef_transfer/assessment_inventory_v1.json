@@ -1,0 +1,85 @@
+{
+  "role": "assessment",
+  "assessment_outcomes_opened": true,
+  "cohorts": {
+    "ausplots": {
+      "selected_visits": 291,
+      "scorable_visits": 288,
+      "empty_confirmed_lists": 3,
+      "scorable_groups": 81,
+      "scorable_per_fold": {
+        "0": 59,
+        "1": 58,
+        "2": 55,
+        "3": 58,
+        "4": 58
+      },
+      "confirmed_species": 3027,
+      "confirmed_species_occurrences": 10760,
+      "unresolved_records": 5519,
+      "visits_with_unresolved_records": 291,
+      "visits_with_broad_unknowns": 291,
+      "derived_arrays_sha256": "bde881304bfbd2bbaa5dd84075b3ad9618e668304dd6b52f5c42f4522b98dd6b",
+      "public_projection_pages": 15,
+      "projection_sha256": [
+        "ecfa27c8e23a859cc57653e4c41dc4ad6247f1c18a9cc377480dabda27d35bba",
+        "e5754cefc58f5c7952eea145ed4b04b37a65acda91ca3d9171a83660f87105ee",
+        "97eed3a1b0dd0596852fe8ce18c908215da67301f25e4d762217b348cfecc844",
+        "e067f4c6e496f644f632a348771ab303b2aa99b2ff9fad4a3d6de45338b14b66",
+        "5f127c36225bc433c3e4976a0be6e36fc9b830995739468a5522a0405280ea2b",
+        "75607b4f2861b52f7cd9d12775ad3e975ede1a6bb29caefcbb30bc143bc08fae",
+        "14190ae40cf9a052d281b2587b5747b0708aec1218facd59a547a77a5d47c563",
+        "764e16e249191fe6180f9c57aa300b21f4f6035c23b3a1167fb46577d99c3a25",
+        "12cea0827ec78dc3fb8895e83b7f3cd8eacf0a80ab2190828f079b1b185b21f0",
+        "428c6da496fe16a5066f2e4244e484f790ccfa470a10076d03ec108113f1a3c4",
+        "cecba55c5a615b003c1e130c2430eaec333eaa8ac97790909734be562acff386",
+        "fe70fdaee5c73d2fc98d3eb316fa172b38a6809e9dfa1790506e2e05e1ac2a7e",
+        "45a85cb4800333e23054e6fc3b822d3c1104bd44554fd6ce7e61a67e0463f84d",
+        "138ceb76e3e2424e67cfb30dd78f3607eafb1c1945d0fb1ae1f7ac5aced221c0",
+        "81c24cbfa65dea87318c86f2cb2323b4348bd5e548258e49a0de8373a3edcbff"
+      ],
+      "voucher_metadata_matches_frozen_screen": true,
+      "apc_reference_sha256": "1b62c05860ab5f74b06609f1a2348239d51eb661a14cb038e5efb133608bc044",
+      "apc_exact_aliases": 107553,
+      "visits_with_tern_standardized_species": 167,
+      "resolved_vouchers_by_method": {
+        "tern_standardized": 7753,
+        "exact_apc_herbarium": 3941
+      }
+    },
+    "neon": {
+      "selected_visits": 500,
+      "scorable_visits": 500,
+      "empty_confirmed_lists": 0,
+      "scorable_groups": 24,
+      "scorable_per_fold": {
+        "0": 98,
+        "1": 99,
+        "2": 102,
+        "3": 100,
+        "4": 101
+      },
+      "confirmed_species": 1936,
+      "confirmed_species_occurrences": 15545,
+      "unresolved_records": 9668,
+      "visits_with_unresolved_records": 498,
+      "visits_with_broad_unknowns": 474,
+      "derived_arrays_sha256": "083436be0568eb7f62744b895ab2b49cc9a863a19b37a9f3a634edd0d87a1c19",
+      "public_files_md5_verified": 142,
+      "raw_files_retained": false,
+      "refreshed_links_match_pinned_release": true,
+      "files_with_record_quality_column": 0,
+      "private_file_manifest_sha256_by_year": {
+        "2022": "c1307ed2fa218d0b88f6d760d1cc5ae19dd34d754b328277561ccbcf910d0ca4",
+        "2023": "53759e1e4f486589f985ac9735daac95c7bb9e78e16403ef5da024d74bfd6754",
+        "2024": "5808525ce5da7d4aad6fda2dfb0f974e25e6a1f0b06cd4b2195d6266a6a976f2"
+      },
+      "neon_nested_plot_checks_reproduced": true
+    }
+  },
+  "inventory_policy_sha256": "6356a946d86fe6891e5d59337f8db26e43c20324011d3e9890e1f5f3b7f596ab",
+  "inventory_code_sha256": "f94b794de54cbc3bc8e2f8e467e28b2143de9cfeaea7a76e2696da49d5ffbaf3",
+  "frozen_input_sha256": "116f2be87cdee71b21f69b03a3e8f88b7b6316f78a762371f8e74842e00ab1ba",
+  "started_utc": "2026-11-29T11:19:23.479972+00:00",
+  "status": "passed"
+}
