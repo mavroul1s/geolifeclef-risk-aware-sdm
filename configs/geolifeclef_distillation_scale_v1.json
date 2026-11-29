@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "source": {
+    "seed": 20261129,
+    "train_limit": 20000,
+    "development_limit": 384,
+    "maximum_species": 512,
+    "epochs": 8,
+    "batch_size": 48,
+    "maximum_minutes": 165,
+    "read_workers": 16,
+    "teacher_folds": 2,
+    "minimum_teacher_occurrences": 3,
+    "temperature": 2.0,
+    "distillation_weight": 1.0,
+    "metadata_sha256": "9081dba275285b2aff7345ff1ace6540acffc9c040a54b651b192363da63b709",
+    "environmental_tables": {
+      "climate": "EnvironmentalValues/ClimateAverage_1981-2010/GLC25-PA-train-bioclimatic.csv",
+      "soil": "EnvironmentalValues/SoilGrids/GLC25-PA-train-soilgrids.csv"
+    },
+    "top_k": 13,
+    "scale_anchor": {
+      "source_roles": {
+        "train": {
+          "surveys": 2048,
+          "blocks": 151,
+          "ordered_survey_sha256": "549bd6a7b7d2d255b0a7484c925116ae1f224928cc5dac093e69d7c0631c1ad1"
+        },
+        "development": {
+          "surveys": 384,
+          "blocks": 12,
+          "ordered_survey_sha256": "ef3a15292c040b6029edcfd5ef961e080a299e41f4a60ae17eff4125f7bbc273"
+        }
+      },
+      "vocabulary_sha256": "6824f608464efc84f600fc37e36ee73fd59d8eee3a2074c521fa34c4dc3aac73",
+      "teacher_order_sha256": [
+        "c8a8a37ef01d1599fa1e9bf36117b567869509d6d92e421deb67d5935ffac2c1",
+        "788b12ca9dfe24a5b2bab3c2ff888aeb72b4006e0ac14546c183c54daa754bf8"
+      ],
+      "expansion_seed": 20261129
+    },
+    "scale_split": {
+      "source_roles": {
+        "train": {
+          "surveys": 20000,
+          "blocks": 151,
+          "ordered_survey_sha256": "48a4d67f61f3850caf77e0047a5865fae400b92b35533a24e39e7d3122f8f2a6"
+        },
+        "development": {
+          "surveys": 384,
+          "blocks": 12,
+          "ordered_survey_sha256": "ef3a15292c040b6029edcfd5ef961e080a299e41f4a60ae17eff4125f7bbc273"
+        }
+      },
+      "teacher_order_sha256": [
+        "c7b6ccb15fdf9cacf96e7a7bae7b1be003d2d56e0700feda94821fdb6cebb666",
+        "f4f7f37c9ddf50ff44b999c117516120ab299b9f4963e4a946762f9463a8fac9"
+      ]
+    }
+  },
+  "field": {
+    "folds": 5,
+    "seeds": [
+      20261129,
+      20261130
+    ],
+    "subset_seed": 821971,
+    "maximum_minutes": 35,
+    "equal_label_practical_gain": 0.01,
+    "full_label_noninferiority_margin": 0.005
+  },
+  "field_anchor": {
+    "inputs_sha256": "feea4ba278bb6a15b69f06cf3696b271ca032df6138ab10a26c3eb1e82e140d7",
+    "target_policy_sha256": "6356a946d86fe6891e5d59337f8db26e43c20324011d3e9890e1f5f3b7f596ab"
+  }
+}

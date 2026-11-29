@@ -1,6 +1,7 @@
-"""Build, retrieve and verify the private GeoLifeCLEF distillation pilots."""
+"""Build, retrieve and verify the private GeoLifeCLEF distillation experiments."""
 
 import argparse
+from dataclasses import dataclass
 import hashlib
 import json
 import math
@@ -14,13 +15,14 @@ from build_geolifeclef_transfer_source_job import ROOT, RUNNER, TRANSFER, V27, V
 from collect_geolifeclef_target_transfer import collect
 from geolifeclef.transfer_sentinel import sentinel_channels
 from run_geolifeclef_distillation_field import FIELD_ARMS, field_array_metadata, field_plans, summarize_field
-from run_geolifeclef_distillation_source import ARMS, array_sha, source_identity, source_scores, teacher_partitions
+from run_geolifeclef_distillation_source import (
+    ARMS, array_sha, source_design, source_identity, source_scores, source_top_k,
+)
 from run_geolifeclef_target_transfer import arrays, score
-from run_geolifeclef_transfer_source import SEED, WIDTH, file_sha, label_arrays, make_model, source_roles
+from run_geolifeclef_transfer_source import SEED, WIDTH, file_sha, make_model
 from validate_geolifeclef_target_transfer import compare
 
 
-BASE = ROOT / "data" / "geolifeclef_distillation_v1"
 RESULTS = ROOT / "results" / "geolifeclef_distillation"
 CONFIG = ROOT / "configs" / "geolifeclef_distillation_pilot_v1.json"
 SOURCE_RUNNER = ROOT / "scripts" / "run_geolifeclef_distillation_source.py"
@@ -38,6 +40,28 @@ SOURCE_OUTPUTS = {
 FIELD_OUTPUTS = {
     "field_distillation_report.json": 128 * 1024,
     "field_distillation_ranks.npz": 2 * 1024**2,
+}
+
+
+@dataclass(frozen=True)
+class Study:
+    name: str
+    base: Path
+    config: Path
+
+    def report(self, role):
+        return RESULTS / f"{role}_{self.name}_v1.json"
+
+    def slug(self, role):
+        if self.name == "scale":
+            return f"glc25-distill-{role}-scale-v1-20261129"
+        return f"glc25-climate-soil-distill-{role}-v1-20261129"
+
+
+STUDIES = {
+    "pilot": Study("pilot", ROOT / "data" / "geolifeclef_distillation_v1", CONFIG),
+    "scale": Study("scale", ROOT / "data" / "geolifeclef_distillation_scale_v1",
+                   ROOT / "configs" / "geolifeclef_distillation_scale_v1.json"),
 }
 
 
@@ -73,18 +97,19 @@ from torch.nn import functional as F"""
         select(V29.read_text(), ("SensorAttention", "sentinel_band_indices")),
         select(V32.read_text(), ("asymmetric_loss",)),
         select(TRANSFER.read_text(), ("sentinel_channels", "SentinelTransfer")),
-        select(RUNNER.read_text(), ("source_roles", "label_arrays", "read_patch", "collect_images",
+        select(RUNNER.read_text(), ("source_blocks", "source_roles", "label_arrays", "read_patch", "collect_images",
                                     "statistics", "make_model", "file_sha")),
         body,
         f"source_run({config!r}, {config_sha!r}, Path('/kaggle/working'))",
     ]) + "\n"
 
 
-def build_notebook(role, account, code, slug, competition, datasets=(), kernels=(), **inputs):
+def build_notebook(study, role, account, code, competition, datasets=(), kernels=(), **inputs):
     compile(code, f"{role}_distillation.ipynb", "exec")
-    job = BASE / f"{role}_kaggle"
+    job = study.base / f"{role}_kaggle"
     job.mkdir(parents=True, exist_ok=False)
     file_name = f"{role}_distillation.ipynb"
+    slug = study.slug(role)
     notebook = f"{account}/{slug}"
     write_json(job / file_name, {
         "cells": [{"cell_type": "code", "id": f"distillation-{role}", "execution_count": None,
@@ -99,16 +124,25 @@ def build_notebook(role, account, code, slug, competition, datasets=(), kernels=
         "kernel_sources": list(kernels),
     })
     write_json(job / "contract.json", {
-        "notebook": notebook, "config_sha256": file_sha(CONFIG),
+        "notebook": notebook, "config_sha256": file_sha(study.config),
         "notebook_code_sha256": hashlib.sha256(code.encode()).hexdigest(), **inputs,
     })
     print(notebook, flush=True)
 
 
-def build_source(account):
-    config = json.loads(CONFIG.read_text())
-    build_notebook("source", account, source_code(config, file_sha(CONFIG)),
-                   "glc25-climate-soil-distill-source-v1-20261129", ("geolifeclef-2025",))
+def source_inputs(config):
+    metadata = ROOT / "data" / "raw" / "GLC25_PA_metadata_train.csv"
+    if file_sha(metadata) != config["metadata_sha256"]:
+        raise ValueError("The pinned official metadata snapshot changed")
+    raw = pd.read_csv(metadata, usecols=["surveyId", "speciesId", "lat", "lon", "year"])
+    return source_design(raw, config)
+
+
+def build_source(study, account):
+    config = json.loads(study.config.read_text())
+    if study.name == "scale":
+        source_inputs(config["source"])
+    build_notebook(study, "source", account, source_code(config, file_sha(study.config)), ("geolifeclef-2025",))
 
 
 def field_code(config, config_sha, inputs_sha, checkpoint_sha, target_policy_sha):
@@ -144,7 +178,7 @@ from torch import nn"""
     ]) + "\n"
 
 
-def field_package():
+def field_package(anchor=None):
     contract = json.loads((FIELD_PACKAGE.parent.parent / "assessment_kaggle" / "contract.json").read_text())
     path = FIELD_PACKAGE / "target_transfer_inputs_v1.json"
     inputs = json.loads(path.read_text())
@@ -152,37 +186,42 @@ def field_package():
     if (file_sha(path) != contract["package_sha256"] or file_sha(policy) != contract["policy_sha256"]
             or inputs["role"] != "assessment"):
         raise ValueError("The historical numeric field package changed")
+    if anchor is not None and (
+        file_sha(path) != anchor["inputs_sha256"] or file_sha(policy) != anchor["target_policy_sha256"]
+    ):
+        raise ValueError("The numeric package or target policy differs from the field pilot")
     dataset = json.loads((FIELD_PACKAGE / "dataset-metadata.json").read_text())["id"]
     return inputs, json.loads(policy.read_text()), dataset, file_sha(path), file_sha(policy)
 
 
-def build_field(account):
-    source = json.loads((RESULTS / "source_pilot_v1.json").read_text())
+def build_field(study, account):
+    source = json.loads(study.report("source").read_text())
     if not source["validation"]["source_roles_rankings_and_matched_updates_reconciled"]:
-        raise ValueError("Expected the verified source pilot before field work")
-    inputs, policy, dataset, input_sha, target_policy_sha = field_package()
+        raise ValueError("Expected the verified source run before field work")
+    config = json.loads(study.config.read_text())
+    if source["config_sha256"] != file_sha(study.config):
+        raise ValueError("The source checkpoint has a different training contract")
+    inputs, policy, dataset, input_sha, target_policy_sha = field_package(config.get("field_anchor"))
     kernel = source["validation"]["kernel"]
     if not all(value.split("/")[0] == account for value in (kernel, dataset)):
-        raise ValueError("Both existing private mounts must belong to the authenticated pilot account")
-    config = json.loads(CONFIG.read_text())
+        raise ValueError("Both private mounts must belong to the authenticated account")
     for name in policy["cohorts"]:
         _, truth, _, fold, group, _ = arrays(FIELD_PACKAGE / f"{name}.npz",
                                             inputs["cohorts"][name]["array_sha256"], config["field"]["folds"])
         field_plans(truth, fold, group, config["field"], policy)
     checkpoint_sha = source["checkpoint_sha256"]
-    code = field_code(config, file_sha(CONFIG), input_sha, checkpoint_sha, target_policy_sha)
-    build_notebook("field", account, code, "glc25-climate-soil-distill-field-v1-20261129",
-                   (), datasets=(dataset,), kernels=(kernel,), inputs_sha256=input_sha,
+    code = field_code(config, file_sha(study.config), input_sha, checkpoint_sha, target_policy_sha)
+    build_notebook(study, "field", account, code, (), datasets=(dataset,), kernels=(kernel,), inputs_sha256=input_sha,
                    checkpoint_sha256=checkpoint_sha, target_policy_sha256=target_policy_sha)
 
 
-def checked_outputs(role, names):
-    contract = json.loads((BASE / f"{role}_kaggle" / "contract.json").read_text())
-    output = BASE / f"{role}_kaggle_output"
+def checked_outputs(study, role, names):
+    contract = json.loads((study.base / f"{role}_kaggle" / "contract.json").read_text())
+    output = study.base / f"{role}_kaggle_output"
     receipt = json.loads((output / "kaggle_retrieval.json").read_text())
     if (receipt["status"] != "complete" or receipt["kernel"] != contract["notebook"]
             or receipt["notebook_code_sha256"] != contract["notebook_code_sha256"]
-            or contract["config_sha256"] != file_sha(CONFIG)
+            or contract["config_sha256"] != file_sha(study.config)
             or receipt["files_sha256"] != {name: file_sha(output / name) for name in names}):
         raise ValueError("Private Kaggle output fails notebook, policy or file verification")
     return contract, output, receipt
@@ -215,10 +254,10 @@ def check_encoders(path):
     return feature_hash
 
 
-def verify_source():
-    contract, output, receipt = checked_outputs("source", SOURCE_OUTPUTS)
+def verify_source(study):
+    contract, output, receipt = checked_outputs(study, "source", SOURCE_OUTPUTS)
     report = json.loads((output / "source_distillation_report.json").read_text())
-    config = json.loads(CONFIG.read_text())["source"]
+    config = json.loads(study.config.read_text())["source"]
     path = output / "source_distillation_encoders.pt"
     ranked_path = output / "source_distillation_ranks.npz"
     if (report["status"] != "passed" or report["config_sha256"] != contract["config_sha256"]
@@ -226,17 +265,13 @@ def verify_source():
             or not 0 < report["elapsed_seconds"] <= config["maximum_minutes"] * 60
             or report["checkpoint_sha256"] != file_sha(path) or report["ranks_sha256"] != file_sha(ranked_path)):
         raise ValueError("The source experiment report differs from its contract")
-    metadata = ROOT / "data" / "raw" / "GLC25_PA_metadata_train.csv"
-    if not file_sha(metadata) == config["metadata_sha256"] == report["metadata_sha256"]:
-        raise ValueError("The pinned official metadata snapshot changed")
-    raw = pd.read_csv(metadata, usecols=["surveyId", "speciesId", "lat", "lon", "year"])
-    roles = source_roles(raw.drop(columns="speciesId").drop_duplicates(), config)
-    pairs = raw[["surveyId", "speciesId"]].dropna().drop_duplicates().astype(np.int64)
-    vocabulary, labels, coverage = label_arrays(pairs, roles, config["maximum_species"])
-    if (report["source_roles"] != source_identity(roles) or report["source_occurrence_coverage"] != coverage
+    roles, vocabulary, labels, coverage, partition = source_inputs(config)
+    if (report["metadata_sha256"] != config["metadata_sha256"]
+            or report["source_roles"] != source_identity(roles) or report["source_occurrence_coverage"] != coverage
             or report["vocabulary_sha256"] != array_sha(vocabulary.astype("<i8"))
-            or report["source_species"] != len(vocabulary)):
-        raise ValueError("The source roles or vocabulary do not reproduce")
+            or report["source_species"] != len(vocabulary)
+            or set(report["source_patch_geometry"]) != set(roles)):
+        raise ValueError("The source roles, vocabulary or imagery do not reproduce")
     for role, specs in report["source_patch_geometry"].items():
         if (sum(spec["surveys"] for spec in specs) != len(roles[role])
                 or any(spec["native_shape"] != [64, 64] or spec["native_resolution"] != [10.0, 10.0]
@@ -244,7 +279,6 @@ def verify_source():
             raise ValueError("Some source inputs do not follow the pinned Sentinel geometry")
     if {name: data["source"] for name, data in report["environmental_tables"].items()} != config["environmental_tables"]:
         raise ValueError("The teacher read unexpected environmental sources")
-    partition = teacher_partitions(roles["train"].block.to_numpy(), config["teacher_folds"])
     folds = report["teacher_folds"]
     if [row["fold"] for row in folds] != list(range(config["teacher_folds"])):
         raise ValueError("The source teacher folds are incomplete")
@@ -269,7 +303,7 @@ def verify_source():
     if set(ranked) != {*ARMS, "frequency", "teacher_image_teacher", "teacher_environment_teacher"}:
         raise ValueError("Incomplete source development predictions")
     frequency = labels["train"].sum(0)
-    k = max(1, min(len(frequency), int(np.median(labels["train"].sum(1)))))
+    k = source_top_k(labels["train"], config)
     for matrix in ranked.values():
         if (matrix.shape != (len(labels["development"]), k) or matrix.dtype.kind not in "iu"
                 or matrix.min() < 0 or matrix.max() >= len(vocabulary)
@@ -282,7 +316,7 @@ def verify_source():
     report["validation"] = {**receipt, "target_head_feature_sha256": check_encoders(path),
                             "source_roles_rankings_and_matched_updates_reconciled": True}
     RESULTS.mkdir(parents=True, exist_ok=True)
-    write_json(RESULTS / "source_pilot_v1.json", report)
+    write_json(study.report("source"), report)
     print(json.dumps(report["development_sample_f1"], indent=2))
 
 
@@ -294,15 +328,16 @@ def check_fits(fits, arms, rows, config):
         raise ValueError("A training match or fixed update budget does not verify")
 
 
-def verify_field():
-    contract, output, receipt = checked_outputs("field", FIELD_OUTPUTS)
+def verify_field(study):
+    contract, output, receipt = checked_outputs(study, "field", FIELD_OUTPUTS)
     report = json.loads((output / "field_distillation_report.json").read_text())
-    config = json.loads(CONFIG.read_text())["field"]
-    inputs, policy, _, input_sha, target_policy_sha = field_package()
-    source = json.loads((RESULTS / "source_pilot_v1.json").read_text())
+    study_config = json.loads(study.config.read_text())
+    config = study_config["field"]
+    inputs, policy, _, input_sha, target_policy_sha = field_package(study_config.get("field_anchor"))
+    source = json.loads(study.report("source").read_text())
     ranks_path = output / "field_distillation_ranks.npz"
     expected = {"inputs_sha256": input_sha, "target_policy_sha256": target_policy_sha,
-                "checkpoint_sha256": source["checkpoint_sha256"], "config_sha256": file_sha(CONFIG)}
+                "checkpoint_sha256": source["checkpoint_sha256"], "config_sha256": file_sha(study.config)}
     if (any(contract[key] != value or report[key] != value for key, value in expected.items())
             or report["status"] != "passed" or report["role"] != "previously_inspected_field_development"
             or report["fresh_assessment"] or report["competition_submission"]
@@ -352,7 +387,7 @@ def verify_field():
     if all_ranks:
         raise ValueError("The Kaggle output contains unexpected field predictions")
     report["validation"] = {**receipt, "prediction_sets_scores_and_update_counts_reconciled": True}
-    write_json(RESULTS / "field_pilot_v1.json", report)
+    write_json(study.report("field"), report)
     print(json.dumps({name: data["sample_f1"] for name, data in report["cohorts"].items()}, indent=2))
 
 
@@ -361,15 +396,17 @@ if __name__ == "__main__":
     actions = {"build-source": build_source, "build-field": build_field,
                "verify-source": verify_source, "verify-field": verify_field}
     parser.add_argument("action", choices=(*actions, "collect-source", "collect-field"))
+    parser.add_argument("--profile", choices=STUDIES, default="pilot")
     parser.add_argument("--account", default="nmavros")
     parser.add_argument("--version", default=1, type=int)
     parser.add_argument("--wait-minutes", default=0, type=float)
     args = parser.parse_args()
+    study = STUDIES[args.profile]
     if args.action.startswith("build-"):
-        actions[args.action](args.account)
+        actions[args.action](study, args.account)
     elif args.action.startswith("collect-"):
         role = args.action.removeprefix("collect-")
         limits = SOURCE_OUTPUTS if role == "source" else FIELD_OUTPUTS
-        collect(role, args.version, args.wait_minutes, base=BASE, output_limits=limits)
+        collect(role, args.version, args.wait_minutes, base=study.base, output_limits=limits)
     else:
-        actions[args.action]()
+        actions[args.action](study)

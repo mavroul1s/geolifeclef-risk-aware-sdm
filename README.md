@@ -100,7 +100,7 @@ weights. Each cohort uses five geographically disjoint assessment folds.
   [A2 protocol](docs/neon_taxonomy_a2_protocol.md),
   [A3 protocol](docs/neon_taxonomy_a3_protocol.md),
   [A3u uncertainty guard](docs/neon_taxonomy_a3u_protocol.md) and
-  [T2 plan and status](docs/taxonomic_verification_t2_plan.md).
+  [completed T2 results](docs/taxonomic_verification_t2_results.md).
 - [E1](docs/external_reliability_e1_results.md),
   [E2](docs/ranking_study_e2_results.md),
   [E3](docs/confirmation_e3_results.md),

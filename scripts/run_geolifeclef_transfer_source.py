@@ -37,14 +37,7 @@ BATCH = 48
 
 def source_roles(rows, profile):
     """Allocate fixed geographic groups with metadata only."""
-    if rows.surveyId.duplicated().any() or not np.isfinite(rows[["lon", "lat"]]).all().all():
-        raise ValueError("Expected unique source survey IDs and finite coordinates")
-    x, y = transform("EPSG:4326", "EPSG:6933", rows.lon.to_list(), rows.lat.to_list())
-    grid = np.floor(np.column_stack([x, y]) / 100_000).astype(np.int64)
-    groups = [f"{a}:{b}" for a, b in grid]
-    group_dev = {key: int(hashlib.sha256(f"{SEED}:{key}".encode()).hexdigest(), 16) % 8 == 0
-                 for key in sorted(set(groups))}
-    frame = rows[["surveyId"]].assign(block=groups, development=[group_dev[key] for key in groups])
+    frame = source_blocks(rows)
     random = np.random.default_rng(SEED)
     roles = {}
     for name, dev, limit in [("train", False, profile["train_limit"]), ("development", True, profile["development_limit"])]:
@@ -59,11 +52,25 @@ def source_roles(rows, profile):
     return roles
 
 
-def label_arrays(pairs, roles, limit):
-    train = pairs[pairs.surveyId.isin(roles["train"].surveyId)]
-    frequency = train.groupby("speciesId").size().rename("count").reset_index()
-    species = frequency.loc[frequency["count"].ge(3)].sort_values(["count", "speciesId"], ascending=[False, True])
-    species = np.sort(species.speciesId.iloc[:limit].to_numpy(dtype=np.int64))
+def source_blocks(rows):
+    if rows.surveyId.duplicated().any() or not np.isfinite(rows[["lon", "lat"]]).all().all():
+        raise ValueError("Expected unique source survey IDs and finite coordinates")
+    x, y = transform("EPSG:4326", "EPSG:6933", rows.lon.to_list(), rows.lat.to_list())
+    grid = np.floor(np.column_stack([x, y]) / 100_000).astype(np.int64)
+    groups = [f"{a}:{b}" for a, b in grid]
+    group_dev = {key: int(hashlib.sha256(f"{SEED}:{key}".encode()).hexdigest(), 16) % 8 == 0
+                 for key in sorted(set(groups))}
+    return rows[["surveyId"]].assign(block=groups, development=[group_dev[key] for key in groups])
+
+
+def label_arrays(pairs, roles, limit, *, species=None):
+    if species is None:
+        train = pairs[pairs.surveyId.isin(roles["train"].surveyId)]
+        frequency = train.groupby("speciesId").size().rename("count").reset_index()
+        species = frequency.loc[frequency["count"].ge(3)].sort_values(["count", "speciesId"], ascending=[False, True])
+        species = np.sort(species.speciesId.iloc[:limit].to_numpy(dtype=np.int64))
+    elif len(species) != limit or np.any(np.diff(species) <= 0):
+        raise ValueError("Fixed source vocabulary differs from the configured size or order")
     if len(species) < 2:
         raise ValueError("Source training vocabulary is too small")
     labels, occurrence_coverage = {}, {}

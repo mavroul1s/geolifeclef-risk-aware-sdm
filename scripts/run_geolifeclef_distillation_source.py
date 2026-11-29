@@ -1,4 +1,4 @@
-"""Fit the bounded GeoLifeCLEF teacher and student pilot on an official Kaggle GPU."""
+"""Fit the GeoLifeCLEF teacher and students on a private Kaggle GPU."""
 
 from datetime import datetime, timezone
 import hashlib
@@ -16,7 +16,7 @@ from torch.nn import functional as F
 
 from geolifeclef.transfer_sentinel import sentinel_channels
 from scripts.run_geolifeclef_transfer_source import (
-    WIDTH, collect_images, file_sha, label_arrays, make_model, source_roles, statistics,
+    WIDTH, collect_images, file_sha, label_arrays, make_model, source_blocks, source_roles, statistics,
 )
 from scripts.v27_notebook_core import aligned_environment, discover_data_root
 from scripts.v29_notebook_core import SensorAttention
@@ -83,6 +83,78 @@ def teacher_partitions(blocks, count):
     return allocation[inverse]
 
 
+def teacher_order_hashes(training, partition, count):
+    return [array_sha(training.loc[partition == fold, "surveyId"].to_numpy(dtype="<i8"))
+            for fold in range(count)]
+
+
+def expand_source_training(frame, training, partition, total, count, seed):
+    """Keep the pilot rows and fold membership, then draw evenly within those blocks."""
+    if total % count:
+        raise ValueError("Source scale must balance survey counts across teacher folds")
+    block_folds = training[["block"]].assign(teacher_fold=partition).drop_duplicates()
+    if block_folds.block.duplicated().any():
+        raise ValueError("A pilot training block spans multiple teacher folds")
+    block_folds = block_folds.set_index("block")["teacher_fold"]
+    eligible = frame.loc[
+        ~frame.development & frame.block.isin(block_folds.index) & ~frame.surveyId.isin(training.surveyId)
+    ].sort_values("surveyId")
+    random = np.random.default_rng(seed)
+    additions = []
+    for fold in range(count):
+        pool = eligible.loc[eligible.block.isin(block_folds.index[block_folds == fold])]
+        size = total // count - int(np.count_nonzero(partition == fold))
+        if not 0 <= size <= len(pool):
+            raise ValueError("A fixed teacher fold has insufficient expansion surveys")
+        additions.append(pool.iloc[random.choice(len(pool), size=size, replace=False)])
+    expanded = pd.concat([training, *additions]).sort_values("surveyId").reset_index(drop=True)
+    return expanded, expanded.block.map(block_folds).to_numpy(dtype=np.int16)
+
+
+def source_design(raw, source):
+    """Rebuild the exact pilot, and add rows only if the scale design is selected."""
+    rows = raw.drop(columns="speciesId").drop_duplicates()
+    pairs = raw[["surveyId", "speciesId"]].dropna().drop_duplicates().astype(np.int64)
+    anchor = source.get("scale_anchor")
+    roles = source_roles(rows, source if anchor is None else {
+        "train_limit": anchor["source_roles"]["train"]["surveys"],
+        "development_limit": source["development_limit"],
+    })
+    species, labels, coverage = label_arrays(pairs, roles, source["maximum_species"])
+    count = source["teacher_folds"]
+    partition = teacher_partitions(roles["train"].block.to_numpy(), count)
+    if anchor is not None:
+        if (source_identity(roles) != anchor["source_roles"]
+                or array_sha(species.astype("<i8")) != anchor["vocabulary_sha256"]
+                or teacher_order_hashes(roles["train"], partition, count) != anchor["teacher_order_sha256"]
+                or source_top_k(labels["train"], {}) != source["top_k"]):
+            raise ValueError("The frozen pilot surveys, vocabulary, teacher folds or decoder changed")
+        roles["train"], partition = expand_source_training(
+            source_blocks(rows), roles["train"], partition, source["train_limit"], count,
+            anchor["expansion_seed"],
+        )
+        if {"source_roles": source_identity(roles),
+            "teacher_order_sha256": teacher_order_hashes(roles["train"], partition, count)} != source["scale_split"]:
+            raise ValueError("The expanded surveys or teacher folds differ from the frozen split")
+        species, labels, coverage = label_arrays(pairs, roles, source["maximum_species"], species=species)
+    return roles, species, labels, coverage, partition
+
+
+def source_top_k(train_labels, source):
+    return source.get("top_k", min(train_labels.shape[1], max(1, int(np.median(train_labels.sum(1))))))
+
+
+def image_tensor(raw_images, mean, std, device):
+    images = torch.empty((sum(map(len, raw_images.values())), 6, 64, 64), dtype=torch.float32, device=device)
+    offset = 0
+    for array in raw_images.values():
+        for start in range(0, len(array), 128):
+            channels = torch.from_numpy(sentinel_channels(array[start:start + 128], mean, std))
+            images[offset:offset + len(channels)].copy_(channels)
+            offset += len(channels)
+    return images
+
+
 def read_environment(root, ids, tables):
     values, details = [], {}
     for modality, relative in tables.items():
@@ -131,7 +203,7 @@ def fit_source(model, call, labels, indices, source, seed, objective):
             optimizer.zero_grad(set_to_none=True)
             loss = objective(call(ids), labels[ids], ids)
             if not torch.isfinite(loss):
-                raise FloatingPointError("Nonfinite distillation pilot loss")
+                raise FloatingPointError("Nonfinite source training loss")
             loss.backward()
             nn.utils.clip_grad_norm_(model.parameters(), 2.0, error_if_nonfinite=True)
             optimizer.step()
@@ -151,10 +223,9 @@ def source_logits(model, call, rows, batch_size):
     return logits
 
 
-def crossfit_teachers(images, raw_environment, truth, labels, roles, source, device):
+def crossfit_teachers(images, raw_environment, truth, labels, roles, partition, source, device):
     training = np.arange(len(labels["train"]))
     development = np.arange(len(training), len(images))
-    partition = teacher_partitions(roles["train"].block.to_numpy(), source["teacher_folds"])
     species = truth.shape[1]
     logits = {arm: torch.full((len(training), species), float("nan")) for arm in ARMS[1:]}
     dev_prob = {arm: torch.zeros((len(development), species)) for arm in ARMS[1:]}
@@ -218,7 +289,7 @@ def train_students(images, truth, labels, logits, support, source, device):
     development = np.arange(len(train), len(images))
     support = support.to(device)
     states, predictions, history = {}, {}, {}
-    k = min(len(frequency), max(1, int(np.median(train_labels.sum(1)))))
+    k = source_top_k(train_labels, source)
     for arm in ARMS:
         torch.manual_seed(source["seed"])
         model = make_model(len(frequency))
@@ -264,7 +335,7 @@ def source_scores(labels, predictions):
 def source_run(config, config_sha, output):
     source = config["source"]
     if not torch.cuda.is_available():
-        raise RuntimeError("The distillation pilot requires a private Kaggle GPU")
+        raise RuntimeError("Source distillation requires a private Kaggle GPU")
     os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
     torch.use_deterministic_algorithms(True)
     torch.set_num_threads(4)
@@ -272,7 +343,7 @@ def source_run(config, config_sha, output):
     began = time.monotonic()
 
     def expire(*_):
-        raise TimeoutError("Fixed distillation pilot wall time exceeded")
+        raise TimeoutError("Fixed source distillation wall time exceeded")
 
     signal.signal(signal.SIGALRM, expire)
     signal.alarm(source["maximum_minutes"] * 60)
@@ -285,10 +356,7 @@ def source_run(config, config_sha, output):
             raise ValueError("The official PA source metadata changed")
         columns = ["surveyId", "speciesId", "lon", "lat", "year"]
         raw = pd.read_csv(metadata, usecols=columns)
-        rows = raw.drop(columns="speciesId").drop_duplicates()
-        roles = source_roles(rows, source)
-        pairs = raw[["surveyId", "speciesId"]].dropna().drop_duplicates().astype(np.int64)
-        species, labels, coverage = label_arrays(pairs, roles, source["maximum_species"])
+        roles, species, labels, coverage, partition = source_design(raw, source)
         ids = np.concatenate([frame.surveyId.to_numpy(np.int64) for frame in roles.values()])
         environment, tables = read_environment(root, ids, source["environmental_tables"])
         print(json.dumps({"stage": "environment", "surveys": len(ids), "sources": tables}), flush=True)
@@ -302,12 +370,11 @@ def source_run(config, config_sha, output):
                    for x in specs):
                 raise ValueError("Source imagery differs from the verified 640 m target geometry")
         mean, std = statistics(raw_images["train"])
-        images = torch.cat([torch.from_numpy(sentinel_channels(array, mean, std)).to(device)
-                            for array in raw_images.values()])
+        images = image_tensor(raw_images, mean, std, device)
         del raw_images
         truth = torch.as_tensor(np.concatenate(list(labels.values())), dtype=torch.float32, device=device)
         logits, support, teacher_dev, teachers, distance = crossfit_teachers(
-            images, environment, truth, labels, roles, source, device
+            images, environment, truth, labels, roles, partition, source, device
         )
         states, predictions, students, k = train_students(
             images, truth, labels, logits, support, source, device
