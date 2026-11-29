@@ -1,0 +1,562 @@
+{
+  "status": "passed",
+  "role": "diagnostics",
+  "gpu": "Tesla T4",
+  "policy_sha256": "6356a946d86fe6891e5d59337f8db26e43c20324011d3e9890e1f5f3b7f596ab",
+  "package_sha256": "feea4ba278bb6a15b69f06cf3696b271ca032df6138ab10a26c3eb1e82e140d7",
+  "checkpoint_sha256": "8b56057ab9c32809d18b25f99ec2ab4968de78d1c0b94b9fe5b221c071afdb6d",
+  "row_scores_sha256": "dfd50a003a75e7f6ebed35e2f58911b8129a58e69d674856b21093f6d2ecd26c",
+  "elapsed_seconds": 223.26668811499997,
+  "finished_utc": "2026-11-29T12:12:50.649710+00:00",
+  "cohorts": {
+    "ausplots": {
+      "frozen": {
+        "pretrained_sample_f1": 0.10946344103469972,
+        "random_sample_f1": 0.102790833622175,
+        "frequency_sample_f1": 0.08367641874274474,
+        "paired": {
+          "mean_gain": 0.006672607412524706,
+          "simultaneous_lower_bound": -0.005884480850424005,
+          "groups": 81,
+          "plots": 288,
+          "largest_group_fraction": 0.059027777777777776
+        },
+        "fits": [
+          {
+            "fold": 0,
+            "seed": 20261129,
+            "training_plots": 229,
+            "matched_updates": 200,
+            "vocabulary_species": 827,
+            "top_k": 34
+          },
+          {
+            "fold": 0,
+            "seed": 20261130,
+            "training_plots": 229,
+            "matched_updates": 200,
+            "vocabulary_species": 827,
+            "top_k": 34
+          },
+          {
+            "fold": 0,
+            "seed": 20261201,
+            "training_plots": 229,
+            "matched_updates": 200,
+            "vocabulary_species": 827,
+            "top_k": 34
+          },
+          {
+            "fold": 1,
+            "seed": 20261129,
+            "training_plots": 230,
+            "matched_updates": 200,
+            "vocabulary_species": 887,
+            "top_k": 34
+          },
+          {
+            "fold": 1,
+            "seed": 20261130,
+            "training_plots": 230,
+            "matched_updates": 200,
+            "vocabulary_species": 887,
+            "top_k": 34
+          },
+          {
+            "fold": 1,
+            "seed": 20261201,
+            "training_plots": 230,
+            "matched_updates": 200,
+            "vocabulary_species": 887,
+            "top_k": 34
+          },
+          {
+            "fold": 2,
+            "seed": 20261129,
+            "training_plots": 233,
+            "matched_updates": 200,
+            "vocabulary_species": 840,
+            "top_k": 34
+          },
+          {
+            "fold": 2,
+            "seed": 20261130,
+            "training_plots": 233,
+            "matched_updates": 200,
+            "vocabulary_species": 840,
+            "top_k": 34
+          },
+          {
+            "fold": 2,
+            "seed": 20261201,
+            "training_plots": 233,
+            "matched_updates": 200,
+            "vocabulary_species": 840,
+            "top_k": 34
+          },
+          {
+            "fold": 3,
+            "seed": 20261129,
+            "training_plots": 230,
+            "matched_updates": 200,
+            "vocabulary_species": 854,
+            "top_k": 35
+          },
+          {
+            "fold": 3,
+            "seed": 20261130,
+            "training_plots": 230,
+            "matched_updates": 200,
+            "vocabulary_species": 854,
+            "top_k": 35
+          },
+          {
+            "fold": 3,
+            "seed": 20261201,
+            "training_plots": 230,
+            "matched_updates": 200,
+            "vocabulary_species": 854,
+            "top_k": 35
+          },
+          {
+            "fold": 4,
+            "seed": 20261129,
+            "training_plots": 230,
+            "matched_updates": 200,
+            "vocabulary_species": 836,
+            "top_k": 35
+          },
+          {
+            "fold": 4,
+            "seed": 20261130,
+            "training_plots": 230,
+            "matched_updates": 200,
+            "vocabulary_species": 836,
+            "top_k": 35
+          },
+          {
+            "fold": 4,
+            "seed": 20261201,
+            "training_plots": 230,
+            "matched_updates": 200,
+            "vocabulary_species": 836,
+            "top_k": 35
+          }
+        ],
+        "occurrence_coverage": 0.47109665427509295
+      },
+      "half_labels": {
+        "pretrained_sample_f1": 0.11425029910600182,
+        "random_sample_f1": 0.11204656123772158,
+        "frequency_sample_f1": 0.08069016652174514,
+        "paired": {
+          "mean_gain": 0.0022037378682802315,
+          "simultaneous_lower_bound": -0.004855431720927096,
+          "groups": 81,
+          "plots": 288,
+          "largest_group_fraction": 0.059027777777777776
+        },
+        "fits": [
+          {
+            "fold": 0,
+            "seed": 20261129,
+            "training_plots": 114,
+            "matched_updates": 100,
+            "vocabulary_species": 433,
+            "top_k": 33
+          },
+          {
+            "fold": 0,
+            "seed": 20261130,
+            "training_plots": 114,
+            "matched_updates": 100,
+            "vocabulary_species": 434,
+            "top_k": 33
+          },
+          {
+            "fold": 0,
+            "seed": 20261201,
+            "training_plots": 114,
+            "matched_updates": 100,
+            "vocabulary_species": 411,
+            "top_k": 34
+          },
+          {
+            "fold": 1,
+            "seed": 20261129,
+            "training_plots": 115,
+            "matched_updates": 100,
+            "vocabulary_species": 479,
+            "top_k": 38
+          },
+          {
+            "fold": 1,
+            "seed": 20261130,
+            "training_plots": 115,
+            "matched_updates": 100,
+            "vocabulary_species": 429,
+            "top_k": 35
+          },
+          {
+            "fold": 1,
+            "seed": 20261201,
+            "training_plots": 115,
+            "matched_updates": 100,
+            "vocabulary_species": 455,
+            "top_k": 35
+          },
+          {
+            "fold": 2,
+            "seed": 20261129,
+            "training_plots": 116,
+            "matched_updates": 100,
+            "vocabulary_species": 422,
+            "top_k": 35
+          },
+          {
+            "fold": 2,
+            "seed": 20261130,
+            "training_plots": 116,
+            "matched_updates": 100,
+            "vocabulary_species": 424,
+            "top_k": 35
+          },
+          {
+            "fold": 2,
+            "seed": 20261201,
+            "training_plots": 116,
+            "matched_updates": 100,
+            "vocabulary_species": 406,
+            "top_k": 33
+          },
+          {
+            "fold": 3,
+            "seed": 20261129,
+            "training_plots": 115,
+            "matched_updates": 100,
+            "vocabulary_species": 409,
+            "top_k": 34
+          },
+          {
+            "fold": 3,
+            "seed": 20261130,
+            "training_plots": 115,
+            "matched_updates": 100,
+            "vocabulary_species": 381,
+            "top_k": 33
+          },
+          {
+            "fold": 3,
+            "seed": 20261201,
+            "training_plots": 115,
+            "matched_updates": 100,
+            "vocabulary_species": 439,
+            "top_k": 33
+          },
+          {
+            "fold": 4,
+            "seed": 20261129,
+            "training_plots": 115,
+            "matched_updates": 100,
+            "vocabulary_species": 417,
+            "top_k": 36
+          },
+          {
+            "fold": 4,
+            "seed": 20261130,
+            "training_plots": 115,
+            "matched_updates": 100,
+            "vocabulary_species": 431,
+            "top_k": 37
+          },
+          {
+            "fold": 4,
+            "seed": 20261201,
+            "training_plots": 115,
+            "matched_updates": 100,
+            "vocabulary_species": 438,
+            "top_k": 35
+          }
+        ],
+        "occurrence_coverage": 0.3351920693928129
+      }
+    },
+    "neon": {
+      "frozen": {
+        "pretrained_sample_f1": 0.1323105673877367,
+        "random_sample_f1": 0.12037657766166687,
+        "frequency_sample_f1": 0.07250012479612618,
+        "paired": {
+          "mean_gain": 0.011933989726069837,
+          "simultaneous_lower_bound": -0.01239003761212602,
+          "groups": 24,
+          "plots": 500,
+          "largest_group_fraction": 0.108
+        },
+        "fits": [
+          {
+            "fold": 0,
+            "seed": 20261129,
+            "training_plots": 402,
+            "matched_updates": 340,
+            "vocabulary_species": 508,
+            "top_k": 25
+          },
+          {
+            "fold": 0,
+            "seed": 20261130,
+            "training_plots": 402,
+            "matched_updates": 340,
+            "vocabulary_species": 508,
+            "top_k": 25
+          },
+          {
+            "fold": 0,
+            "seed": 20261201,
+            "training_plots": 402,
+            "matched_updates": 340,
+            "vocabulary_species": 508,
+            "top_k": 25
+          },
+          {
+            "fold": 1,
+            "seed": 20261129,
+            "training_plots": 401,
+            "matched_updates": 340,
+            "vocabulary_species": 547,
+            "top_k": 27
+          },
+          {
+            "fold": 1,
+            "seed": 20261130,
+            "training_plots": 401,
+            "matched_updates": 340,
+            "vocabulary_species": 547,
+            "top_k": 27
+          },
+          {
+            "fold": 1,
+            "seed": 20261201,
+            "training_plots": 401,
+            "matched_updates": 340,
+            "vocabulary_species": 547,
+            "top_k": 27
+          },
+          {
+            "fold": 2,
+            "seed": 20261129,
+            "training_plots": 398,
+            "matched_updates": 340,
+            "vocabulary_species": 442,
+            "top_k": 23
+          },
+          {
+            "fold": 2,
+            "seed": 20261130,
+            "training_plots": 398,
+            "matched_updates": 340,
+            "vocabulary_species": 442,
+            "top_k": 23
+          },
+          {
+            "fold": 2,
+            "seed": 20261201,
+            "training_plots": 398,
+            "matched_updates": 340,
+            "vocabulary_species": 442,
+            "top_k": 23
+          },
+          {
+            "fold": 3,
+            "seed": 20261129,
+            "training_plots": 400,
+            "matched_updates": 340,
+            "vocabulary_species": 483,
+            "top_k": 25
+          },
+          {
+            "fold": 3,
+            "seed": 20261130,
+            "training_plots": 400,
+            "matched_updates": 340,
+            "vocabulary_species": 483,
+            "top_k": 25
+          },
+          {
+            "fold": 3,
+            "seed": 20261201,
+            "training_plots": 400,
+            "matched_updates": 340,
+            "vocabulary_species": 483,
+            "top_k": 25
+          },
+          {
+            "fold": 4,
+            "seed": 20261129,
+            "training_plots": 399,
+            "matched_updates": 340,
+            "vocabulary_species": 475,
+            "top_k": 26
+          },
+          {
+            "fold": 4,
+            "seed": 20261130,
+            "training_plots": 399,
+            "matched_updates": 340,
+            "vocabulary_species": 475,
+            "top_k": 26
+          },
+          {
+            "fold": 4,
+            "seed": 20261201,
+            "training_plots": 399,
+            "matched_updates": 340,
+            "vocabulary_species": 475,
+            "top_k": 26
+          }
+        ],
+        "occurrence_coverage": 0.4023158571888067
+      },
+      "half_labels": {
+        "pretrained_sample_f1": 0.14605106840857873,
+        "random_sample_f1": 0.13313885149972482,
+        "frequency_sample_f1": 0.07118256958697243,
+        "paired": {
+          "mean_gain": 0.012912216908853878,
+          "simultaneous_lower_bound": -0.002039520587177984,
+          "groups": 24,
+          "plots": 500,
+          "largest_group_fraction": 0.108
+        },
+        "fits": [
+          {
+            "fold": 0,
+            "seed": 20261129,
+            "training_plots": 201,
+            "matched_updates": 180,
+            "vocabulary_species": 353,
+            "top_k": 26
+          },
+          {
+            "fold": 0,
+            "seed": 20261130,
+            "training_plots": 201,
+            "matched_updates": 180,
+            "vocabulary_species": 359,
+            "top_k": 25
+          },
+          {
+            "fold": 0,
+            "seed": 20261201,
+            "training_plots": 201,
+            "matched_updates": 180,
+            "vocabulary_species": 379,
+            "top_k": 26
+          },
+          {
+            "fold": 1,
+            "seed": 20261129,
+            "training_plots": 200,
+            "matched_updates": 180,
+            "vocabulary_species": 398,
+            "top_k": 27
+          },
+          {
+            "fold": 1,
+            "seed": 20261130,
+            "training_plots": 200,
+            "matched_updates": 180,
+            "vocabulary_species": 407,
+            "top_k": 29
+          },
+          {
+            "fold": 1,
+            "seed": 20261201,
+            "training_plots": 200,
+            "matched_updates": 180,
+            "vocabulary_species": 388,
+            "top_k": 27
+          },
+          {
+            "fold": 2,
+            "seed": 20261129,
+            "training_plots": 199,
+            "matched_updates": 180,
+            "vocabulary_species": 326,
+            "top_k": 23
+          },
+          {
+            "fold": 2,
+            "seed": 20261130,
+            "training_plots": 199,
+            "matched_updates": 180,
+            "vocabulary_species": 342,
+            "top_k": 25
+          },
+          {
+            "fold": 2,
+            "seed": 20261201,
+            "training_plots": 199,
+            "matched_updates": 180,
+            "vocabulary_species": 297,
+            "top_k": 22
+          },
+          {
+            "fold": 3,
+            "seed": 20261129,
+            "training_plots": 200,
+            "matched_updates": 180,
+            "vocabulary_species": 359,
+            "top_k": 26
+          },
+          {
+            "fold": 3,
+            "seed": 20261130,
+            "training_plots": 200,
+            "matched_updates": 180,
+            "vocabulary_species": 346,
+            "top_k": 25
+          },
+          {
+            "fold": 3,
+            "seed": 20261201,
+            "training_plots": 200,
+            "matched_updates": 180,
+            "vocabulary_species": 348,
+            "top_k": 25
+          },
+          {
+            "fold": 4,
+            "seed": 20261129,
+            "training_plots": 199,
+            "matched_updates": 180,
+            "vocabulary_species": 338,
+            "top_k": 26
+          },
+          {
+            "fold": 4,
+            "seed": 20261130,
+            "training_plots": 199,
+            "matched_updates": 180,
+            "vocabulary_species": 351,
+            "top_k": 26
+          },
+          {
+            "fold": 4,
+            "seed": 20261201,
+            "training_plots": 199,
+            "matched_updates": 180,
+            "vocabulary_species": 325,
+            "top_k": 27
+          }
+        ],
+        "occurrence_coverage": 0.34461241556770666
+      }
+    }
+  },
+  "local_validation": {
+    "kernel": "nmavros/glc25-sentinel-transfer-diagnostics-v1-20261129",
+    "version": 1,
+    "numbered_scores_and_matched_budgets_reconciled": true
+  }
+}

@@ -157,6 +157,21 @@ assessment inventories. Report realized counts, uncertainty and any failed gates
    supports reporting cohort-specific estimates for agreement with field
    records. [Verified primary assessment](../results/geolifeclef_transfer/target_assessment_v1.json).
 
+10. **Secondary diagnostics.** The identical private notebook on nmavros
+    completed in 223.27 seconds. The matched schedules and numbered outputs
+    were verified on the same held-out plots.
+
+    | Scenario | AusPlots F1 gain / lower bound | NEON F1 gain / lower bound |
+    |---|---:|---:|
+    | Frozen encoder | +.00667 / −.00588 | +.01193 / −.01239 |
+    | Half of adaptation labels | +.00220 / −.00486 | +.01291 / −.00204 |
+
+    Both scenarios favor pretraining on average, with larger gains in NEON.
+    All four lower bounds are below zero. Treat these comparisons as
+    descriptive evidence. Any new confirmatory comparison needs fresh
+    held-out geography and a design fixed before outcome access.
+    [Verified diagnostics](../results/geolifeclef_transfer/target_diagnostics_v1.json).
+
 ## Completed GeoLifeCLEF and reliability work
 
 The project contains a working multimodal GeoLifeCLEF pipeline, archived scored
