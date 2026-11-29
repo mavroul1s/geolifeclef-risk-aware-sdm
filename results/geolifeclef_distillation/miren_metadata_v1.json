@@ -1,0 +1,28 @@
+{
+  "source": "https://doi.org/10.5281/zenodo.15749536",
+  "source_md5": "b640195cc44f252ccb6ddb28eb6fff13",
+  "metadata_projection_sha256": "e26f9aa8c980c6e7bde0e00ca7b92362861f610d4a442a8d74694d760221344e",
+  "assessment_outcomes_read": false,
+  "metadata_first_year": 2017,
+  "plot_slots": [
+    "1",
+    "2",
+    "3"
+  ],
+  "source_geolifeclef_metadata_sha256": "9081dba275285b2aff7345ff1ace6540acffc9c040a54b651b192363da63b709",
+  "minimum_source_distance_km": 10.0,
+  "prior_field_exclusion_km": 20,
+  "named_regions_overlapping_previous_field_sites": 1,
+  "all_candidates": {
+    "distinct_transects": 644,
+    "distinct_named_regions": 17,
+    "transect_years": 857
+  },
+  "after_geometry_screen": {
+    "distinct_transects": 538,
+    "distinct_named_regions": 15,
+    "transect_years": 721
+  },
+  "exact_visit_dates_in_release": false,
+  "image_timing_admitted": false
+}

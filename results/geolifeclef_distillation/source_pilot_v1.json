@@ -1,0 +1,278 @@
+{
+  "status": "passed",
+  "config_sha256": "7c1cd9c02221b37123c464100c8024e1bd5f7491f3cb45a890c2ae1bc537ab4b",
+  "source_roles": {
+    "train": {
+      "surveys": 2048,
+      "blocks": 151,
+      "ordered_survey_sha256": "549bd6a7b7d2d255b0a7484c925116ae1f224928cc5dac093e69d7c0631c1ad1"
+    },
+    "development": {
+      "surveys": 384,
+      "blocks": 12,
+      "ordered_survey_sha256": "ef3a15292c040b6029edcfd5ef961e080a299e41f4a60ae17eff4125f7bbc273"
+    }
+  },
+  "metadata_sha256": "9081dba275285b2aff7345ff1ace6540acffc9c040a54b651b192363da63b709",
+  "environmental_tables": {
+    "climate": {
+      "source": "EnvironmentalValues/ClimateAverage_1981-2010/GLC25-PA-train-bioclimatic.csv",
+      "sha256": "57700781e1c72ba0538ca4908abae51f8903b2269e5f72bb7e3b522e479863b7",
+      "columns": [
+        "Bio1",
+        "Bio2",
+        "Bio3",
+        "Bio4",
+        "Bio5",
+        "Bio6",
+        "Bio7",
+        "Bio8",
+        "Bio9",
+        "Bio10",
+        "Bio11",
+        "Bio12",
+        "Bio13",
+        "Bio14",
+        "Bio15",
+        "Bio16",
+        "Bio17",
+        "Bio18",
+        "Bio19"
+      ],
+      "missing_values": 0
+    },
+    "soil": {
+      "source": "EnvironmentalValues/SoilGrids/GLC25-PA-train-soilgrids.csv",
+      "sha256": "5a2cd17a01bc74f832c7406823a87d08cddac360f4d15547cd01b8d35536d884",
+      "columns": [
+        "Soilgrid-bdod",
+        "Soilgrid-cec",
+        "Soilgrid-cfvo",
+        "Soilgrid-clay",
+        "Soilgrid-nitrogen",
+        "Soilgrid-phh2o",
+        "Soilgrid-sand",
+        "Soilgrid-silt",
+        "Soilgrid-soc"
+      ],
+      "missing_values": 2017
+    }
+  },
+  "source_patch_geometry": {
+    "train": [
+      {
+        "dtype": "int16",
+        "crs": "IGNF:ETRS89LAEA",
+        "band_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "nodata": "-1.0",
+        "native_shape": [
+          64,
+          64
+        ],
+        "native_resolution": [
+          10.0,
+          10.0
+        ],
+        "surveys": 2048
+      }
+    ],
+    "development": [
+      {
+        "dtype": "int16",
+        "crs": "IGNF:ETRS89LAEA",
+        "band_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "nodata": "-1.0",
+        "native_shape": [
+          64,
+          64
+        ],
+        "native_resolution": [
+          10.0,
+          10.0
+        ],
+        "surveys": 384
+      }
+    ]
+  },
+  "source_read_seconds": {
+    "train": 735.1063059969999,
+    "development": 139.33676122499992
+  },
+  "vocabulary_sha256": "6824f608464efc84f600fc37e36ee73fd59d8eee3a2074c521fa34c4dc3aac73",
+  "source_species": 512,
+  "source_occurrence_coverage": {
+    "train": 0.8602601635831346,
+    "development": 0.9397739314729777
+  },
+  "top_k": 13,
+  "teacher_folds": [
+    {
+      "fold": 0,
+      "fit_surveys": 1024,
+      "soft_target_surveys": 1024,
+      "fit_blocks": 76,
+      "soft_target_blocks": 75,
+      "soft_target_order_sha256": "c8a8a37ef01d1599fa1e9bf36117b567869509d6d92e421deb67d5935ffac2c1",
+      "supported_species": 494,
+      "fits": {
+        "image_teacher": {
+          "updates": 176,
+          "epoch_mean_loss": [
+            0.06550410081399605,
+            0.046985616092570126,
+            0.04159444093238562,
+            0.038372106733731925,
+            0.03761442442191765,
+            0.03688053280347958,
+            0.03707434993702918,
+            0.03636652498971671
+          ],
+          "initial_state_sha256": "ca60c87b10ac3156613ba93d70f113733216ce1ca0124c3b91dc1971ecab107c"
+        },
+        "environment_teacher": {
+          "updates": 176,
+          "epoch_mean_loss": [
+            0.0655072676599957,
+            0.046959639177657664,
+            0.04146076051983982,
+            0.03825085563585162,
+            0.03706610342487693,
+            0.03593468415783718,
+            0.03547006304142997,
+            0.03484756965190172
+          ],
+          "initial_state_sha256": "ca60c87b10ac3156613ba93d70f113733216ce1ca0124c3b91dc1971ecab107c"
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "fit_surveys": 1024,
+      "soft_target_surveys": 1024,
+      "fit_blocks": 75,
+      "soft_target_blocks": 76,
+      "soft_target_order_sha256": "788b12ca9dfe24a5b2bab3c2ff888aeb72b4006e0ac14546c183c54daa754bf8",
+      "supported_species": 502,
+      "fits": {
+        "image_teacher": {
+          "updates": 176,
+          "epoch_mean_loss": [
+            0.0690660416148603,
+            0.04841742699500173,
+            0.042245349439326674,
+            0.03955511032836512,
+            0.039251450914889574,
+            0.03831962973345071,
+            0.03825911576859653,
+            0.03738263004925102
+          ],
+          "initial_state_sha256": "f1e4526199b5451dcd4f056551e30268e6870a987aa3dac48b1fdd81a265d44d"
+        },
+        "environment_teacher": {
+          "updates": 176,
+          "epoch_mean_loss": [
+            0.06904826639220119,
+            0.04838361561996862,
+            0.04213305772282183,
+            0.03899381111841649,
+            0.03798454866046086,
+            0.036744814075063914,
+            0.036301529937190935,
+            0.03513884620042518
+          ],
+          "initial_state_sha256": "f1e4526199b5451dcd4f056551e30268e6870a987aa3dac48b1fdd81a265d44d"
+        }
+      }
+    }
+  ],
+  "teacher_supported_target_fraction": 0.97265625,
+  "mean_supported_teacher_logit_distance": 0.254348486661911,
+  "student_fits": {
+    "labels": {
+      "updates": 344,
+      "epoch_mean_loss": [
+        0.4820204672869295,
+        0.41324908984825015,
+        0.39905300620011985,
+        0.3829884431324899,
+        0.37152715446427464,
+        0.3633017726242542,
+        0.3538150698877871,
+        0.34582738811150193
+      ],
+      "initial_state_sha256": "ed1d0e9ff74519a167fdf6077df2d086fe067d2dc15fbdf5082e29d3a3965a42"
+    },
+    "image_teacher": {
+      "updates": 344,
+      "epoch_mean_loss": [
+        3.3233073111623526,
+        3.2810456715524197,
+        3.2673282586038113,
+        3.2609204053878784,
+        3.258363798260689,
+        3.2564082723110914,
+        3.2537501230835915,
+        3.2525624837726355
+      ],
+      "initial_state_sha256": "ed1d0e9ff74519a167fdf6077df2d086fe067d2dc15fbdf5082e29d3a3965a42"
+    },
+    "environment_teacher": {
+      "updates": 344,
+      "epoch_mean_loss": [
+        3.293855967000127,
+        3.243934605270624,
+        3.227122848853469,
+        3.218874793499708,
+        3.2155254278331995,
+        3.2127227447927,
+        3.208828888833523,
+        3.2071432191878557
+      ],
+      "initial_state_sha256": "ed1d0e9ff74519a167fdf6077df2d086fe067d2dc15fbdf5082e29d3a3965a42"
+    }
+  },
+  "development_sample_f1": {
+    "labels": 0.24555719994430802,
+    "image_teacher": 0.2558757955756477,
+    "environment_teacher": 0.25885192956587233,
+    "frequency": 0.1820135288450296,
+    "teacher_image_teacher": 0.24497791794462884,
+    "teacher_environment_teacher": 0.2738678086145661
+  },
+  "checkpoint_sha256": "425d1832f145b38e30c8fb92cdbd48ecb3a295e6c7d7c74fca09692cc74a3c9a",
+  "ranks_sha256": "c935e23d0c5d9f1c30457a7f6b46f2221d72b22f2f6ae1d29e20349670235ddf",
+  "target_labels_read": false,
+  "competition_submission": false,
+  "gpu": "Tesla T4",
+  "torch": "2.11.0+cu130",
+  "elapsed_seconds": 933.3306226579999,
+  "finished_utc": "2026-11-29T16:19:49.907389+00:00",
+  "validation": {
+    "kernel": "nmavros/glc25-climate-soil-distill-source-v1-20261129",
+    "version": 1,
+    "status": "complete",
+    "notebook_code_sha256": "2d3be9e9a14174a7a1ecc2d252b2b697fce2ddbefe70ec4e3dcefa220f88dcdb",
+    "files_sha256": {
+      "source_distillation_encoders.pt": "425d1832f145b38e30c8fb92cdbd48ecb3a295e6c7d7c74fca09692cc74a3c9a",
+      "source_distillation_ranks.npz": "c935e23d0c5d9f1c30457a7f6b46f2221d72b22f2f6ae1d29e20349670235ddf",
+      "source_distillation_report.json": "8f1419304529aa6ea71cd06edd6c9b10182a738b50844350aeb90c34e386bc76"
+    },
+    "verified_at_utc": "2026-11-29T16:20:39.417235+00:00",
+    "target_head_feature_sha256": {
+      "labels": "864d62ae396ac781c9a2a58eb4aaaaf4cf4e00ce3fdf415e2ae49588e609eb04",
+      "image_teacher": "f576306ee10d6578fb25571226b2254fa3c01d6997c447cab9a871490e850138",
+      "environment_teacher": "617bb6a12ad616ee9cb399c9a77e3b9c54669c961606f01ead6fb6949069ac88"
+    },
+    "source_roles_rankings_and_matched_updates_reconciled": true
+  }
+}

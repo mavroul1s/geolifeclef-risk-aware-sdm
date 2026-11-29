@@ -1,0 +1,27 @@
+{
+  "assessment_outcomes_read": false,
+  "buffer_km": 20,
+  "analysis": "The existing pinned metadata and image cache, after prior exposure removal",
+  "cohorts": {
+    "ausplots": {
+      "metadata_candidate_locations": 422,
+      "groups_with_assessment_outcomes": 81,
+      "remaining_candidate_locations": 4,
+      "remaining_independent_groups": 2,
+      "remaining_ready_locations": 0,
+      "remaining_groups_with_verified_imagery": 0,
+      "candidate_metadata_sha256": "4fa5ebf47bf661e2f55cf1e4e7f13526f433f04ff324297425f2c6ce139229b0",
+      "previously_inspected_manifest_sha256": "af72f6fe08225b2041414d7224b779dd22f117a2ab416ebc28721d1ecdf37665"
+    },
+    "neon": {
+      "metadata_candidate_locations": 733,
+      "groups_with_assessment_outcomes": 24,
+      "remaining_candidate_locations": 0,
+      "remaining_independent_groups": 0,
+      "remaining_ready_locations": 0,
+      "remaining_groups_with_verified_imagery": 0,
+      "candidate_metadata_sha256": "d336139b874ee3f46a87c325d0658c7f39dc2a1c507cbe229cda3466c980b146",
+      "previously_inspected_manifest_sha256": "f934d6beae68aeef7a81e1bc92d5e3afa5b58daec80167b7b1120ede74f5ea0a"
+    }
+  }
+}

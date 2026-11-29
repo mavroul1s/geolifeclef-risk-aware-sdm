@@ -16,10 +16,12 @@ from prepare_geolifeclef_target_inputs import TARGET, atomic_json
 OUTPUTS = {"target_transfer_report.json": 256 * 1024, "target_transfer_row_scores.npz": 1024**2}
 
 
-def collect(role, version, wait_minutes):
+def collect(role, version, wait_minutes, *, base=None, output_limits=None):
     from kaggle.api.kaggle_api_extended import KaggleApi
 
-    bundle = TARGET / f"{role}_kaggle"
+    base = TARGET if base is None else base
+    output_limits = OUTPUTS if output_limits is None else output_limits
+    bundle = base / f"{role}_kaggle"
     contract = json.loads((bundle / "contract.json").read_text())
     reference = contract["notebook"]
     owner, slug = reference.split("/")
@@ -55,19 +57,19 @@ def collect(role, version, wait_minutes):
     result = api.process_response(api.kernel_output_with_http_info(owner, slug))
     head()
     if status != "complete":
-        failed = TARGET / f"{role}_kaggle_failed_v{version}.log"
+        failed = base / f"{role}_kaggle_failed_v{version}.log"
         with failed.open("x") as stream:
             stream.write(result.get("log") or status)
         raise RuntimeError(f"Private {role} Kaggle version {version} finished with status {status}")
     names = [value["fileName"] for value in result["files"]]
-    if sorted(names) != sorted(OUTPUTS):
-        raise ValueError("Kaggle did not return exactly the two expected target artifacts")
+    if sorted(names) != sorted(output_limits):
+        raise ValueError("Kaggle did not return the expected artifacts")
 
-    directory = TARGET / f"{role}_kaggle_output"
+    directory = base / f"{role}_kaggle_output"
     if directory.exists():
         raise FileExistsError(directory)
     checksums = {}
-    with tempfile.TemporaryDirectory(prefix=".kaggle-output-", dir=TARGET) as scratch:
+    with tempfile.TemporaryDirectory(prefix=".kaggle-output-", dir=base) as scratch:
         staging = Path(scratch) / directory.name
         staging.mkdir()
         for item in result["files"]:
@@ -75,8 +77,8 @@ def collect(role, version, wait_minutes):
             if urlsplit(url).scheme != "https":
                 raise ValueError("Kaggle returned a non-HTTPS download")
             with urlopen(url, timeout=40) as response:
-                payload = response.read(OUTPUTS[name] + 1)
-            if not 0 < len(payload) <= OUTPUTS[name]:
+                payload = response.read(output_limits[name] + 1)
+            if not 0 < len(payload) <= output_limits[name]:
                 raise ValueError("A returned Kaggle artifact exceeds its expected size")
             checksums[name] = hashlib.sha256(payload).hexdigest()
             (staging / name).write_bytes(payload)

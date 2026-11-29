@@ -2,7 +2,52 @@
 
 ## Current thesis goal
 
-Use the GeoLifeCLEF 2025 neural model as the flagship for the thesis. Test whether
+Test whether knowledge distillation from a climate-and-soil teacher lets a
+Sentinel-2 model match a conventional supervised model with half as many field
+inventories. Compare both students at the same half-label budget to measure
+the gain from distillation. An image-teacher control tests the added value of
+environmental information. The first GeoLifeCLEF test uses a reduced-input
+v32 attention specialist and the same Sentinel-2 architecture in all student
+arms. The field pilot uses previously inspected geography.
+[Distillation pilot design](geolifeclef_distillation_pilot_v1.md).
+
+## Distillation pilot progress
+
+The verified source pilot finished on Tesla T4 in 933.33 seconds. It used
+2,048 GeoLifeCLEF training surveys in 151 blocks and 384 development surveys in
+12 blocks, with 512 species in the source vocabulary. Average sample-F1 for
+the same Sentinel-2 student was .24556 with labels, .25588 with the image
+teacher and .25885 with the climate-and-soil teacher. All students used 344
+updates. The environmental and image teacher scores were .27387 and .24498.
+Reading the 2,432 source patches took 874.44 seconds. Verified checkpoints
+load into new field classifiers. [Source pilot results](../results/geolifeclef_distillation/source_pilot_v1.json).
+
+The matched field pilot finished on Tesla T4 in 269.07 seconds and reused
+the 288 AusPlots and 500 NEON plots in five outer folds and two seeds.
+
+| Cohort | Supervised half | Image teacher half | Climate and soil teacher half | Supervised full |
+|---|---:|---:|---:|---:|
+| AusPlots | .11724 | .11735 | .11430 | .12596 |
+| NEON | .14656 | .13758 | .13869 | .14289 |
+
+At the same half-label budget, the climate-and-soil student scores
+.00293 lower on AusPlots and .00786 lower on NEON than supervision alone. Against
+full-label supervision, the differences are −.01166 and −.00419, with
+descriptive lower bounds −.02648 and −.03320. Both lower bounds are below
+the proposed −.005 margin. The pilot leaves the label-saving target unmet.
+These estimates describe the previously inspected field cohorts under the
+2,048-survey source budget. [Verified field pilot](../results/geolifeclef_distillation/field_pilot_v1.json).
+
+The pinned field archive provides no new geographic group with verified imagery
+after reserving exposed areas. An outcome-blind metadata screen of MIREN v3
+found 538 candidate transects in 15 regions. Its public release records years,
+and exact visit dates and imagery still need verification.
+[Existing field geography](../results/geolifeclef_distillation/confirmation_geography_v1.json) ·
+[MIREN preflight](../results/geolifeclef_distillation/miren_metadata_v1.json).
+
+## Previous supervised-transfer question
+
+The earlier GeoLifeCLEF 2025 study tested whether
 its Sentinel-2 encoder, pretrained to predict plant species in Europe, improves
 species-set predictions in independently held-out regions of Australia's AusPlots
 and North America's NEON. The matched comparison uses the same network, target
@@ -10,7 +55,7 @@ inputs, inventory labels and adaptation budget for pretrained and randomly
 initialized weights. The historical v32 competition score is the source benchmark.
 Target performance will be measured separately with paired sample-F1.
 
-The proposed publication criterion is a held-out improvement of at least
+The original criterion was a held-out improvement of at least
 **0.01 sample-F1 in each dataset**, with simultaneous 95% lower confidence bounds
 above zero. The design targets at least 200 distinct assessment plots and
 12 spatial groups per dataset, subject to field-record quality, satellite

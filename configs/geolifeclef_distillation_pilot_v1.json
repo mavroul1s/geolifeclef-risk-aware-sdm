@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "source": {
+    "seed": 20261129,
+    "train_limit": 2048,
+    "development_limit": 384,
+    "maximum_species": 512,
+    "epochs": 8,
+    "batch_size": 48,
+    "maximum_minutes": 35,
+    "read_workers": 8,
+    "teacher_folds": 2,
+    "minimum_teacher_occurrences": 3,
+    "temperature": 2.0,
+    "distillation_weight": 1.0,
+    "metadata_sha256": "9081dba275285b2aff7345ff1ace6540acffc9c040a54b651b192363da63b709",
+    "environmental_tables": {
+      "climate": "EnvironmentalValues/ClimateAverage_1981-2010/GLC25-PA-train-bioclimatic.csv",
+      "soil": "EnvironmentalValues/SoilGrids/GLC25-PA-train-soilgrids.csv"
+    }
+  },
+  "field": {
+    "folds": 5,
+    "seeds": [20261129, 20261130],
+    "subset_seed": 821971,
+    "maximum_minutes": 35,
+    "equal_label_practical_gain": 0.01,
+    "full_label_noninferiority_margin": 0.005
+  }
+}

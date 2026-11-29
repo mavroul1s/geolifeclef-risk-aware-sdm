@@ -1,0 +1,745 @@
+{
+  "status": "passed",
+  "role": "previously_inspected_field_development",
+  "config_sha256": "7c1cd9c02221b37123c464100c8024e1bd5f7491f3cb45a890c2ae1bc537ab4b",
+  "inputs_sha256": "feea4ba278bb6a15b69f06cf3696b271ca032df6138ab10a26c3eb1e82e140d7",
+  "checkpoint_sha256": "425d1832f145b38e30c8fb92cdbd48ecb3a295e6c7d7c74fca09692cc74a3c9a",
+  "target_policy_sha256": "6356a946d86fe6891e5d59337f8db26e43c20324011d3e9890e1f5f3b7f596ab",
+  "ranks_sha256": "11ca141933cb762be495a53af1384214c0580c77405ac0f40b61efa9e1f93286",
+  "cohorts": {
+    "ausplots": {
+      "sample_f1": {
+        "labels_half": 0.11723650368598555,
+        "image_teacher_half": 0.1173504999978277,
+        "environment_teacher_half": 0.11430318160117826,
+        "labels_full": 0.12596364806822094
+      },
+      "descriptive_paired_differences": {
+        "environment_vs_labels_half": {
+          "mean_gain": -0.0029333220848072787,
+          "simultaneous_lower_bound": -0.009413808220557249,
+          "groups": 81,
+          "plots": 288,
+          "largest_group_fraction": 0.059027777777777776
+        },
+        "environment_half_vs_labels_full": {
+          "mean_gain": -0.011660466467042682,
+          "simultaneous_lower_bound": -0.026480318474799435,
+          "groups": 81,
+          "plots": 288,
+          "largest_group_fraction": 0.059027777777777776
+        },
+        "environment_vs_image_teacher_half": {
+          "mean_gain": -0.0030473183966494505,
+          "simultaneous_lower_bound": -0.009068877850450383,
+          "groups": 81,
+          "plots": 288,
+          "largest_group_fraction": 0.059027777777777776
+        }
+      },
+      "pilot_point_targets": {
+        "equal_label_gain": false,
+        "full_reference_noninferiority": false,
+        "environmental_teacher_advantage": false
+      },
+      "descriptive_per_comparison_lower_tail": 0.008333333333333333,
+      "heldout_occurrence_support": {
+        "half": 0.34154275092936803,
+        "full": 0.47109665427509295
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "evaluation_plots": 59,
+          "evaluation_groups": 16,
+          "budgets": {
+            "half": {
+              "adaptation_plots": 114,
+              "supported_species": 412,
+              "top_k": 34,
+              "updates": 100
+            },
+            "full": {
+              "adaptation_plots": 229,
+              "supported_species": 827,
+              "top_k": 34,
+              "updates": 200
+            }
+          },
+          "seeds": [
+            {
+              "seed": 20261129,
+              "arms": {
+                "labels_half": {
+                  "head_initial_sha256": "92e396a8b230001f4a689f23ed1932d6f702bfd6f3ab4cce3ba602ab9da665b2",
+                  "updates": 100
+                },
+                "image_teacher_half": {
+                  "head_initial_sha256": "92e396a8b230001f4a689f23ed1932d6f702bfd6f3ab4cce3ba602ab9da665b2",
+                  "updates": 100
+                },
+                "environment_teacher_half": {
+                  "head_initial_sha256": "92e396a8b230001f4a689f23ed1932d6f702bfd6f3ab4cce3ba602ab9da665b2",
+                  "updates": 100
+                },
+                "labels_full": {
+                  "head_initial_sha256": "a2b081fdc870b9105bd0c3837691044061d1263ba019768585cd9b0c44d28db7",
+                  "updates": 200
+                }
+              }
+            },
+            {
+              "seed": 20261130,
+              "arms": {
+                "labels_half": {
+                  "head_initial_sha256": "11403f4599303deba4a470015372b69a3b83e4d39e955f3ddcc931b3bf7fda09",
+                  "updates": 100
+                },
+                "image_teacher_half": {
+                  "head_initial_sha256": "11403f4599303deba4a470015372b69a3b83e4d39e955f3ddcc931b3bf7fda09",
+                  "updates": 100
+                },
+                "environment_teacher_half": {
+                  "head_initial_sha256": "11403f4599303deba4a470015372b69a3b83e4d39e955f3ddcc931b3bf7fda09",
+                  "updates": 100
+                },
+                "labels_full": {
+                  "head_initial_sha256": "3e474d80c057a3e34389ee07e8261cc064aea128a52d6aac8c647a8efc8ecd86",
+                  "updates": 200
+                }
+              }
+            }
+          ]
+        },
+        {
+          "fold": 1,
+          "evaluation_plots": 58,
+          "evaluation_groups": 16,
+          "budgets": {
+            "half": {
+              "adaptation_plots": 115,
+              "supported_species": 459,
+              "top_k": 35,
+              "updates": 100
+            },
+            "full": {
+              "adaptation_plots": 230,
+              "supported_species": 887,
+              "top_k": 34,
+              "updates": 200
+            }
+          },
+          "seeds": [
+            {
+              "seed": 20261129,
+              "arms": {
+                "labels_half": {
+                  "head_initial_sha256": "f5f0f424fba4c466682b0ea8f485196d02dfb3e1325780656feace036eda09b3",
+                  "updates": 100
+                },
+                "image_teacher_half": {
+                  "head_initial_sha256": "f5f0f424fba4c466682b0ea8f485196d02dfb3e1325780656feace036eda09b3",
+                  "updates": 100
+                },
+                "environment_teacher_half": {
+                  "head_initial_sha256": "f5f0f424fba4c466682b0ea8f485196d02dfb3e1325780656feace036eda09b3",
+                  "updates": 100
+                },
+                "labels_full": {
+                  "head_initial_sha256": "be1c53f2d4da76fbd11781b001571594de5a682fe810fb333dfff66440f04b3c",
+                  "updates": 200
+                }
+              }
+            },
+            {
+              "seed": 20261130,
+              "arms": {
+                "labels_half": {
+                  "head_initial_sha256": "5e1f7b3555556a3d8904ddf757a8a1a72e5446a704ac166b846cfa2aef2f4fd0",
+                  "updates": 100
+                },
+                "image_teacher_half": {
+                  "head_initial_sha256": "5e1f7b3555556a3d8904ddf757a8a1a72e5446a704ac166b846cfa2aef2f4fd0",
+                  "updates": 100
+                },
+                "environment_teacher_half": {
+                  "head_initial_sha256": "5e1f7b3555556a3d8904ddf757a8a1a72e5446a704ac166b846cfa2aef2f4fd0",
+                  "updates": 100
+                },
+                "labels_full": {
+                  "head_initial_sha256": "2d70f0270264542d062456ed7afb876537d5395cabcd4c3592545e2fba2a76f3",
+                  "updates": 200
+                }
+              }
+            }
+          ]
+        },
+        {
+          "fold": 2,
+          "evaluation_plots": 55,
+          "evaluation_groups": 16,
+          "budgets": {
+            "half": {
+              "adaptation_plots": 116,
+              "supported_species": 441,
+              "top_k": 35,
+              "updates": 100
+            },
+            "full": {
+              "adaptation_plots": 233,
+              "supported_species": 840,
+              "top_k": 34,
+              "updates": 200
+            }
+          },
+          "seeds": [
+            {
+              "seed": 20261129,
+              "arms": {
+                "labels_half": {
+                  "head_initial_sha256": "f5319cced1856d1fbcdf9c591356df16461f8ddaed8d37bd01dffb9c22b0ccc8",
+                  "updates": 100
+                },
+                "image_teacher_half": {
+                  "head_initial_sha256": "f5319cced1856d1fbcdf9c591356df16461f8ddaed8d37bd01dffb9c22b0ccc8",
+                  "updates": 100
+                },
+                "environment_teacher_half": {
+                  "head_initial_sha256": "f5319cced1856d1fbcdf9c591356df16461f8ddaed8d37bd01dffb9c22b0ccc8",
+                  "updates": 100
+                },
+                "labels_full": {
+                  "head_initial_sha256": "8cb9ca855fd750b7dbb8d7a51f1688584df1bf21b905e92e3e99d17608544872",
+                  "updates": 200
+                }
+              }
+            },
+            {
+              "seed": 20261130,
+              "arms": {
+                "labels_half": {
+                  "head_initial_sha256": "0cf19e2725ea0d22b74bff9941c42724a076748ec0418e5fa604deb0d9ab997a",
+                  "updates": 100
+                },
+                "image_teacher_half": {
+                  "head_initial_sha256": "0cf19e2725ea0d22b74bff9941c42724a076748ec0418e5fa604deb0d9ab997a",
+                  "updates": 100
+                },
+                "environment_teacher_half": {
+                  "head_initial_sha256": "0cf19e2725ea0d22b74bff9941c42724a076748ec0418e5fa604deb0d9ab997a",
+                  "updates": 100
+                },
+                "labels_full": {
+                  "head_initial_sha256": "574825af2c974a4919bdbc79c86b3c823eec95cf941bd05339bd59136548f180",
+                  "updates": 200
+                }
+              }
+            }
+          ]
+        },
+        {
+          "fold": 3,
+          "evaluation_plots": 58,
+          "evaluation_groups": 16,
+          "budgets": {
+            "half": {
+              "adaptation_plots": 115,
+              "supported_species": 433,
+              "top_k": 35,
+              "updates": 100
+            },
+            "full": {
+              "adaptation_plots": 230,
+              "supported_species": 854,
+              "top_k": 35,
+              "updates": 200
+            }
+          },
+          "seeds": [
+            {
+              "seed": 20261129,
+              "arms": {
+                "labels_half": {
+                  "head_initial_sha256": "05c8e4d2299f36dba9a19862e2a196de583bb6d66d03975b793b7066d365f712",
+                  "updates": 100
+                },
+                "image_teacher_half": {
+                  "head_initial_sha256": "05c8e4d2299f36dba9a19862e2a196de583bb6d66d03975b793b7066d365f712",
+                  "updates": 100
+                },
+                "environment_teacher_half": {
+                  "head_initial_sha256": "05c8e4d2299f36dba9a19862e2a196de583bb6d66d03975b793b7066d365f712",
+                  "updates": 100
+                },
+                "labels_full": {
+                  "head_initial_sha256": "080a5e998e5b9bf65c59946b752222ce620a76eda0d7d07c6dbdb52873fe8837",
+                  "updates": 200
+                }
+              }
+            },
+            {
+              "seed": 20261130,
+              "arms": {
+                "labels_half": {
+                  "head_initial_sha256": "77e64bc931d58ff3a12bc038752983534878255fe2a54179b6b78293d03c3dff",
+                  "updates": 100
+                },
+                "image_teacher_half": {
+                  "head_initial_sha256": "77e64bc931d58ff3a12bc038752983534878255fe2a54179b6b78293d03c3dff",
+                  "updates": 100
+                },
+                "environment_teacher_half": {
+                  "head_initial_sha256": "77e64bc931d58ff3a12bc038752983534878255fe2a54179b6b78293d03c3dff",
+                  "updates": 100
+                },
+                "labels_full": {
+                  "head_initial_sha256": "4a3d96abeadc84ec1206b6f970b9e6ae0390a6347cda3ae7c20c9054712dac4b",
+                  "updates": 200
+                }
+              }
+            }
+          ]
+        },
+        {
+          "fold": 4,
+          "evaluation_plots": 58,
+          "evaluation_groups": 17,
+          "budgets": {
+            "half": {
+              "adaptation_plots": 115,
+              "supported_species": 436,
+              "top_k": 37,
+              "updates": 100
+            },
+            "full": {
+              "adaptation_plots": 230,
+              "supported_species": 836,
+              "top_k": 35,
+              "updates": 200
+            }
+          },
+          "seeds": [
+            {
+              "seed": 20261129,
+              "arms": {
+                "labels_half": {
+                  "head_initial_sha256": "90d50e766cb3743e87a984da72b353925a44526dd22d261f7b6f56c0636de299",
+                  "updates": 100
+                },
+                "image_teacher_half": {
+                  "head_initial_sha256": "90d50e766cb3743e87a984da72b353925a44526dd22d261f7b6f56c0636de299",
+                  "updates": 100
+                },
+                "environment_teacher_half": {
+                  "head_initial_sha256": "90d50e766cb3743e87a984da72b353925a44526dd22d261f7b6f56c0636de299",
+                  "updates": 100
+                },
+                "labels_full": {
+                  "head_initial_sha256": "5f6eb1ca51aba639a81bc0c7d6035fe0932f0f200fb1e86c19be13210b7e2b13",
+                  "updates": 200
+                }
+              }
+            },
+            {
+              "seed": 20261130,
+              "arms": {
+                "labels_half": {
+                  "head_initial_sha256": "5e5d0fc2bdb50b0a8f9ad7a1cfe30a5ab52f29ce80cf8f55291c0688ea01cc48",
+                  "updates": 100
+                },
+                "image_teacher_half": {
+                  "head_initial_sha256": "5e5d0fc2bdb50b0a8f9ad7a1cfe30a5ab52f29ce80cf8f55291c0688ea01cc48",
+                  "updates": 100
+                },
+                "environment_teacher_half": {
+                  "head_initial_sha256": "5e5d0fc2bdb50b0a8f9ad7a1cfe30a5ab52f29ce80cf8f55291c0688ea01cc48",
+                  "updates": 100
+                },
+                "labels_full": {
+                  "head_initial_sha256": "c91519d3e639f5f62eac75723316c2289b71f153accb237ba121e3cf53fb05f6",
+                  "updates": 200
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "neon": {
+      "sample_f1": {
+        "labels_half": 0.1465552665486266,
+        "image_teacher_half": 0.13758249181321747,
+        "environment_teacher_half": 0.13869301111212753,
+        "labels_full": 0.14288749645162005
+      },
+      "descriptive_paired_differences": {
+        "environment_vs_labels_half": {
+          "mean_gain": -0.00786225543649905,
+          "simultaneous_lower_bound": -0.020101980528332248,
+          "groups": 24,
+          "plots": 500,
+          "largest_group_fraction": 0.108
+        },
+        "environment_half_vs_labels_full": {
+          "mean_gain": -0.004194485339492508,
+          "simultaneous_lower_bound": -0.033198046415227896,
+          "groups": 24,
+          "plots": 500,
+          "largest_group_fraction": 0.108
+        },
+        "environment_vs_image_teacher_half": {
+          "mean_gain": 0.0011105192989100618,
+          "simultaneous_lower_bound": -0.007932675627005652,
+          "groups": 24,
+          "plots": 500,
+          "largest_group_fraction": 0.108
+        }
+      },
+      "pilot_point_targets": {
+        "equal_label_gain": false,
+        "full_reference_noninferiority": true,
+        "environmental_teacher_advantage": true
+      },
+      "descriptive_per_comparison_lower_tail": 0.008333333333333333,
+      "heldout_occurrence_support": {
+        "half": 0.3482148600836282,
+        "full": 0.4023158571888067
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "evaluation_plots": 98,
+          "evaluation_groups": 4,
+          "budgets": {
+            "half": {
+              "adaptation_plots": 201,
+              "supported_species": 362,
+              "top_k": 25,
+              "updates": 180
+            },
+            "full": {
+              "adaptation_plots": 402,
+              "supported_species": 508,
+              "top_k": 25,
+              "updates": 340
+            }
+          },
+          "seeds": [
+            {
+              "seed": 20261129,
+              "arms": {
+                "labels_half": {
+                  "head_initial_sha256": "6ad4068a8ac1bfb543776686fd937525ad2bcf42d4fffabe303819985214f340",
+                  "updates": 180
+                },
+                "image_teacher_half": {
+                  "head_initial_sha256": "6ad4068a8ac1bfb543776686fd937525ad2bcf42d4fffabe303819985214f340",
+                  "updates": 180
+                },
+                "environment_teacher_half": {
+                  "head_initial_sha256": "6ad4068a8ac1bfb543776686fd937525ad2bcf42d4fffabe303819985214f340",
+                  "updates": 180
+                },
+                "labels_full": {
+                  "head_initial_sha256": "509d9d57d290507949ccd78a1e1a2e9c382b9c14a9776bc8c3010369251eb4c8",
+                  "updates": 340
+                }
+              }
+            },
+            {
+              "seed": 20261130,
+              "arms": {
+                "labels_half": {
+                  "head_initial_sha256": "e2a0308f84629885c846996f9684eca88e36a05a2f38e0345ef95e862719a3b7",
+                  "updates": 180
+                },
+                "image_teacher_half": {
+                  "head_initial_sha256": "e2a0308f84629885c846996f9684eca88e36a05a2f38e0345ef95e862719a3b7",
+                  "updates": 180
+                },
+                "environment_teacher_half": {
+                  "head_initial_sha256": "e2a0308f84629885c846996f9684eca88e36a05a2f38e0345ef95e862719a3b7",
+                  "updates": 180
+                },
+                "labels_full": {
+                  "head_initial_sha256": "4a6f2420475baa544d1b8e1504b692f25ab6e46039d1cf7a273890cec0efa347",
+                  "updates": 340
+                }
+              }
+            }
+          ]
+        },
+        {
+          "fold": 1,
+          "evaluation_plots": 99,
+          "evaluation_groups": 5,
+          "budgets": {
+            "half": {
+              "adaptation_plots": 200,
+              "supported_species": 404,
+              "top_k": 27,
+              "updates": 180
+            },
+            "full": {
+              "adaptation_plots": 401,
+              "supported_species": 547,
+              "top_k": 27,
+              "updates": 340
+            }
+          },
+          "seeds": [
+            {
+              "seed": 20261129,
+              "arms": {
+                "labels_half": {
+                  "head_initial_sha256": "02c6de71efeefa3da4830777f8ce62dc37facd48f1b0caf2bb861582d8668f3e",
+                  "updates": 180
+                },
+                "image_teacher_half": {
+                  "head_initial_sha256": "02c6de71efeefa3da4830777f8ce62dc37facd48f1b0caf2bb861582d8668f3e",
+                  "updates": 180
+                },
+                "environment_teacher_half": {
+                  "head_initial_sha256": "02c6de71efeefa3da4830777f8ce62dc37facd48f1b0caf2bb861582d8668f3e",
+                  "updates": 180
+                },
+                "labels_full": {
+                  "head_initial_sha256": "9e736537d47d1cbd5fabd85bbd37133e42bef909fbbf61b4c98aee51561f8deb",
+                  "updates": 340
+                }
+              }
+            },
+            {
+              "seed": 20261130,
+              "arms": {
+                "labels_half": {
+                  "head_initial_sha256": "b8af503c20e5278af61fa0a4c55ad7a9a94d1b34ab46ddbedae07d097c907b4e",
+                  "updates": 180
+                },
+                "image_teacher_half": {
+                  "head_initial_sha256": "b8af503c20e5278af61fa0a4c55ad7a9a94d1b34ab46ddbedae07d097c907b4e",
+                  "updates": 180
+                },
+                "environment_teacher_half": {
+                  "head_initial_sha256": "b8af503c20e5278af61fa0a4c55ad7a9a94d1b34ab46ddbedae07d097c907b4e",
+                  "updates": 180
+                },
+                "labels_full": {
+                  "head_initial_sha256": "18cad7582b1d942fe0551e1f0a15f729e31e99d5b7b851512837f25786abd28c",
+                  "updates": 340
+                }
+              }
+            }
+          ]
+        },
+        {
+          "fold": 2,
+          "evaluation_plots": 102,
+          "evaluation_groups": 5,
+          "budgets": {
+            "half": {
+              "adaptation_plots": 199,
+              "supported_species": 311,
+              "top_k": 22,
+              "updates": 180
+            },
+            "full": {
+              "adaptation_plots": 398,
+              "supported_species": 442,
+              "top_k": 23,
+              "updates": 340
+            }
+          },
+          "seeds": [
+            {
+              "seed": 20261129,
+              "arms": {
+                "labels_half": {
+                  "head_initial_sha256": "82a0c2864d711c942df3517366f3593255a09982472eb382dc66bde700c4a742",
+                  "updates": 180
+                },
+                "image_teacher_half": {
+                  "head_initial_sha256": "82a0c2864d711c942df3517366f3593255a09982472eb382dc66bde700c4a742",
+                  "updates": 180
+                },
+                "environment_teacher_half": {
+                  "head_initial_sha256": "82a0c2864d711c942df3517366f3593255a09982472eb382dc66bde700c4a742",
+                  "updates": 180
+                },
+                "labels_full": {
+                  "head_initial_sha256": "fb45eb3b00d286189d16085aac54dd297b51424ae0dabfca2633857cc4ca23e1",
+                  "updates": 340
+                }
+              }
+            },
+            {
+              "seed": 20261130,
+              "arms": {
+                "labels_half": {
+                  "head_initial_sha256": "1d7994a35e2193d494ad3a321900bccc3fbf237eb1094cfdf8a4ef9c4197ae7b",
+                  "updates": 180
+                },
+                "image_teacher_half": {
+                  "head_initial_sha256": "1d7994a35e2193d494ad3a321900bccc3fbf237eb1094cfdf8a4ef9c4197ae7b",
+                  "updates": 180
+                },
+                "environment_teacher_half": {
+                  "head_initial_sha256": "1d7994a35e2193d494ad3a321900bccc3fbf237eb1094cfdf8a4ef9c4197ae7b",
+                  "updates": 180
+                },
+                "labels_full": {
+                  "head_initial_sha256": "a2a0072f8eda51dbcea799514cd4b4da5653b627439a5c31f9d8d9e870502eb4",
+                  "updates": 340
+                }
+              }
+            }
+          ]
+        },
+        {
+          "fold": 3,
+          "evaluation_plots": 100,
+          "evaluation_groups": 5,
+          "budgets": {
+            "half": {
+              "adaptation_plots": 200,
+              "supported_species": 359,
+              "top_k": 26,
+              "updates": 180
+            },
+            "full": {
+              "adaptation_plots": 400,
+              "supported_species": 483,
+              "top_k": 25,
+              "updates": 340
+            }
+          },
+          "seeds": [
+            {
+              "seed": 20261129,
+              "arms": {
+                "labels_half": {
+                  "head_initial_sha256": "1702d53bc4a4658ec97149becab4c6b2cc1a5eb6c49acf01e887b446889ac7b6",
+                  "updates": 180
+                },
+                "image_teacher_half": {
+                  "head_initial_sha256": "1702d53bc4a4658ec97149becab4c6b2cc1a5eb6c49acf01e887b446889ac7b6",
+                  "updates": 180
+                },
+                "environment_teacher_half": {
+                  "head_initial_sha256": "1702d53bc4a4658ec97149becab4c6b2cc1a5eb6c49acf01e887b446889ac7b6",
+                  "updates": 180
+                },
+                "labels_full": {
+                  "head_initial_sha256": "46fd23f7fd2125748e1e9f692dd8e688e67b1cb3a342f89b801b9d912c1a3d42",
+                  "updates": 340
+                }
+              }
+            },
+            {
+              "seed": 20261130,
+              "arms": {
+                "labels_half": {
+                  "head_initial_sha256": "8cf0e3a775a242e029233fd4535716f94dd9aa85caaf9b79a9e0eaaf11aecfbb",
+                  "updates": 180
+                },
+                "image_teacher_half": {
+                  "head_initial_sha256": "8cf0e3a775a242e029233fd4535716f94dd9aa85caaf9b79a9e0eaaf11aecfbb",
+                  "updates": 180
+                },
+                "environment_teacher_half": {
+                  "head_initial_sha256": "8cf0e3a775a242e029233fd4535716f94dd9aa85caaf9b79a9e0eaaf11aecfbb",
+                  "updates": 180
+                },
+                "labels_full": {
+                  "head_initial_sha256": "906b8cc09ee942e3d18dc2f81d4c8464c73c18323d3a34e901b1305c1b4bbdb4",
+                  "updates": 340
+                }
+              }
+            }
+          ]
+        },
+        {
+          "fold": 4,
+          "evaluation_plots": 101,
+          "evaluation_groups": 5,
+          "budgets": {
+            "half": {
+              "adaptation_plots": 199,
+              "supported_species": 358,
+              "top_k": 25,
+              "updates": 180
+            },
+            "full": {
+              "adaptation_plots": 399,
+              "supported_species": 475,
+              "top_k": 26,
+              "updates": 340
+            }
+          },
+          "seeds": [
+            {
+              "seed": 20261129,
+              "arms": {
+                "labels_half": {
+                  "head_initial_sha256": "448a8efc31a9e47e0efca565396623984658e3cd1c03cd0deebabc3a0d575f2b",
+                  "updates": 180
+                },
+                "image_teacher_half": {
+                  "head_initial_sha256": "448a8efc31a9e47e0efca565396623984658e3cd1c03cd0deebabc3a0d575f2b",
+                  "updates": 180
+                },
+                "environment_teacher_half": {
+                  "head_initial_sha256": "448a8efc31a9e47e0efca565396623984658e3cd1c03cd0deebabc3a0d575f2b",
+                  "updates": 180
+                },
+                "labels_full": {
+                  "head_initial_sha256": "7d557711e3b64b2861c2264ed6d0ca8c52ffe37321027dbc54fa9df3e283d8a8",
+                  "updates": 340
+                }
+              }
+            },
+            {
+              "seed": 20261130,
+              "arms": {
+                "labels_half": {
+                  "head_initial_sha256": "f148868ae50b97ce5284bc5383840033f8a31f39da975b0184c38f66fbd6c0c9",
+                  "updates": 180
+                },
+                "image_teacher_half": {
+                  "head_initial_sha256": "f148868ae50b97ce5284bc5383840033f8a31f39da975b0184c38f66fbd6c0c9",
+                  "updates": 180
+                },
+                "environment_teacher_half": {
+                  "head_initial_sha256": "f148868ae50b97ce5284bc5383840033f8a31f39da975b0184c38f66fbd6c0c9",
+                  "updates": 180
+                },
+                "labels_full": {
+                  "head_initial_sha256": "4878fec233a9d956631bcb817d32cf4e6c73d7e637a89ef37be5b9369c8743d3",
+                  "updates": 340
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "gpu": "Tesla T4",
+  "torch": "2.11.0+cu130",
+  "elapsed_seconds": 269.06577505200005,
+  "finished_utc": "2026-11-29T16:25:50.392867+00:00",
+  "fresh_assessment": false,
+  "competition_submission": false,
+  "validation": {
+    "kernel": "nmavros/glc25-climate-soil-distill-field-v1-20261129",
+    "version": 1,
+    "status": "complete",
+    "notebook_code_sha256": "135086aa78144b053aefc57adedc54451fbf54e37999bbef2c17ade5e58b7e37",
+    "files_sha256": {
+      "field_distillation_ranks.npz": "11ca141933cb762be495a53af1384214c0580c77405ac0f40b61efa9e1f93286",
+      "field_distillation_report.json": "7115b4aeaf94cdf10ee4154e64def2f0ec2d829ef7ae6e6402c3db9db458888e"
+    },
+    "verified_at_utc": "2026-11-29T16:26:13.135009+00:00",
+    "prediction_sets_scores_and_update_counts_reconciled": true
+  }
+}
