@@ -7,11 +7,13 @@ Sentinel-2 student in new geographic regions. The existing reliability studies
 use released SAGE models and NEON data to examine what incomplete field
 inventories can support.
 
-**Current status — 29 November 2026.** The climate-and-soil distillation pilot
-raises source development F1 from .24556 to .25885. In the field pilot the
-student loses .00293 on AusPlots and .00786 on NEON relative to the supervised
-student trained with the same number of inventories. The label-saving target
-remains unmet. [Distillation protocol and results](docs/geolifeclef_distillation_pilot_v1.md).
+**Current status — 30 November 2026.** At 20,000 GeoLifeCLEF fitting surveys,
+the climate-and-soil student scores .29843 source development F1, compared
+with .24149 for direct supervision. In the reused field cohorts, its gain
+at the same half-label budget is .00183 on AusPlots and −.00303 on NEON.
+The joint label-saving target remains unmet.
+[Scale comparison](docs/geolifeclef_distillation_scale_v1.md) ·
+[2,048-survey pilot](docs/geolifeclef_distillation_pilot_v1.md).
 
 The preceding supervised transfer comparison finished
 on Kaggle with 288 AusPlots and 500 NEON plots in independent held-out groups.

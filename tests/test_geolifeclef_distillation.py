@@ -2,11 +2,13 @@ import hashlib
 import json
 
 import numpy as np
+import pandas as pd
 import torch
 
 from build_geolifeclef_distillation_job import CONFIG, source_code
+from geolifeclef.transfer_sentinel import sentinel_channels
 from run_geolifeclef_distillation_source import (
-    distillation_loss, normalize_environment, teacher_partitions,
+    distillation_loss, expand_source_training, image_tensor, normalize_environment, teacher_partitions,
 )
 
 
@@ -18,6 +20,35 @@ def test_teacher_soft_targets_only_use_other_geographic_blocks():
         assert set(blocks[folds == fold]).isdisjoint(blocks[folds != fold])
     perm = np.array([5, 1, 0, 3, 2, 4, 7, 6])
     np.testing.assert_array_equal(teacher_partitions(blocks[perm], 2), folds[perm])
+
+
+def test_scale_expands_only_in_pilot_blocks_and_keeps_the_old_folds():
+    frame = pd.DataFrame({
+        "surveyId": np.arange(22),
+        "block": np.repeat(["a", "b", "c", "d", "unseen", "heldout"], [5, 5, 5, 5, 1, 1]),
+        "development": [False] * 21 + [True],
+    })
+    training = frame.iloc[[0, 1, 5, 10, 15, 16]].reset_index(drop=True)
+    folds = teacher_partitions(training.block.to_numpy(), 2)
+    expanded, partition = expand_source_training(frame, training, folds, 16, 2, 19)
+    assert expanded.surveyId.is_unique and expanded.surveyId.is_monotonic_increasing
+    assert set(expanded.block) == set(training.block)
+    assert not expanded.development.any()
+    assert np.bincount(partition).tolist() == [8, 8]
+    for fold in (0, 1):
+        assert set(expanded.loc[partition == fold, "block"]) == set(training.loc[folds == fold, "block"])
+        assert set(expanded.loc[partition == fold, "surveyId"]).issuperset(
+            training.loc[folds == fold, "surveyId"]
+        )
+
+
+def test_batched_source_images_preserve_pilot_preprocessing_and_order():
+    raw = np.random.default_rng(7).random((130, 4, 64, 64), dtype=np.float32).astype(np.float16)
+    roles = {"train": raw[:129], "development": raw[129:]}
+    mean, std = np.full(4, .3), np.full(4, .2)
+    expected = np.concatenate([sentinel_channels(array, mean, std) for array in roles.values()])
+    actual = image_tensor(roles, mean, std, torch.device("cpu"))
+    np.testing.assert_array_equal(actual.numpy(), expected)
 
 
 def test_environment_statistics_use_only_teacher_fitting_rows():

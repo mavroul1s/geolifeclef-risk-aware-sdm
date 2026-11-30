@@ -1,7 +1,7 @@
 """Build, retrieve and verify the private GeoLifeCLEF distillation experiments."""
 
 import argparse
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import hashlib
 import json
 import math
@@ -14,7 +14,9 @@ import torch
 from build_geolifeclef_transfer_source_job import ROOT, RUNNER, TRANSFER, V27, V29, select, write_json
 from collect_geolifeclef_target_transfer import collect
 from geolifeclef.transfer_sentinel import sentinel_channels
-from run_geolifeclef_distillation_field import FIELD_ARMS, field_array_metadata, field_plans, summarize_field
+from run_geolifeclef_distillation_field import (
+    FIELD_ARMS, field_array_metadata, field_plans, paired_field_contrasts, summarize_field,
+)
 from run_geolifeclef_distillation_source import (
     ARMS, array_sha, source_design, source_identity, source_scores, source_top_k,
 )
@@ -30,8 +32,12 @@ V32 = ROOT / "scripts" / "v32_notebook_core.py"
 FIELD_RUNNER = ROOT / "scripts" / "run_geolifeclef_distillation_field.py"
 TRANSFER_TARGET = ROOT / "scripts" / "run_geolifeclef_target_transfer.py"
 DIAGNOSTICS = ROOT / "scripts" / "geolifeclef_target_diagnostics.py"
-FIELD_PACKAGE = (ROOT / "data" / "geolifeclef_transfer" / "target_v1" /
-                 "diagnostics_nmavros_kaggle" / "dataset")
+TARGET_JOBS = ROOT / "data" / "geolifeclef_transfer" / "target_v1"
+FIELD_PACKAGES = {
+    "nmavros": TARGET_JOBS / "diagnostics_nmavros_kaggle" / "dataset",
+    "con1los": TARGET_JOBS / "assessment_kaggle" / "dataset",
+}
+FIELD_PACKAGE = FIELD_PACKAGES["nmavros"]
 SOURCE_OUTPUTS = {
     "source_distillation_report.json": 128 * 1024,
     "source_distillation_ranks.npz": 1024**2,
@@ -178,11 +184,11 @@ from torch import nn"""
     ]) + "\n"
 
 
-def field_package(anchor=None):
-    contract = json.loads((FIELD_PACKAGE.parent.parent / "assessment_kaggle" / "contract.json").read_text())
-    path = FIELD_PACKAGE / "target_transfer_inputs_v1.json"
+def field_package(anchor=None, *, package=FIELD_PACKAGE):
+    contract = json.loads((TARGET_JOBS / "assessment_kaggle" / "contract.json").read_text())
+    path = package / "target_transfer_inputs_v1.json"
     inputs = json.loads(path.read_text())
-    policy = FIELD_PACKAGE / "target_transfer_policy.json"
+    policy = package / "target_transfer_policy.json"
     if (file_sha(path) != contract["package_sha256"] or file_sha(policy) != contract["policy_sha256"]
             or inputs["role"] != "assessment"):
         raise ValueError("The historical numeric field package changed")
@@ -190,7 +196,7 @@ def field_package(anchor=None):
         file_sha(path) != anchor["inputs_sha256"] or file_sha(policy) != anchor["target_policy_sha256"]
     ):
         raise ValueError("The numeric package or target policy differs from the field pilot")
-    dataset = json.loads((FIELD_PACKAGE / "dataset-metadata.json").read_text())["id"]
+    dataset = json.loads((package / "dataset-metadata.json").read_text())["id"]
     return inputs, json.loads(policy.read_text()), dataset, file_sha(path), file_sha(policy)
 
 
@@ -201,12 +207,13 @@ def build_field(study, account):
     config = json.loads(study.config.read_text())
     if source["config_sha256"] != file_sha(study.config):
         raise ValueError("The source checkpoint has a different training contract")
-    inputs, policy, dataset, input_sha, target_policy_sha = field_package(config.get("field_anchor"))
+    package = FIELD_PACKAGES[account]
+    inputs, policy, dataset, input_sha, target_policy_sha = field_package(config.get("field_anchor"), package=package)
     kernel = source["validation"]["kernel"]
     if not all(value.split("/")[0] == account for value in (kernel, dataset)):
         raise ValueError("Both private mounts must belong to the authenticated account")
     for name in policy["cohorts"]:
-        _, truth, _, fold, group, _ = arrays(FIELD_PACKAGE / f"{name}.npz",
+        _, truth, _, fold, group, _ = arrays(package / f"{name}.npz",
                                             inputs["cohorts"][name]["array_sha256"], config["field"]["folds"])
         field_plans(truth, fold, group, config["field"], policy)
     checkpoint_sha = source["checkpoint_sha256"]
@@ -279,6 +286,11 @@ def verify_source(study):
             raise ValueError("Some source inputs do not follow the pinned Sentinel geometry")
     if {name: data["source"] for name, data in report["environmental_tables"].items()} != config["environmental_tables"]:
         raise ValueError("The teacher read unexpected environmental sources")
+    if study.name == "scale":
+        pilot = json.loads(STUDIES["pilot"].report("source").read_text())
+        for name, data in report["environmental_tables"].items():
+            if any(data[key] != pilot["environmental_tables"][name][key] for key in ("sha256", "columns")):
+                raise ValueError("A source environmental table differs from the pilot")
     folds = report["teacher_folds"]
     if [row["fold"] for row in folds] != list(range(config["teacher_folds"])):
         raise ValueError("The source teacher folds are incomplete")
@@ -328,25 +340,10 @@ def check_fits(fits, arms, rows, config):
         raise ValueError("A training match or fixed update budget does not verify")
 
 
-def verify_field(study):
-    contract, output, receipt = checked_outputs(study, "field", FIELD_OUTPUTS)
-    report = json.loads((output / "field_distillation_report.json").read_text())
-    study_config = json.loads(study.config.read_text())
-    config = study_config["field"]
-    inputs, policy, _, input_sha, target_policy_sha = field_package(study_config.get("field_anchor"))
-    source = json.loads(study.report("source").read_text())
-    ranks_path = output / "field_distillation_ranks.npz"
-    expected = {"inputs_sha256": input_sha, "target_policy_sha256": target_policy_sha,
-                "checkpoint_sha256": source["checkpoint_sha256"], "config_sha256": file_sha(study.config)}
-    if (any(contract[key] != value or report[key] != value for key, value in expected.items())
-            or report["status"] != "passed" or report["role"] != "previously_inspected_field_development"
-            or report["fresh_assessment"] or report["competition_submission"]
-            or report["ranks_sha256"] != file_sha(ranks_path)
-            or not 0 < report["elapsed_seconds"] <= config["maximum_minutes"] * 60
-            or set(report["cohorts"]) != set(policy["cohorts"])):
-        raise ValueError("The private field report differs from the pinned inputs or pilot role")
+def field_scores(report, ranks_path, inputs, policy, config):
     with np.load(ranks_path, allow_pickle=False) as archive:
         all_ranks = dict(archive)
+    verified_scores = {}
     for name in policy["cohorts"]:
         result = report["cohorts"][name]
         _, truth, unknown, fold, group, _ = arrays(
@@ -384,8 +381,44 @@ def verify_field(study):
         summary = summarize_field(scores, group, config, policy)
         summary["heldout_occurrence_support"] = {budget: count / int(truth.sum()) for budget, count in cover.items()}
         compare({key: value for key, value in result.items() if key != "folds"}, summary)
+        verified_scores[name] = (scores, group)
     if all_ranks:
         raise ValueError("The Kaggle output contains unexpected field predictions")
+    return verified_scores
+
+
+def verify_field(study):
+    contract, output, receipt = checked_outputs(study, "field", FIELD_OUTPUTS)
+    report = json.loads((output / "field_distillation_report.json").read_text())
+    study_config = json.loads(study.config.read_text())
+    config = study_config["field"]
+    inputs, policy, _, input_sha, target_policy_sha = field_package(study_config.get("field_anchor"))
+    source = json.loads(study.report("source").read_text())
+    ranks_path = output / "field_distillation_ranks.npz"
+    expected = {"inputs_sha256": input_sha, "target_policy_sha256": target_policy_sha,
+                "checkpoint_sha256": source["checkpoint_sha256"], "config_sha256": file_sha(study.config)}
+    if (any(contract[key] != value or report[key] != value for key, value in expected.items())
+            or report["status"] != "passed" or report["role"] != "previously_inspected_field_development"
+            or report["fresh_assessment"] or report["competition_submission"]
+            or report["ranks_sha256"] != file_sha(ranks_path)
+            or not 0 < report["elapsed_seconds"] <= config["maximum_minutes"] * 60
+            or set(report["cohorts"]) != set(policy["cohorts"])):
+        raise ValueError("The private field report differs from the pinned inputs or field role")
+    scores = field_scores(report, ranks_path, inputs, policy, config)
+    if study.name == "scale":
+        pilot = STUDIES["pilot"]
+        pilot_config = json.loads(pilot.config.read_text())["field"]
+        pilot_report = json.loads(pilot.report("field").read_text())
+        _, pilot_output, _ = checked_outputs(pilot, "field", FIELD_OUTPUTS)
+        if (pilot_config != config or pilot_report["inputs_sha256"] != input_sha
+                or pilot_report["target_policy_sha256"] != target_policy_sha):
+            raise ValueError("Field-scale comparison requires the same field contract as the pilot")
+        prior = field_scores(pilot_report, pilot_output / ranks_path.name, inputs, policy, config)
+        report["paired_contrast_change_since_pilot"] = {
+            name: paired_field_contrasts({arm: values[arm] - prior[name][0][arm] for arm in FIELD_ARMS},
+                                         groups, policy)[0]
+            for name, (values, groups) in scores.items()
+        }
     report["validation"] = {**receipt, "prediction_sets_scores_and_update_counts_reconciled": True}
     write_json(study.report("field"), report)
     print(json.dumps({name: data["sample_f1"] for name, data in report["cohorts"].items()}, indent=2))
@@ -398,10 +431,13 @@ if __name__ == "__main__":
     parser.add_argument("action", choices=(*actions, "collect-source", "collect-field"))
     parser.add_argument("--profile", choices=STUDIES, default="pilot")
     parser.add_argument("--account", default="nmavros")
+    parser.add_argument("--work-dir", type=Path, help="Use a separate notebook and retrieval directory")
     parser.add_argument("--version", default=1, type=int)
     parser.add_argument("--wait-minutes", default=0, type=float)
     args = parser.parse_args()
     study = STUDIES[args.profile]
+    if args.work_dir is not None:
+        study = replace(study, base=args.work_dir)
     if args.action.startswith("build-"):
         actions[args.action](study, args.account)
     elif args.action.startswith("collect-"):

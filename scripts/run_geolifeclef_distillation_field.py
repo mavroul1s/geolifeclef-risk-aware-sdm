@@ -50,10 +50,15 @@ def field_plans(truth, fold, group, field, policy):
     return plans
 
 
-def summarize_field(scores, group, field, policy):
+def paired_field_contrasts(scores, group, policy):
     options = dict(policy["bootstrap"], per_cohort_lower_tail=.05 / (len(CONTRASTS) * len(policy["cohorts"])))
     differences = {key: paired((scores[left] - scores[right]).mean(0), group, options)
                    for key, (left, right) in CONTRASTS.items()}
+    return differences, options["per_cohort_lower_tail"]
+
+
+def summarize_field(scores, group, field, policy):
+    differences, lower_tail = paired_field_contrasts(scores, group, policy)
     same = differences["environment_vs_labels_half"]
     fewer = differences["environment_half_vs_labels_full"]
     advantage = differences["environment_vs_image_teacher_half"]
@@ -65,7 +70,7 @@ def summarize_field(scores, group, field, policy):
             "full_reference_noninferiority": fewer["mean_gain"] >= -field["full_label_noninferiority_margin"],
             "environmental_teacher_advantage": advantage["mean_gain"] > 0,
         },
-        "descriptive_per_comparison_lower_tail": options["per_cohort_lower_tail"],
+        "descriptive_per_comparison_lower_tail": lower_tail,
     }
 
 

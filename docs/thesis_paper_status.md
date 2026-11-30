@@ -1,4 +1,4 @@
-# Thesis progress and paper path — 29 November 2026
+# Thesis progress and paper path — 30 November 2026
 
 ## Current thesis goal
 
@@ -37,6 +37,32 @@ descriptive lower bounds −.02648 and −.03320. Both lower bounds are below
 the proposed −.005 margin. The pilot leaves the label-saving target unmet.
 These estimates describe the previously inspected field cohorts under the
 2,048-survey source budget. [Verified field pilot](../results/geolifeclef_distillation/field_pilot_v1.json).
+
+## Distillation scale replication
+
+The completed comparison expands GeoLifeCLEF training to 20,000 surveys in
+the same 151 blocks with the same 384 development surveys and 512 species.
+Both private source runs return identical weights and predictions. Student
+source sample-F1 is .24149 with direct supervision, .29143 with the image
+teacher and .29843 with the climate-and-soil teacher.
+[Verified source run](../results/geolifeclef_distillation/source_scale_v1.json).
+
+On the same AusPlots and NEON field folds, the climate-and-soil model's
+half-label advantage over half-label supervision is +.00183 and −.00303.
+The lower bounds are −.00586 and −.01340. Against full-label supervision,
+the gaps are −.00940 and −.00248, with lower bounds −.02233 and −.02975.
+The joint label-saving target remains unmet. The paired changes in the
+equal-budget advantage since the pilot are +.00476 and +.00483, with both
+lower bounds below zero. These estimates use previously inspected geography.
+[Scale protocol](geolifeclef_distillation_scale_v1.md) ·
+[Verified field run](../results/geolifeclef_distillation/field_scale_v1.json).
+
+The next proposed diagnostic tests the three verified source encoders as
+frozen features with matched fresh field classifiers. The contrast with
+fine-tuning will test whether adapting the encoder changes the value of
+distillation at a fixed half-label budget.
+
+## Fresh geography
 
 The pinned field archive provides no new geographic group with verified imagery
 after reserving exposed areas. An outcome-blind metadata screen of MIREN v3
