@@ -8,6 +8,8 @@ No tuned results are inferred here.
 
 ## Field results
 
+![Field results for matched local controls and frozen encoders](../results/geolifeclef_sampling_transfer/local_v1.png)
+
 | Dataset | Pretraining | Stratified F1 | Spread F1 | Δ [pointwise 95% interval] | Positive seeds |
 |---|---|---:|---:|---:|---:|
 | AusPlots | Supervised | 0.09256 | 0.09513 | +0.00257 [−0.00406, +0.00902] | 17/20 |

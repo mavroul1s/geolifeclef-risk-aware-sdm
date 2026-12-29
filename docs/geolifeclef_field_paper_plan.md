@@ -20,6 +20,8 @@ unseen plots? How much of the result survives a matched-area comparison?
 
 ## 2B · Is the extra coverage usable?
 
+![Local 2B results with geographic and sampling uncertainty](../results/geolifeclef_sampling_transfer/local_v1.png)
+
 - The [local control results](geolifeclef_sampling_transfer_v1_controls.md)
   give a geographic benchmark with the original vocabulary. Spread minus
   Stratified changes sample-F1 by +0.01435 on AusPlots and +0.00477 on
