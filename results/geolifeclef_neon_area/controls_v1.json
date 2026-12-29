@@ -1,0 +1,22 @@
+{
+  "study": "geolifeclef_neon_area_v1",
+  "role": "previously_inspected_neon_development",
+  "config_sha256": "61fd436c7aa572ad2c913b6466a0151b14fd96d28625ab79f3be63b0f536c3b6",
+  "protocol_sha256": "733a4af56b726ee4bc0e8d941b820fbcc7d63bc70f02ee05915c3c5d702b0fc3",
+  "reconstruction_sha256": "54ad7cdab38ff52f760da47d8b785cace13d2c226d0eb782d9032130b8594803",
+  "design_sha256": "cb6ea6eb96dd555807ab5aa1104ae3c2b15cb433ce4038a6d2237510ef4637e1",
+  "allocations": 200,
+  "test_plots": 500,
+  "test_groups": 24,
+  "minimum_between_folds_km": 22.69034571449833,
+  "paired_draws": 20,
+  "bootstrap_draws": 50000,
+  "controls_only": true,
+  "tables": {
+    "controls_design.csv": "a4bdca431d9607b710a2f25e2b296bf79c6398c545cadc65d14b587a36fc360e",
+    "controls_coverage.csv": "d040121162d2915c95d6cf51023b2a955b75a6c827a8ec2c2cad513d553500b3",
+    "controls_draws.csv": "8c05f99aa2e4e3add958e4f753b39b14cc7fdcba7d3dee0cf165b49c7da6e529",
+    "controls_scores.csv": "76cdaee8c52d92a42c93f1ef3d4b4232fa97659b755738a3f82379d16b8157a9",
+    "controls_comparisons.csv": "42521fd6f0f5b4de340f11cfe57506bb78f388e6f3190787f36c2c6e9a3d7699"
+  }
+}

@@ -1,7 +1,7 @@
 # Field inventory paper · experiment plan
 
-**29 December 2026. Three stages complete, two planned experiments remain.**
-The next step is a NEON comparison at fixed surveyed area. A prospective
+**29 December 2026. Three stages complete, one in progress and one proposed.**
+Experiment 3 compares NEON allocations at fixed surveyed area. A prospective
 replication follows if a suitable independent cohort passes admission.
 Methods and the first three results are ready to draft.
 
@@ -15,7 +15,7 @@ unseen plots? How much of the result survives a matched-area comparison?
 | [1. Species eligibility](geolifeclef_fewshot_v1_results.md) | Verified | Expanded, Prototype and Hybrid all lowered plot F1. Retain the original supervised rule. Explain the cost of replacing correct species. |
 | [2A. Geographic coverage](geolifeclef_sampling_v1_results.md) | Verified | Spread increased exposure over Stratified by 1.915 and 2.284 percentage points across the 20 matched half samples. Carry every paired seed to 2B. |
 | [2B. Prediction quality](geolifeclef_sampling_transfer_v1_results.md) | Verified, primary target missed | Supervised F1 gained 0.00668 on AusPlots and 0.00074 on NEON. Both intervals include zero. Keep the geographic control in the next study. |
-| 3. Survey area and location count | [Metadata feasible](../results/geolifeclef_sampling_transfer/neon_area_metadata_v1.json), reconstruction pending | Test whether spreading a fixed area across more NEON locations improves coverage and retrieval. Verify reconstructed field inventories before fitting. |
+| [3. Survey area and location count](geolifeclef_neon_area_v1.md) | [Reconstruction](geolifeclef_neon_area_v1_data.md) and [controls](geolifeclef_neon_area_v1_controls.md) verified, T4 submitted | Compare 100 × 200 m² with 50 × 400 m². Preserve the same prediction and training update budgets. |
 | 4. Independent geographic confirmation | Proposed, data admission pending | Test one locked sampling contrast on previously unopened geography. Limit the claims if adequate data cannot be secured. |
 
 ## 2B · Is the extra coverage usable?
@@ -45,37 +45,22 @@ unseen plots? How much of the result survives a matched-area comparison?
 
 ## 3 · More locations or more area within a location?
 
-The [metadata check](../scripts/check_geolifeclef_area_metadata.py) verified
-500 complete nested plots in 142 previously staged metadata tables. Each
-training fold permits 195–196 disjoint within-group location pairs across
-19–20 groups. The design below needs 50 such pairs. No species outcomes
-were read for this check. The original source tables were not retained.
-Recover the pinned files by verified identity and reconstruct the original
-confirmed plot-level lists from the component records and quantify every
-discrepancy. Keep only comparisons with a documented, identical inventory
-definition. Provenance failures or a change in the target list require a
-new design and a new version.
+The [original survey verification](geolifeclef_neon_area_v1_data.md)
+recovered 2,000 parent subplots from the exact 142 NEON tables and
+reproduced all 500 inventories. Each training allocation covers two
+hectares with the same area per group and identical nested effort.
 
-- Proposed target per training fold is 100 locations × two
-  100 m² subplots versus 50 locations × four 100 m² subplots, 20,000 m²
-  per arm. Verify that these units were sampled, are non-overlapping within
-  location, and can be evaluated under the existing inventory definition.
-  Pair 100 training locations within geographic groups. At both locations
-  in each pair sample two parent units, one containing a single nested
-  10 m² unit and the other containing two. Each 10 m² unit has a nested
-  1 m² unit. Randomize among eligible parents. In the dense allocation
-  select one of those two locations at random and take all four parents.
-  Both allocations then contain 200 parent units, 300 nested 10 m² units
-  and 300 nested 1 m² units. Never add nested area to parent area. Freeze
-  the pairing and sampling seeds before scoring. Preserve intact test plots.
-- Keep the 2B supervised reference, distance and frequency controls,
-  spatial evaluation, prediction budget and paired draws. Report exposure
-  and realized sample-F1, field labels per unit area,
-  uncertainty and group-level losses. Separate extra sample diversity from
-  extra optimizer steps through a matched-update comparison.
-- Equal area does not measure equal labor, travel or monetary cost. If the
-  reconstruction or comparable area fails, record the failed admission and
-  remove the area claim. Do not silently substitute plot counts.
+- The [local results](geolifeclef_neon_area_v1_controls.md) show that
+  sampling 100 locations instead of 50 raised exposure by 3.75 percentage
+  points and eligibility by 4.80 points. Distance-based sample-F1 rose
+  by 0.01160 with an interval spanning zero.
+- The [fixed design](geolifeclef_neon_area_v1.md) and
+  [offline notebook](../notebooks/geolifeclef_neon_area_v1.ipynb)
+  compare tuned supervision with 100 optimizer steps per fit. The extra
+  60-step dense fit quantifies the effect of matching epochs alone.
+  Equal surveyed area leaves labor and travel costs uncontrolled.
+- Complete the comparison after checking 300 fits, the two sets of
+  dense rankings and the wide rankings, and the paired uncertainty.
 
 ## 4 · Can we confirm the result in new geography?
 

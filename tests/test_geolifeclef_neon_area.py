@@ -6,9 +6,13 @@ import json
 import nbformat
 import numpy as np
 import pytest
+import torch
+from audit_geolifeclef_neon_area import cutoff_gaps, replay
 from build_geolifeclef_neon_area import CONFIG, DESIGN_SHA, NB, program, validate_remote
 from prepare_geolifeclef_neon_area import Inventory, membership, parent_of
-from run_geolifeclef_neon_area import check_design, masked_inventory, pairs_for_fold
+from run_geolifeclef_neon_area import check_design, fit_area, masked_inventory, pairs_for_fold
+from run_geolifeclef_transfer_source import make_model
+from validate_geolifeclef_neon_area import area_summary, check_fit
 
 
 def test_parent_nesting_and_scale():
@@ -104,3 +108,52 @@ def test_area_program_matches_build_and_requires_private_gpu():
     ):
         with pytest.raises(ValueError):
             validate_remote(record | change, meta, "hash")
+
+
+def test_replay_and_measurement_on_uneven_groups():
+    group = np.repeat(np.arange(6), [21, 33, 17, 47, 42, 18])
+    fold = group % 3
+    plan = {"allocation_stream": 43, "pairs": 50}
+    bits = np.tile(np.array([[15, 1, 2, 4, 8]], np.uint8), (len(group), 1))
+    for seed in [11, 33]:
+        for f in range(3):
+            independent = replay(group, fold, f, seed, 43)
+            for kind, (idx, masks) in pairs_for_fold(group, fold, f, seed, plan).items():
+                assert {
+                    i: sum(1 << p for p in parents) for i, parents in independent[kind].items()
+                } == dict(zip(idx, masks, strict=True))
+                train, mask, y, digest = masked_inventory(bits, idx, masks)
+                result = area_summary(bits, (train, [], y, np.arange(2), mask, digest))
+                assert result["area_m2"] == 20000 and result["units_1m2"] == 300
+                assert result["parent_occurrences_per_ha"] == 200
+                assert result["location_occurrences_per_ha"] == (150 if kind == "wide" else 125)
+
+
+def test_dense_repetition_changes_steps_only_after_eligibility():
+    torch.manual_seed(9)
+    weights = {k: v for k, v in make_model(2).state_dict().items() if not k.startswith("head.")}
+    x = torch.randn((12, 6, 64, 64))
+    y = np.eye(3, dtype=bool)[[0, 0, 1, 2, 1, 1, 2, 0]]
+    data = (np.arange(8), np.arange(8, 12), y, np.array([0, 1]), np.full(8, 15), "mask")
+    fit = dict(
+        epochs=1, batch_size=4, learning_rate=3e-4, weight_decay=0.02, gradient_norm_limit=2.0
+    )
+    records = []
+    for copies in (1, 2):
+        rank, meta = fit_area(x, data, 1, weights, fit, 11, copies)
+        assert rank.shape == (4, 1) and np.all(rank != 2)
+        assert check_fit(meta, {"optimizer_seed": 11}, 1, data, fit, copies) == 2 * copies
+        with pytest.raises(ValueError):
+            check_fit(dict(meta, classes=3), {"optimizer_seed": 11}, 1, data, fit, copies)
+        records.append(meta)
+    assert records[0]["initial_head"] == records[1]["initial_head"]
+
+
+def test_rounding_check_rejects_non_tied_distance_scores():
+    one, two = np.array([[0, 1]]), np.array([[0, 2]])
+    scores = np.array([[2.0, 1.0, 1.0]])
+    alternate = np.array([[2.0, 1.0, np.nextafter(1.0, 2.0)]])
+    assert len(list(cutoff_gaps(one, two, scores, alternate))) == 1
+    alternate[0, -1] = 1.01
+    with pytest.raises(ValueError, match="rounding"):
+        list(cutoff_gaps(one, two, scores, alternate))

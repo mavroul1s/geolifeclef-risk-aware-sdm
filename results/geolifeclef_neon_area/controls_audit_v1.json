@@ -1,0 +1,21 @@
+{
+  "study": "geolifeclef_neon_area_v1",
+  "receipt_sha256": "98f6e6b66edd0192ac71815803de40b10fcb766136226e2e143b4c9662c15c0f",
+  "checked_allocations": 200,
+  "checked_scores": 160,
+  "checked_intervals": 6,
+  "distance_sensitivity": {
+    "lists_compared": 40000,
+    "sets_changed": 45,
+    "maximum_relative_cutoff_gap": 3.6503928971194576e-16,
+    "plots_with_changed_f1": 0,
+    "max_draw_macro_f1_change": 3.6896805748649897e-06
+  },
+  "bootstrap_draws": 50000,
+  "mean_records_exclusive_to_one_arm": {
+    "exposure_wide_only": 910.15,
+    "exposure_dense_only": 326.65,
+    "eligibility_wide_only": 876.05,
+    "eligibility_dense_only": 129.2
+  }
+}
