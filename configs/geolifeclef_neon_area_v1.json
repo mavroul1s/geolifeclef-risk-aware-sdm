@@ -1,0 +1,16 @@
+{
+  "study": "geolifeclef_neon_area_v1",
+  "stage": "3",
+  "role": "previously_inspected_neon_development",
+  "reconstruction_sha256": "54ad7cdab38ff52f760da47d8b785cace13d2c226d0eb782d9032130b8594803",
+  "reference_2b_sha256": "dfb984f164cdbd82130979a14f95247b7452ad69bc858c57ca53d58245dcbb0f",
+  "pairs": 50,
+  "allocation_stream": 2026122931,
+  "optimizer_seed": 20261129,
+  "primary": "supervised_matched",
+  "target_gain": 0.01,
+  "bootstrap_draws": 50000,
+  "bootstrap_seed": 2026122932,
+  "geo_bandwidth_km": 100,
+  "maximum_minutes": 35
+}
