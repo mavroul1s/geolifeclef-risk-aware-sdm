@@ -73,6 +73,63 @@ def check_ranking(rank, test, vocab, k):
     require((np.diff(np.sort(rank, axis=1), axis=1) > 0).all(), "Repeated label")
 
 
+def partition_hits(y, spread, original, spread_vocab, original_vocab):
+    """Split hits by membership in the other policy's vocabulary at the same plot."""
+    require(spread.shape == original.shape, "Different prediction budgets")
+    terms = []
+    for ranks, own, other in [
+        (spread, spread_vocab, original_vocab),
+        (original, original_vocab, spread_vocab),
+    ]:
+        require(np.isin(ranks, own).all(), "Out-of-vocabulary prediction")
+        observed = np.take_along_axis(y, ranks, axis=1)
+        shared = np.isin(ranks, other)
+        terms.extend([(observed & ~shared).sum(1), (observed & shared).sum(1)])
+    return np.stack(terms, axis=1)
+
+
+def explain_difference(name, y, plan, splits, predictions, comparisons):
+    """A descriptive accounting identity for the Spread minus Stratified difference."""
+    reference = {r["arm_a"]: r["mean"] for r in comparisons if r["policy_a"] != r["policy_b"]}
+    lookup = {key: data for key, _, data in splits}
+    out = []
+    for arm, expected in reference.items():
+        counts = np.zeros(4)
+        weighted = np.zeros(4)
+        vocab = 5 if arm.endswith("_seen") or arm == "prototype" else 4
+        for seed in plan["base_seeds"]:
+            a, b = (predictions[arm, p][seed] for p in ("spread", "stratified"))
+            for f, ((test, _, ra), (held, _, rb)) in enumerate(zip(a, b, strict=True)):
+                key = f"{name}_{f}_{seed}_"
+                np.testing.assert_array_equal(test, held)
+                np.testing.assert_array_equal(test, lookup[key + "spread"][1])
+                truth = y[test]
+                parts = partition_hits(
+                    truth, ra, rb, lookup[key + "spread"][vocab], lookup[key + "stratified"][vocab]
+                )
+                counts += parts.sum(0)
+                weighted += (2 / (truth.sum(1) + ra.shape[1])) @ parts
+        counts /= len(plan["base_seeds"])
+        weighted /= len(y) * len(plan["base_seeds"])
+        unique = weighted[0] - weighted[2]
+        shared = weighted[1] - weighted[3]
+        np.testing.assert_allclose(unique + shared, expected, rtol=0, atol=1e-12)
+        out.append(
+            {
+                "cohort": name,
+                "arm": arm,
+                "spread_only_hits": counts[0],
+                "stratified_only_hits": counts[2],
+                "shared_spread_hits": counts[1],
+                "shared_stratified_hits": counts[3],
+                "exclusive_delta_f1": unique,
+                "shared_delta_f1": shared,
+                "total_delta_f1": expected,
+            }
+        )
+    return out
+
+
 def score_batch(y, rows):
     """Score one full set of out-of-fold predictions for a single method and draw."""
     n, _m = y.shape

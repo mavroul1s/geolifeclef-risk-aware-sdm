@@ -7,9 +7,20 @@ from score_geolifeclef_sampling_transfer import (
     aggregate,
     check_ranking,
     controls,
+    partition_hits,
     score_batch,
 )
 from validate_geolifeclef_sampling_transfer import head_digest, verify_split
+
+
+def test_exclusive_and_shared_hits_follow_both_vocabularies():
+    y = np.array([[1, 0, 1, 1], [1, 1, 0, 0]], dtype=bool)
+    a = np.array([[0, 2], [1, 2]])
+    b = np.array([[1, 3], [0, 3]])
+    counts = partition_hits(y, a, b, [0, 1, 2], [0, 1, 3])
+    np.testing.assert_array_equal(counts, [[1, 1, 1, 0], [0, 1, 0, 1]])
+    with pytest.raises(ValueError, match="budgets"):
+        partition_hits(y, a, b[:, :1], [0, 1, 2], [0, 1, 3])
 
 
 def test_controls_use_only_selected_occurrences_ties_and_query_distances():

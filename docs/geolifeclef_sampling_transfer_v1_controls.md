@@ -76,6 +76,30 @@ Across all taxa with one or two training examples, a different stratum,
 the geographic rule with Spread recovered 15.40% in AusPlots and 0.44% in
 NEON. These survey counts cannot establish ecological rarity.
 
+## Where the F1 difference comes from
+
+The [post-hoc partition](../results/geolifeclef_sampling_transfer/controls_partition.csv)
+assigns each correct prediction to a species eligible under both policies
+or only the policy that made that prediction in the same fold and draw.
+Each hit contributes 2/(K + recorded richness) at its plot. Because both
+prediction lists have length K, the two differences sum exactly to the
+mean sample-F1 contrast before rounding.
+
+| Distance baseline | Vocabulary | Eligible under one policy only | Eligible under both | Total Δ |
+|---|---|---:|---:|---:|
+| AusPlots | Original | +0.01156 | +0.00279 | +0.01435 |
+| AusPlots | Observed | +0.00613 | +0.00861 | +0.01473 |
+| NEON | Original | +0.00220 | +0.00257 | +0.00477 |
+| NEON | Observed | 0.00000 | +0.00644 | +0.00644 |
+
+With the original vocabulary, the larger term in AusPlots comes from
+different eligibility. For the observed vocabulary in NEON, every hit
+was for a taxon seen in both allocations. In that case the higher mean
+coverage in 2A did not supply additional exclusive hits. Changing the
+selected plots also changes the scores of shared species and their
+competitors. The partition describes the predictions without identifying
+a causal mechanism.
+
 ## Reproduction
 
 [Receipt](../results/geolifeclef_sampling_transfer/controls_v1.json) ·

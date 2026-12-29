@@ -32,6 +32,7 @@ from score_geolifeclef_sampling_transfer import (
     aggregate,
     controls,
     distances,
+    explain_difference,
     pool_predictions,
 )
 
@@ -184,6 +185,9 @@ def analyze(stack, base, account, version, controls_only):
         }
         for path, rows in zip(("draws", "scores", "comparisons"), tables, strict=True):
             combined[path].extend(rows)
+        combined["partition"].extend(
+            explain_difference(name, y, plan, splits, predictions, tables[2])
+        )
     require(len(checked_keys) == 400, "Missing 2A selections")
     info["validated_splits"] = len(checked_keys)
     if not controls_only:
@@ -199,7 +203,7 @@ def analyze(stack, base, account, version, controls_only):
         require(len(primary) == 2, "Missing primary comparisons")
         info["passes_joint_target"] = all(r["passes_target"] for r in primary)
         info["validated_rank_arrays"] = len(used_arrays)
-        for label in ("draws", "scores"):
+        for label in ("draws", "scores", "partition"):
             controls_rows = [r for r in combined[label] if r["arm"] in LOCAL_ARMS]
             require(
                 as_csv(controls_rows) == (RESULTS / f"controls_{label}.csv").read_text(),
@@ -212,9 +216,15 @@ def main(args):
     with ExitStack() as stack:
         info, combined = analyze(stack, args.base, args.account, args.version, args.controls_only)
     prefix = "controls" if args.controls_only else "field"
-    files = {f"{prefix}_{name}.csv": as_csv(rows) for name, rows in combined.items()}
+    # Keep the original three-table receipt stable when adding the post-hoc partition.
+    files = {
+        f"{prefix}_{name}.csv": as_csv(rows)
+        for name, rows in combined.items()
+        if name != "partition"
+    }
     info["tables"] = {k: hashlib.sha256(v.encode()).hexdigest() for k, v in files.items()}
     files[f"{prefix}_v1.json"] = json.dumps(info, indent=2, allow_nan=False) + "\n"
+    files[f"{prefix}_partition.csv"] = as_csv(combined["partition"])
     if args.write:
         RESULTS.mkdir(exist_ok=True, parents=True)
     for filename, content in files.items():
