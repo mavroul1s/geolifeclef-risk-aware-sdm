@@ -1,0 +1,69 @@
+{
+  "study": "geolifeclef_neon_area_v1",
+  "role": "previously_inspected_neon_development",
+  "product": "DP1.10058.001",
+  "release": "RELEASE-2026",
+  "local_inventory_manifest_sha256": "5944e8f2bbae679fedf362204907b15db4d4a6922218006dbdc0a398e1753052",
+  "preflight_sha256": "e6376e52987d656cdc06b4ac5489f6e6f41897225fbeac138ea01a094e7912dc",
+  "year_manifests": {
+    "2022": "c1307ed2fa218d0b88f6d760d1cc5ae19dd34d754b328277561ccbcf910d0ca4",
+    "2023": "53759e1e4f486589f985ac9735daac95c7bb9e78e16403ef5da024d74bfd6754",
+    "2024": "5808525ce5da7d4aad6fda2dfb0f974e25e6a1f0b06cd4b2195d6266a6a976f2"
+  },
+  "matched_files_by_size_and_md5": 142,
+  "source_bytes": 48731643,
+  "selected_rows": {
+    "div_1m2Data": 40690,
+    "div_10m2Data100m2Data": 35466
+  },
+  "raw_tables_retained": false,
+  "parents": [
+    "31",
+    "32",
+    "40",
+    "41"
+  ],
+  "nested_units_at_each_smaller_scale_per_parent": [
+    1,
+    2,
+    2,
+    1
+  ],
+  "full_plot_m2": 400,
+  "complete_parent_units": 2000,
+  "confirmed_parent_occurrences": 40548,
+  "empty_confirmed_parent_lists": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "verified_inventory_fields": [
+    "imagery",
+    "confirmed",
+    "unresolved_compatible",
+    "fold",
+    "group",
+    "provider"
+  ],
+  "different_full_plot_lists": 0,
+  "historical_array_sha256": "083436be0568eb7f62744b895ab2b49cc9a863a19b37a9f3a634edd0d87a1c19",
+  "membership_sha256": "f8a47246a0f614048750387fcdae705475871120e4f38e95c2a96873f5ac143a",
+  "selected_visits": 500,
+  "scorable_visits": 500,
+  "empty_confirmed_lists": 0,
+  "scorable_groups": 24,
+  "scorable_per_fold": {
+    "0": 98,
+    "1": 99,
+    "2": 102,
+    "3": 100,
+    "4": 101
+  },
+  "confirmed_species": 1936,
+  "confirmed_species_occurrences": 15545,
+  "unresolved_records": 9668,
+  "visits_with_unresolved_records": 498,
+  "visits_with_broad_unknowns": 474,
+  "membership_file_sha256": "5c296b3666a1c2bd0100810649afafa173b1f96c083f70ca576294b474d51517"
+}
