@@ -4,7 +4,8 @@
 inventory allocation raised mean sample-F1 for all three frozen encoders
 in AusPlots and lowered it for all three in NEON. The tuned supervised
 model defines the [primary comparison](geolifeclef_sampling_transfer_v1.md).
-No tuned results are inferred here.
+The [completed T4 report](geolifeclef_sampling_transfer_v1_results.md)
+compares the two computation environments.
 
 ## Field results
 
@@ -23,7 +24,7 @@ Scores and differences are rounded separately. The intervals use 50,000
 paired resamples of geographic groups and subset indices. These estimates
 are exploratory and conditional on the pretraining runs, one optimization
 seed and previously inspected geography. They carry no adjustment for
-the secondary contrasts. The CPU and GPU replays will share data and seeds.
+the secondary contrasts. The CPU and GPU replays share data and seeds.
 They cannot count as two independent studies.
 
 - Under Spread, the image-teacher model scored highest among the frozen

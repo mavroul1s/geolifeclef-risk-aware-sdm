@@ -1,0 +1,58 @@
+{
+  "study": "geolifeclef_sampling_transfer_v1",
+  "role": "previously_inspected_field_development",
+  "config_sha256": "5e6515437b3899bc9283058f01dcabd19a2d538299a98569490df42e4080601b",
+  "protocol_sha256": "1b319bc325307fce3dba0de986da52d76a20b95f6bdbe88f12f3c94203cc36e5",
+  "reference_sha256": "37ea5fe795a6c0de61073058681fc70d3d4b59487f47b0c0fdc8e4cf2e3708ad",
+  "controls_only": false,
+  "cohorts": {
+    "ausplots": {
+      "plots": 288,
+      "test_groups": 81,
+      "minimum_between_folds_km": 21.070399918190684,
+      "splits": 200,
+      "drift": {
+        "labels_tuned_changed_lists": 0,
+        "labels_tuned_compared_lists": 288,
+        "prototype_changed_lists": 0,
+        "prototype_compared_lists": 288
+      }
+    },
+    "neon": {
+      "plots": 500,
+      "test_groups": 24,
+      "minimum_between_folds_km": 22.69034571449833,
+      "splits": 200,
+      "drift": {
+        "labels_tuned_changed_lists": 0,
+        "labels_tuned_compared_lists": 500,
+        "prototype_changed_lists": 0,
+        "prototype_compared_lists": 500
+      }
+    }
+  },
+  "remote": {
+    "kernel": "nmavros/glc25-2b-sampling-transfer-v1-20261229",
+    "version": 1,
+    "code_sha256": "2830ecfb91b1128d00448fc41906a24128e7e0d58badeb1248a88943866386b3",
+    "files_sha256": {
+      "sampling_transfer_ranks.npz": "887e02d5711fcf18351f9229760d80f901067f0db7633176ca91c188c0c92b96",
+      "sampling_transfer_report.json": "3cb3b2e51f54924ec6d7ac2aa2074e765d2a3afd18fe0a563987106009cbc9ac"
+    }
+  },
+  "runtime": {
+    "gpu": "Tesla T4",
+    "torch": "2.11.0+cu130",
+    "fits": 2400,
+    "updates": 336000,
+    "elapsed_seconds": 3887.661356262
+  },
+  "validated_splits": 400,
+  "passes_joint_target": false,
+  "validated_rank_arrays": 2800,
+  "tables": {
+    "field_draws.csv": "88dbc41a6fee85f4fe4bfc57427f221c63e95d2fdccb492abcc857292da5c68b",
+    "field_scores.csv": "9a320fa33f161ec38b42ab98259c1744cec8a24387b348d87f5f3b494654b3f2",
+    "field_comparisons.csv": "15cf89c26453935498e1537c04b9566e73d777c5dd3fdd648d80c1c57f73c5ab"
+  }
+}

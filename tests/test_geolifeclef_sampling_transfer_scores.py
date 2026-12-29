@@ -3,6 +3,7 @@
 import numpy as np
 import pytest
 import torch
+from audit_geolifeclef_sampling_transfer import check_contrast, recount
 from check_geolifeclef_sampling_frozen import features, fit_cached
 from geolifeclef_target_diagnostics import fit_frozen
 from run_geolifeclef_transfer_source import make_model
@@ -136,3 +137,28 @@ def test_locked_primary_is_crossed_over_plots_and_subsets():
     assert len(primary) == 1 and primary[0]["mean"] == 0.5
     assert primary[0]["simultaneous_lower"] == 0 and not primary[0]["passes_target"]
     assert primary[0]["groups_improved"] == primary[0]["groups_tied"] == 1
+
+
+def test_sparse_recount_handles_different_list_lengths_and_missing_labels():
+    truth = np.array([[1, 0, 0], [1, 1, 0], [1, 0, 1]], bool)
+    tests = [np.array([2]), np.array([0, 1])]
+    ranks = [np.array([[0, 1]]), np.array([[0], [1]])]
+    stats, f1 = recount(truth, tests, ranks)
+    np.testing.assert_allclose(f1, [1, 2 / 3, 0.5])
+    assert stats["macro_f1"] == pytest.approx((4 / 5 + 2 / 3) / 3)
+    assert stats["one_or_two_hits"] == 1 and stats["three_to_nine_hits"] == 2
+    assert stats["one_or_two_calls"] == 2 and stats["slots"] == 4
+    ranks[0][0, 1] = 0
+    with pytest.raises(ValueError, match="Duplicate"):
+        recount(truth, tests, ranks)
+
+
+def test_distinguish_plot_weighting_from_equal_groups_and_leave_one_out():
+    delta = np.array([[0.5, 0.5, 0.5, -1.0], [0.5, 0.5, 0.5, -1.0]])
+    primary, sensitivity = check_contrast(delta, np.array([2, 2, 2, 7]), 500, 33)
+    assert primary["mean"] == pytest.approx(0.125)
+    assert primary["positive"] == 2 and primary["groups_improved"] == 1
+    assert sensitivity["equal_group_mean"] == pytest.approx(-0.25)
+    assert sensitivity["omissions_below_zero"] == 1
+    assert sensitivity["omit_one_test_group_min"] == -1
+    assert sensitivity["omit_one_test_group_max"] == 0.5

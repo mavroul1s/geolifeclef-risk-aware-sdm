@@ -4,8 +4,8 @@
 allocation in AusPlots. The corresponding change in NEON is smaller and the
 interval includes zero. These are exploratory **measured scores** for the
 local controls on the [2B design](geolifeclef_sampling_transfer_v1.md).
-The primary prediction comparison uses a tuned Sentinel-2 model and requires
-the separate private GPU outputs.
+See the [completed T4 comparison](geolifeclef_sampling_transfer_v1_results.md)
+for the primary tuned Sentinel-2 model.
 
 ## Design and verification
 
@@ -117,8 +117,8 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=src:scripts:.
 .venv/bin/python scripts/audit_geolifeclef_sampling_controls.py
 ```
 
-Once the matching private version is complete, the following commands
-fetch only the two expected exports and validate rankings, training records,
+For first-time retrieval of the completed private version, the following
+commands fetch the two expected exports and validate rankings, training records,
 selection digests, controls and ledger totals. They do not submit a job.
 Use the private account's authenticated Kaggle CLI environment for retrieval.
 

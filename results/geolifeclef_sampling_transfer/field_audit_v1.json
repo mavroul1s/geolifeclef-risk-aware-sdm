@@ -1,0 +1,97 @@
+{
+  "rank_sha256": "887e02d5711fcf18351f9229760d80f901067f0db7633176ca91c188c0c92b96",
+  "draws_checked": 560,
+  "repetitions": 50000,
+  "sensitivity_without_refit": {
+    "ausplots": {
+      "equal_group_mean": 0.002315357685711523,
+      "omit_one_test_group_min": 0.004785462478655256,
+      "omit_one_test_group_max": 0.008071981783907094,
+      "omissions_below_zero": 0
+    },
+    "neon": {
+      "equal_group_mean": -0.0011583336822156046,
+      "omit_one_test_group_min": -0.0010518338883454786,
+      "omit_one_test_group_max": 0.00260744666159088,
+      "omissions_below_zero": 2
+    }
+  },
+  "cpu_replay": {
+    "frozen_draws": 20,
+    "complete_supervised_draws": 5,
+    "ausplots": {
+      "labels_frozen": {
+        "matrices": 200,
+        "lists": 11520,
+        "ordered_changed": 1029,
+        "sets_changed": 51,
+        "cpu_minus_gpu": 5.590242875910874e-06
+      },
+      "image_teacher_frozen": {
+        "matrices": 200,
+        "lists": 11520,
+        "ordered_changed": 882,
+        "sets_changed": 40,
+        "cpu_minus_gpu": 4.037462567449218e-06
+      },
+      "environment_teacher_frozen": {
+        "matrices": 200,
+        "lists": 11520,
+        "ordered_changed": 843,
+        "sets_changed": 34,
+        "cpu_minus_gpu": 1.133569744337071e-06
+      },
+      "labels_tuned": {
+        "matrices": 50,
+        "lists": 2880,
+        "ordered_changed": 2880,
+        "sets_changed": 2865,
+        "cpu_minus_gpu": 5.2825585008033515e-05
+      },
+      "prototype": {
+        "matrices": 50,
+        "lists": 2880,
+        "ordered_changed": 2831,
+        "sets_changed": 2747,
+        "cpu_minus_gpu": 0.0011388557420883222
+      }
+    },
+    "neon": {
+      "labels_frozen": {
+        "matrices": 200,
+        "lists": 20000,
+        "ordered_changed": 683,
+        "sets_changed": 40,
+        "cpu_minus_gpu": -1.997247066444107e-06
+      },
+      "image_teacher_frozen": {
+        "matrices": 200,
+        "lists": 20000,
+        "ordered_changed": 495,
+        "sets_changed": 25,
+        "cpu_minus_gpu": -1.7198155200011698e-06
+      },
+      "environment_teacher_frozen": {
+        "matrices": 200,
+        "lists": 20000,
+        "ordered_changed": 569,
+        "sets_changed": 39,
+        "cpu_minus_gpu": 3.6124614744290657e-06
+      },
+      "labels_tuned": {
+        "matrices": 50,
+        "lists": 5000,
+        "ordered_changed": 5000,
+        "sets_changed": 4475,
+        "cpu_minus_gpu": -0.00015873115400199018
+      },
+      "prototype": {
+        "matrices": 50,
+        "lists": 5000,
+        "ordered_changed": 4966,
+        "sets_changed": 4571,
+        "cpu_minus_gpu": -0.0007637222869139767
+      }
+    }
+  }
+}

@@ -10,8 +10,10 @@ reduced plot F1 in [Experiment 1](docs/geolifeclef_fewshot_v1_results.md).
 With half the inventories, [Experiment 2A](docs/geolifeclef_sampling_v1_results.md)
 found that balancing the number of plots across geographic groups increased
 training coverage by 1.915 and 2.284 percentage points over proportional
-sampling. [Experiment 2B](docs/geolifeclef_sampling_transfer_v1.md) tests
-whether that coverage improves predictions on the same geographic folds.
+sampling. In [Experiment 2B](docs/geolifeclef_sampling_transfer_v1_results.md)
+the supervised Sentinel-2 model gained 0.00668 and 0.00074 sample-F1.
+Both intervals include zero. Neither cohort reached the 0.01 target.
+The next comparison holds surveyed area constant across NEON locations.
 
 **Distillation — 30 November 2026.** At 20,000 GeoLifeCLEF fitting surveys,
 the climate-and-soil student scores .29843 source development F1, compared

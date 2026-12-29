@@ -9,6 +9,7 @@ import numpy as np
 import pytest
 import torch
 from build_geolifeclef_sampling_transfer import CONFIG, NB, program
+from replay_geolifeclef_sampling_supervised import fit_supervised
 from run_geolifeclef_sampling_transfer import planned_splits, selection_hash
 
 
@@ -102,3 +103,8 @@ def test_seven_outputs_and_matched_initialization_on_cpu():
         assert p.shape == (16, 2)
         assert np.isin(p, data[5] if name == "prototype" else data[4]).all()
         assert (p[:, 0] != p[:, 1]).all()
+    y[data[1]] = ~y[data[1]]
+    local, receipt = fit_supervised(images, y, data, k, weights["labels"], fit, 20261129)
+    assert receipt == record
+    for arm in ("labels_tuned", "prototype"):
+        np.testing.assert_array_equal(local[arm], predictions[arm])

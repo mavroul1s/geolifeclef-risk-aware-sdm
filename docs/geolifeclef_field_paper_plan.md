@@ -1,9 +1,9 @@
 # Field inventory paper · experiment plan
 
-**29 December 2026. Working plan for the field paper.** Two stages are
-complete. Three remain including 2B, which has been submitted to the private
-GPU queue. Two remain after 2B. This count includes a proposed prospective
-test. It does not imply that the data for that test have passed admission.
+**29 December 2026. Three stages complete, two planned experiments remain.**
+The next step is a NEON comparison at fixed surveyed area. A prospective
+replication follows if a suitable independent cohort passes admission.
+Methods and the first three results are ready to draft.
 
 **Question.** With a fixed number of plant inventories, does balancing the
 number of surveyed plots across geographic groups increase the set of
@@ -14,13 +14,13 @@ unseen plots? How much of the result survives a matched-area comparison?
 |---|---|---|
 | [1. Species eligibility](geolifeclef_fewshot_v1_results.md) | Verified | Expanded, Prototype and Hybrid all lowered plot F1. Retain the original supervised rule. Explain the cost of replacing correct species. |
 | [2A. Geographic coverage](geolifeclef_sampling_v1_results.md) | Verified | Spread increased exposure over Stratified by 1.915 and 2.284 percentage points across the 20 matched half samples. Carry every paired seed to 2B. |
-| [2B. Prediction quality](geolifeclef_sampling_transfer_v1.md) | [Controls](geolifeclef_sampling_transfer_v1_controls.md) and [CPU frozen heads](geolifeclef_sampling_transfer_v1_frozen.md) verified, GPU version 1 submitted | Compare realized F1 with controls, separated by species support. Complete once all rankings and uncertainty checks pass, regardless of sign. |
+| [2B. Prediction quality](geolifeclef_sampling_transfer_v1_results.md) | Verified, primary target missed | Supervised F1 gained 0.00668 on AusPlots and 0.00074 on NEON. Both intervals include zero. Keep the geographic control in the next study. |
 | 3. Survey area and location count | [Metadata feasible](../results/geolifeclef_sampling_transfer/neon_area_metadata_v1.json), reconstruction pending | Test whether spreading a fixed area across more NEON locations improves coverage and retrieval. Verify reconstructed field inventories before fitting. |
 | 4. Independent geographic confirmation | Proposed, data admission pending | Test one locked sampling contrast on previously unopened geography. Limit the claims if adequate data cannot be secured. |
 
 ## 2B · Is the extra coverage usable?
 
-![Local 2B results with geographic and sampling uncertainty](../results/geolifeclef_sampling_transfer/local_v1.png)
+![Verified 2B results with geographic and sampling uncertainty](../results/geolifeclef_sampling_transfer/field_v1.png)
 
 - The [local control results](geolifeclef_sampling_transfer_v1_controls.md)
   give a geographic benchmark with the original vocabulary. Spread minus
@@ -31,22 +31,17 @@ unseen plots? How much of the result survives a matched-area comparison?
   are complete. Spread increased average F1 on AusPlots and decreased
   it on NEON for all three encoders. The distance control scored above
   every frozen encoder. Preserve the CPU replay as a separate check.
-- Reuse the two inspected field datasets and every one of the 20 paired
-  half samples per fold. One private T4 job contains the six training
-  conditions, covering the three source encoders with a frozen or a tuned
-  encoder. Frequency and geographic controls run locally. Reuse the tuned
-  supervised features for a one-example alternative.
-- Primary outcome is the change in mean per-plot sample-F1 for the tuned
-  supervised model, Spread minus Stratified. The development target is a
-  gain of at least 0.01 and positive simultaneous lower bounds in both
-  datasets. Hold K fixed by fold. Apply the [2B analysis](geolifeclef_sampling_transfer_v1.md).
-- A gain in exposure without a gain in F1 supports a finding about survey
-  coverage and retrieval limits. Preserve a loss or an inconclusive
-  result. Model comparisons beyond the primary one remain exploratory.
-- Exit after checking the version, 400 selected subsets, 2,400 fits, 2,800
-  ranking matrices, baseline replay, paired uncertainty, per-group losses
-  and low-frequency recall. Count 20 draws as repeated selections of the
-  same inventories. They add no independent geographic units.
+- The [T4 run](../results/geolifeclef_sampling_transfer/field_v1.json)
+  covered all 400 allocations, 2,400 fits and 2,800 ranking matrices.
+  The [fixed design](geolifeclef_sampling_transfer_v1.md) required a
+  supervised gain of at least 0.01 and positive simultaneous lower bounds
+  in both cohorts. The bounds were −0.00113 and −0.00794. The 20 draws
+  reuse the same inventories and add no independent geographic units.
+- The [full results](geolifeclef_sampling_transfer_v1_results.md) support
+  greater training coverage. Gains in list accuracy remain uncertain.
+  Under Spread the prototype recovered 0.78% and 0.30% of occurrences
+  for species recorded on just one or two cohort plots. Keep coverage,
+  low-frequency retrieval and overall list accuracy separate in the paper.
 
 ## 3 · More locations or more area within a location?
 
@@ -73,8 +68,9 @@ new design and a new version.
   Both allocations then contain 200 parent units, 300 nested 10 m² units
   and 300 nested 1 m² units. Never add nested area to parent area. Freeze
   the pairing and sampling seeds before scoring. Preserve intact test plots.
-- Keep the 2B reference, spatial evaluation, prediction budget and paired
-  draws. Report exposure and realized sample-F1, field labels per unit area,
+- Keep the 2B supervised reference, distance and frequency controls,
+  spatial evaluation, prediction budget and paired draws. Report exposure
+  and realized sample-F1, field labels per unit area,
   uncertainty and group-level losses. Separate extra sample diversity from
   extra optimizer steps through a matched-update comparison.
 - Equal area does not measure equal labor, travel or monetary cost. If the
@@ -111,7 +107,7 @@ and source imagery before admitting additional regions.
   lost and gained hits, frequency definitions and geographic availability.
   Keep [failed supervised-transfer and distillation criteria](thesis_paper_status.md)
   visible. No leaderboard submission is needed.
-- **Before submission.** Close 2B and the two proposed stages, or record
+- **Before submission.** Close stages 3 and 4, or record
   explicit exclusions and narrow the claims. Distinguish exposure from
   measured F1, training frequency from survey frequency, and the number
   of plots from actual field costs. Report geographic losses as well as
