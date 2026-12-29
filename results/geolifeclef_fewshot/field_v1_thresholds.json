@@ -1,0 +1,1288 @@
+{
+  "role": "posthoc_scoring_only",
+  "receipt_sha256": "4b93c7d46f110f4701524246fd9b6b152ae47076965024afc3baa75f5c3eb5fc",
+  "cohorts": {
+    "ausplots": {
+      "2": {
+        "taxa": 1778,
+        "occurrences": 2334,
+        "exposed_occurrences": 221,
+        "low_support_occurrences": 221,
+        "exposed_share": {
+          "point": 0.0946872322193659,
+          "ci95": [
+            0.08150057559368785,
+            0.11036793018710937
+          ],
+          "undefined_draws": 0
+        },
+        "share_of_all_low_support_occurrences": {
+          "point": 0.07517006802721088,
+          "ci95": [
+            0.0606580708105846,
+            0.09327282081842729
+          ],
+          "undefined_draws": 0
+        },
+        "baseline": {
+          "mean_hits": 0.0,
+          "recall": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "undefined_draws": 0
+          },
+          "recall_when_exposed": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "undefined_draws": 0
+          },
+          "mean_hits_with_low_support": 0.0,
+          "share_of_all_low_support_hits": {
+            "point": null,
+            "ci95": null,
+            "undefined_draws": 100000
+          },
+          "groups_with_hits": 0
+        },
+        "three_plots": {
+          "mean_hits": 0.0,
+          "recall": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "undefined_draws": 0
+          },
+          "recall_when_exposed": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "undefined_draws": 0
+          },
+          "mean_hits_with_low_support": 0.0,
+          "share_of_all_low_support_hits": {
+            "point": null,
+            "ci95": null,
+            "undefined_draws": 100000
+          },
+          "groups_with_hits": 0
+        },
+        "expanded": {
+          "mean_hits": 1.0,
+          "recall": {
+            "point": 0.0004284490145672665,
+            "ci95": [
+              0.0,
+              0.0014071294559099437
+            ],
+            "undefined_draws": 0
+          },
+          "recall_when_exposed": {
+            "point": 0.004524886877828055,
+            "ci95": [
+              0.0,
+              0.014634146341463415
+            ],
+            "undefined_draws": 0
+          },
+          "mean_hits_with_low_support": 1.0,
+          "share_of_all_low_support_hits": {
+            "point": 0.023529411764705882,
+            "ci95": [
+              0.0,
+              0.07317073170731707
+            ],
+            "undefined_draws": 0
+          },
+          "groups_with_hits": 1
+        },
+        "expanded_restricted": {
+          "mean_hits": 0.0,
+          "recall": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "undefined_draws": 0
+          },
+          "recall_when_exposed": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "undefined_draws": 0
+          },
+          "mean_hits_with_low_support": 0.0,
+          "share_of_all_low_support_hits": {
+            "point": null,
+            "ci95": null,
+            "undefined_draws": 100000
+          },
+          "groups_with_hits": 0
+        },
+        "prototype": {
+          "mean_hits": 7.5,
+          "recall": {
+            "point": 0.003213367609254499,
+            "ci95": [
+              0.0013655872024970737,
+              0.005546761178415899
+            ],
+            "undefined_draws": 0
+          },
+          "recall_when_exposed": {
+            "point": 0.033936651583710405,
+            "ci95": [
+              0.014830508474576272,
+              0.056818181818181816
+            ],
+            "undefined_draws": 0
+          },
+          "mean_hits_with_low_support": 7.5,
+          "share_of_all_low_support_hits": {
+            "point": 0.033707865168539325,
+            "ci95": [
+              0.014705882352941176,
+              0.05897453083109915
+            ],
+            "undefined_draws": 0
+          },
+          "groups_with_hits": 10
+        },
+        "hybrid": {
+          "mean_hits": 1.0,
+          "recall": {
+            "point": 0.0004284490145672665,
+            "ci95": [
+              0.0,
+              0.0014844228400605793
+            ],
+            "undefined_draws": 0
+          },
+          "recall_when_exposed": {
+            "point": 0.004524886877828055,
+            "ci95": [
+              0.0,
+              0.015228426395939087
+            ],
+            "undefined_draws": 0
+          },
+          "mean_hits_with_low_support": 1.0,
+          "share_of_all_low_support_hits": {
+            "point": 0.023809523809523808,
+            "ci95": [
+              0.0,
+              0.08823529411764706
+            ],
+            "undefined_draws": 0
+          },
+          "groups_with_hits": 1
+        },
+        "hybrid_frequency": {
+          "mean_hits": 0.0,
+          "recall": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "undefined_draws": 0
+          },
+          "recall_when_exposed": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "undefined_draws": 0
+          },
+          "mean_hits_with_low_support": 0.0,
+          "share_of_all_low_support_hits": {
+            "point": null,
+            "ci95": null,
+            "undefined_draws": 100000
+          },
+          "groups_with_hits": 0
+        }
+      },
+      "5": {
+        "taxa": 2515,
+        "occurrences": 5070,
+        "exposed_occurrences": 1616,
+        "low_support_occurrences": 1555,
+        "exposed_share": {
+          "point": 0.3187376725838264,
+          "ci95": [
+            0.28292195780687535,
+            0.36020104199883773
+          ],
+          "undefined_draws": 0
+        },
+        "share_of_all_low_support_occurrences": {
+          "point": 0.5289115646258503,
+          "ci95": [
+            0.46642459891441,
+            0.5994014855317242
+          ],
+          "undefined_draws": 0
+        },
+        "baseline": {
+          "mean_hits": 7.0,
+          "recall": {
+            "point": 0.0013806706114398422,
+            "ci95": [
+              0.0006301764494058336,
+              0.0023618327822390174
+            ],
+            "undefined_draws": 0
+          },
+          "recall_when_exposed": {
+            "point": 0.004331683168316832,
+            "ci95": [
+              0.0020408163265306124,
+              0.007057556228855189
+            ],
+            "undefined_draws": 0
+          },
+          "mean_hits_with_low_support": 0.0,
+          "share_of_all_low_support_hits": {
+            "point": null,
+            "ci95": null,
+            "undefined_draws": 100000
+          },
+          "groups_with_hits": 11
+        },
+        "three_plots": {
+          "mean_hits": 8.0,
+          "recall": {
+            "point": 0.0015779092702169625,
+            "ci95": [
+              0.0007161857990587272,
+              0.002747773356073527
+            ],
+            "undefined_draws": 0
+          },
+          "recall_when_exposed": {
+            "point": 0.0049504950495049506,
+            "ci95": [
+              0.0022896393817973667,
+              0.0083166999334664
+            ],
+            "undefined_draws": 0
+          },
+          "mean_hits_with_low_support": 0.0,
+          "share_of_all_low_support_hits": {
+            "point": null,
+            "ci95": null,
+            "undefined_draws": 100000
+          },
+          "groups_with_hits": 12
+        },
+        "expanded": {
+          "mean_hits": 23.5,
+          "recall": {
+            "point": 0.0046351084812623275,
+            "ci95": [
+              0.0026713316276335457,
+              0.007216016114765266
+            ],
+            "undefined_draws": 0
+          },
+          "recall_when_exposed": {
+            "point": 0.014542079207920793,
+            "ci95": [
+              0.008431073157836682,
+              0.021944652029703242
+            ],
+            "undefined_draws": 0
+          },
+          "mean_hits_with_low_support": 19.0,
+          "share_of_all_low_support_hits": {
+            "point": 0.4470588235294118,
+            "ci95": [
+              0.28,
+              0.6981132075471698
+            ],
+            "undefined_draws": 0
+          },
+          "groups_with_hits": 22
+        },
+        "expanded_restricted": {
+          "mean_hits": 3.5,
+          "recall": {
+            "point": 0.0006903353057199211,
+            "ci95": [
+              0.00019766557037547734,
+              0.0013577732518669382
+            ],
+            "undefined_draws": 0
+          },
+          "recall_when_exposed": {
+            "point": 0.002165841584158416,
+            "ci95": [
+              0.0006261740763932373,
+              0.004095568516379886
+            ],
+            "undefined_draws": 0
+          },
+          "mean_hits_with_low_support": 0.0,
+          "share_of_all_low_support_hits": {
+            "point": null,
+            "ci95": null,
+            "undefined_draws": 100000
+          },
+          "groups_with_hits": 6
+        },
+        "prototype": {
+          "mean_hits": 108.5,
+          "recall": {
+            "point": 0.021400394477317553,
+            "ci95": [
+              0.015044389324504404,
+              0.02954074950256923
+            ],
+            "undefined_draws": 0
+          },
+          "recall_when_exposed": {
+            "point": 0.0671410891089109,
+            "ci95": [
+              0.0484518112386833,
+              0.08951566066581827
+            ],
+            "undefined_draws": 0
+          },
+          "mean_hits_with_low_support": 103.0,
+          "share_of_all_low_support_hits": {
+            "point": 0.46292134831460674,
+            "ci95": [
+              0.37299771167048057,
+              0.5763097949886105
+            ],
+            "undefined_draws": 0
+          },
+          "groups_with_hits": 52
+        },
+        "hybrid": {
+          "mean_hits": 18.0,
+          "recall": {
+            "point": 0.0035502958579881655,
+            "ci95": [
+              0.0021700514812406156,
+              0.005346301006647019
+            ],
+            "undefined_draws": 0
+          },
+          "recall_when_exposed": {
+            "point": 0.011138613861386138,
+            "ci95": [
+              0.006978155339805826,
+              0.016181229773462782
+            ],
+            "undefined_draws": 0
+          },
+          "mean_hits_with_low_support": 10.5,
+          "share_of_all_low_support_hits": {
+            "point": 0.25,
+            "ci95": [
+              0.11678527980535283,
+              0.4838709677419355
+            ],
+            "undefined_draws": 0
+          },
+          "groups_with_hits": 23
+        },
+        "hybrid_frequency": {
+          "mean_hits": 7.0,
+          "recall": {
+            "point": 0.0013806706114398422,
+            "ci95": [
+              0.0006301764494058336,
+              0.0023618327822390174
+            ],
+            "undefined_draws": 0
+          },
+          "recall_when_exposed": {
+            "point": 0.004331683168316832,
+            "ci95": [
+              0.0020408163265306124,
+              0.007057556228855189
+            ],
+            "undefined_draws": 0
+          },
+          "mean_hits_with_low_support": 0.0,
+          "share_of_all_low_support_hits": {
+            "point": null,
+            "ci95": null,
+            "undefined_draws": 100000
+          },
+          "groups_with_hits": 11
+        }
+      },
+      "9": {
+        "taxa": 2810,
+        "occurrences": 7185,
+        "exposed_occurrences": 3263,
+        "low_support_occurrences": 2534,
+        "exposed_share": {
+          "point": 0.45414057063326374,
+          "ci95": [
+            0.4062582717940106,
+            0.5061663375760092
+          ],
+          "undefined_draws": 0
+        },
+        "share_of_all_low_support_occurrences": {
+          "point": 0.861904761904762,
+          "ci95": [
+            0.8212289710144008,
+            0.9018988227045454
+          ],
+          "undefined_draws": 0
+        },
+        "baseline": {
+          "mean_hits": 103.5,
+          "recall": {
+            "point": 0.01440501043841336,
+            "ci95": [
+              0.010002934733445872,
+              0.02007510436049505
+            ],
+            "undefined_draws": 0
+          },
+          "recall_when_exposed": {
+            "point": 0.031719276739197055,
+            "ci95": [
+              0.023133116883116884,
+              0.042123397185382265
+            ],
+            "undefined_draws": 0
+          },
+          "mean_hits_with_low_support": 0.0,
+          "share_of_all_low_support_hits": {
+            "point": null,
+            "ci95": null,
+            "undefined_draws": 100000
+          },
+          "groups_with_hits": 50
+        },
+        "three_plots": {
+          "mean_hits": 125.5,
+          "recall": {
+            "point": 0.0174669450243563,
+            "ci95": [
+              0.011883289318457932,
+              0.02457021605777025
+            ],
+            "undefined_draws": 0
+          },
+          "recall_when_exposed": {
+            "point": 0.038461538461538464,
+            "ci95": [
+              0.027479543234863655,
+              0.05168270252465147
+            ],
+            "undefined_draws": 0
+          },
+          "mean_hits_with_low_support": 0.0,
+          "share_of_all_low_support_hits": {
+            "point": null,
+            "ci95": null,
+            "undefined_draws": 100000
+          },
+          "groups_with_hits": 54
+        },
+        "expanded": {
+          "mean_hits": 106.0,
+          "recall": {
+            "point": 0.014752957550452332,
+            "ci95": [
+              0.009956005131802378,
+              0.02074179355365967
+            ],
+            "undefined_draws": 0
+          },
+          "recall_when_exposed": {
+            "point": 0.03248544284400858,
+            "ci95": [
+              0.023013135419881293,
+              0.04327781767408026
+            ],
+            "undefined_draws": 0
+          },
+          "mean_hits_with_low_support": 34.5,
+          "share_of_all_low_support_hits": {
+            "point": 0.8117647058823529,
+            "ci95": [
+              0.6944444444444444,
+              0.9811320754716981
+            ],
+            "undefined_draws": 0
+          },
+          "groups_with_hits": 50
+        },
+        "expanded_restricted": {
+          "mean_hits": 74.0,
+          "recall": {
+            "point": 0.010299234516353515,
+            "ci95": [
+              0.0070540791358001875,
+              0.014424595658404695
+            ],
+            "undefined_draws": 0
+          },
+          "recall_when_exposed": {
+            "point": 0.022678516702421086,
+            "ci95": [
+              0.016563123828800527,
+              0.029871023331392643
+            ],
+            "undefined_draws": 0
+          },
+          "mean_hits_with_low_support": 0.0,
+          "share_of_all_low_support_hits": {
+            "point": null,
+            "ci95": null,
+            "undefined_draws": 100000
+          },
+          "groups_with_hits": 47
+        },
+        "prototype": {
+          "mean_hits": 252.0,
+          "recall": {
+            "point": 0.03507306889352818,
+            "ci95": [
+              0.024837832147680376,
+              0.04776967965010245
+            ],
+            "undefined_draws": 0
+          },
+          "recall_when_exposed": {
+            "point": 0.07722954336500153,
+            "ci95": [
+              0.0572038759606597,
+              0.10033908972445717
+            ],
+            "undefined_draws": 0
+          },
+          "mean_hits_with_low_support": 180.5,
+          "share_of_all_low_support_hits": {
+            "point": 0.8112359550561797,
+            "ci95": [
+              0.7238604802957823,
+              0.8984615384615384
+            ],
+            "undefined_draws": 0
+          },
+          "groups_with_hits": 61
+        },
+        "hybrid": {
+          "mean_hits": 120.0,
+          "recall": {
+            "point": 0.016701461377870562,
+            "ci95": [
+              0.011782567696011789,
+              0.02288011583289169
+            ],
+            "undefined_draws": 0
+          },
+          "recall_when_exposed": {
+            "point": 0.03677597303095311,
+            "ci95": [
+              0.02742409402546523,
+              0.047919884312008526
+            ],
+            "undefined_draws": 0
+          },
+          "mean_hits_with_low_support": 24.0,
+          "share_of_all_low_support_hits": {
+            "point": 0.5714285714285714,
+            "ci95": [
+              0.32456140350877194,
+              0.8771929824561403
+            ],
+            "undefined_draws": 0
+          },
+          "groups_with_hits": 53
+        },
+        "hybrid_frequency": {
+          "mean_hits": 98.5,
+          "recall": {
+            "point": 0.013709116214335421,
+            "ci95": [
+              0.00946691256152046,
+              0.019131186962171483
+            ],
+            "undefined_draws": 0
+          },
+          "recall_when_exposed": {
+            "point": 0.03018694452957401,
+            "ci95": [
+              0.022002008206140664,
+              0.03998073217726397
+            ],
+            "undefined_draws": 0
+          },
+          "mean_hits_with_low_support": 0.0,
+          "share_of_all_low_support_hits": {
+            "point": null,
+            "ci95": null,
+            "undefined_draws": 100000
+          },
+          "groups_with_hits": 49
+        }
+      }
+    },
+    "neon": {
+      "2": {
+        "taxa": 771,
+        "occurrences": 1040,
+        "exposed_occurrences": 51,
+        "low_support_occurrences": 51,
+        "exposed_share": {
+          "point": 0.04903846153846154,
+          "ci95": [
+            0.0333633706500648,
+            0.06618410556797917
+          ],
+          "undefined_draws": 0
+        },
+        "share_of_all_low_support_occurrences": {
+          "point": 0.021509911429776464,
+          "ci95": [
+            0.01535164054817515,
+            0.02945583529226221
+          ],
+          "undefined_draws": 0
+        },
+        "baseline": {
+          "mean_hits": 0.0,
+          "recall": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "undefined_draws": 0
+          },
+          "recall_when_exposed": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "undefined_draws": 0
+          },
+          "mean_hits_with_low_support": 0.0,
+          "share_of_all_low_support_hits": {
+            "point": null,
+            "ci95": null,
+            "undefined_draws": 100000
+          },
+          "groups_with_hits": 0
+        },
+        "three_plots": {
+          "mean_hits": 0.0,
+          "recall": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "undefined_draws": 0
+          },
+          "recall_when_exposed": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "undefined_draws": 0
+          },
+          "mean_hits_with_low_support": 0.0,
+          "share_of_all_low_support_hits": {
+            "point": null,
+            "ci95": null,
+            "undefined_draws": 100000
+          },
+          "groups_with_hits": 0
+        },
+        "expanded": {
+          "mean_hits": 0.0,
+          "recall": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "undefined_draws": 0
+          },
+          "recall_when_exposed": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "undefined_draws": 0
+          },
+          "mean_hits_with_low_support": 0.0,
+          "share_of_all_low_support_hits": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "undefined_draws": 388
+          },
+          "groups_with_hits": 0
+        },
+        "expanded_restricted": {
+          "mean_hits": 0.0,
+          "recall": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "undefined_draws": 0
+          },
+          "recall_when_exposed": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "undefined_draws": 0
+          },
+          "mean_hits_with_low_support": 0.0,
+          "share_of_all_low_support_hits": {
+            "point": null,
+            "ci95": null,
+            "undefined_draws": 100000
+          },
+          "groups_with_hits": 0
+        },
+        "prototype": {
+          "mean_hits": 1.5,
+          "recall": {
+            "point": 0.0014423076923076924,
+            "ci95": [
+              0.0,
+              0.003217516159994033
+            ],
+            "undefined_draws": 0
+          },
+          "recall_when_exposed": {
+            "point": 0.029411764705882353,
+            "ci95": [
+              0.0,
+              0.0625
+            ],
+            "undefined_draws": 0
+          },
+          "mean_hits_with_low_support": 1.5,
+          "share_of_all_low_support_hits": {
+            "point": 0.011673151750972763,
+            "ci95": [
+              0.0,
+              0.028112449799196786
+            ],
+            "undefined_draws": 0
+          },
+          "groups_with_hits": 3
+        },
+        "hybrid": {
+          "mean_hits": 0.5,
+          "recall": {
+            "point": 0.0004807692307692308,
+            "ci95": [
+              0.0,
+              0.0016025641025641025
+            ],
+            "undefined_draws": 0
+          },
+          "recall_when_exposed": {
+            "point": 0.00980392156862745,
+            "ci95": [
+              0.0,
+              0.031914893617021274
+            ],
+            "undefined_draws": 0
+          },
+          "mean_hits_with_low_support": 0.5,
+          "share_of_all_low_support_hits": {
+            "point": 0.029411764705882353,
+            "ci95": [
+              0.0,
+              0.10526315789473684
+            ],
+            "undefined_draws": 0
+          },
+          "groups_with_hits": 1
+        },
+        "hybrid_frequency": {
+          "mean_hits": 0.0,
+          "recall": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "undefined_draws": 0
+          },
+          "recall_when_exposed": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "undefined_draws": 0
+          },
+          "mean_hits_with_low_support": 0.0,
+          "share_of_all_low_support_hits": {
+            "point": null,
+            "ci95": null,
+            "undefined_draws": 100000
+          },
+          "groups_with_hits": 0
+        }
+      },
+      "5": {
+        "taxa": 1189,
+        "occurrences": 2653,
+        "exposed_occurrences": 448,
+        "low_support_occurrences": 426,
+        "exposed_share": {
+          "point": 0.16886543535620052,
+          "ci95": [
+            0.13076892109500807,
+            0.2093216991923669
+          ],
+          "undefined_draws": 0
+        },
+        "share_of_all_low_support_occurrences": {
+          "point": 0.17967102488401518,
+          "ci95": [
+            0.12889049021129498,
+            0.24383561643835616
+          ],
+          "undefined_draws": 0
+        },
+        "baseline": {
+          "mean_hits": 0.0,
+          "recall": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "undefined_draws": 0
+          },
+          "recall_when_exposed": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "undefined_draws": 0
+          },
+          "mean_hits_with_low_support": 0.0,
+          "share_of_all_low_support_hits": {
+            "point": null,
+            "ci95": null,
+            "undefined_draws": 100000
+          },
+          "groups_with_hits": 0
+        },
+        "three_plots": {
+          "mean_hits": 1.5,
+          "recall": {
+            "point": 0.0005653976630229929,
+            "ci95": [
+              0.0,
+              0.0011127625924056358
+            ],
+            "undefined_draws": 0
+          },
+          "recall_when_exposed": {
+            "point": 0.0033482142857142855,
+            "ci95": [
+              0.0,
+              0.006122448979591836
+            ],
+            "undefined_draws": 0
+          },
+          "mean_hits_with_low_support": 0.0,
+          "share_of_all_low_support_hits": {
+            "point": null,
+            "ci95": null,
+            "undefined_draws": 100000
+          },
+          "groups_with_hits": 3
+        },
+        "expanded": {
+          "mean_hits": 0.5,
+          "recall": {
+            "point": 0.00018846588767433095,
+            "ci95": [
+              0.0,
+              0.0005476488759250034
+            ],
+            "undefined_draws": 0
+          },
+          "recall_when_exposed": {
+            "point": 0.0011160714285714285,
+            "ci95": [
+              0.0,
+              0.0034965034965034965
+            ],
+            "undefined_draws": 0
+          },
+          "mean_hits_with_low_support": 0.0,
+          "share_of_all_low_support_hits": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "undefined_draws": 388
+          },
+          "groups_with_hits": 1
+        },
+        "expanded_restricted": {
+          "mean_hits": 0.0,
+          "recall": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "undefined_draws": 0
+          },
+          "recall_when_exposed": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "undefined_draws": 0
+          },
+          "mean_hits_with_low_support": 0.0,
+          "share_of_all_low_support_hits": {
+            "point": null,
+            "ci95": null,
+            "undefined_draws": 100000
+          },
+          "groups_with_hits": 0
+        },
+        "prototype": {
+          "mean_hits": 29.0,
+          "recall": {
+            "point": 0.010931021485111195,
+            "ci95": [
+              0.006350077171891652,
+              0.01617181001735014
+            ],
+            "undefined_draws": 0
+          },
+          "recall_when_exposed": {
+            "point": 0.06473214285714286,
+            "ci95": [
+              0.040880503144654086,
+              0.09223300970873786
+            ],
+            "undefined_draws": 0
+          },
+          "mean_hits_with_low_support": 27.0,
+          "share_of_all_low_support_hits": {
+            "point": 0.21011673151750973,
+            "ci95": [
+              0.12605042016806722,
+              0.31405033266700466
+            ],
+            "undefined_draws": 0
+          },
+          "groups_with_hits": 14
+        },
+        "hybrid": {
+          "mean_hits": 3.5,
+          "recall": {
+            "point": 0.0013192612137203166,
+            "ci95": [
+              0.0003204101249599487,
+              0.0026529352127491854
+            ],
+            "undefined_draws": 0
+          },
+          "recall_when_exposed": {
+            "point": 0.0078125,
+            "ci95": [
+              0.0020408163265306124,
+              0.014905149051490514
+            ],
+            "undefined_draws": 0
+          },
+          "mean_hits_with_low_support": 3.0,
+          "share_of_all_low_support_hits": {
+            "point": 0.17647058823529413,
+            "ci95": [
+              0.038461538461538464,
+              0.32142857142857145
+            ],
+            "undefined_draws": 0
+          },
+          "groups_with_hits": 5
+        },
+        "hybrid_frequency": {
+          "mean_hits": 0.0,
+          "recall": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "undefined_draws": 0
+          },
+          "recall_when_exposed": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "undefined_draws": 0
+          },
+          "mean_hits_with_low_support": 0.0,
+          "share_of_all_low_support_hits": {
+            "point": null,
+            "ci95": null,
+            "undefined_draws": 100000
+          },
+          "groups_with_hits": 0
+        }
+      },
+      "9": {
+        "taxa": 1463,
+        "occurrences": 4630,
+        "exposed_occurrences": 1242,
+        "low_support_occurrences": 954,
+        "exposed_share": {
+          "point": 0.2682505399568035,
+          "ci95": [
+            0.21644881458887227,
+            0.31837430433429587
+          ],
+          "undefined_draws": 0
+        },
+        "share_of_all_low_support_occurrences": {
+          "point": 0.4023618726275833,
+          "ci95": [
+            0.30502733585162667,
+            0.5293256632246862
+          ],
+          "undefined_draws": 0
+        },
+        "baseline": {
+          "mean_hits": 9.0,
+          "recall": {
+            "point": 0.0019438444924406047,
+            "ci95": [
+              0.0004752823480736102,
+              0.0038469799606115533
+            ],
+            "undefined_draws": 0
+          },
+          "recall_when_exposed": {
+            "point": 0.007246376811594203,
+            "ci95": [
+              0.0017959770114942528,
+              0.014436958614051972
+            ],
+            "undefined_draws": 0
+          },
+          "mean_hits_with_low_support": 0.0,
+          "share_of_all_low_support_hits": {
+            "point": null,
+            "ci95": null,
+            "undefined_draws": 100000
+          },
+          "groups_with_hits": 6
+        },
+        "three_plots": {
+          "mean_hits": 15.0,
+          "recall": {
+            "point": 0.0032397408207343412,
+            "ci95": [
+              0.001194347480485021,
+              0.00619612409628835
+            ],
+            "undefined_draws": 0
+          },
+          "recall_when_exposed": {
+            "point": 0.012077294685990338,
+            "ci95": [
+              0.004468266171272511,
+              0.022871257693221455
+            ],
+            "undefined_draws": 0
+          },
+          "mean_hits_with_low_support": 0.0,
+          "share_of_all_low_support_hits": {
+            "point": null,
+            "ci95": null,
+            "undefined_draws": 100000
+          },
+          "groups_with_hits": 9
+        },
+        "expanded": {
+          "mean_hits": 11.5,
+          "recall": {
+            "point": 0.002483801295896328,
+            "ci95": [
+              0.0010938525486764385,
+              0.0040860254996884435
+            ],
+            "undefined_draws": 0
+          },
+          "recall_when_exposed": {
+            "point": 0.009259259259259259,
+            "ci95": [
+              0.003923278116826504,
+              0.01565145663209004
+            ],
+            "undefined_draws": 0
+          },
+          "mean_hits_with_low_support": 3.0,
+          "share_of_all_low_support_hits": {
+            "point": 0.5454545454545454,
+            "ci95": [
+              0.25,
+              1.0
+            ],
+            "undefined_draws": 388
+          },
+          "groups_with_hits": 10
+        },
+        "expanded_restricted": {
+          "mean_hits": 5.5,
+          "recall": {
+            "point": 0.0011879049676025918,
+            "ci95": [
+              0.00033685156074556477,
+              0.0022293025903712435
+            ],
+            "undefined_draws": 0
+          },
+          "recall_when_exposed": {
+            "point": 0.004428341384863124,
+            "ci95": [
+              0.0013215859030837004,
+              0.008158534575125683
+            ],
+            "undefined_draws": 0
+          },
+          "mean_hits_with_low_support": 0.0,
+          "share_of_all_low_support_hits": {
+            "point": null,
+            "ci95": null,
+            "undefined_draws": 100000
+          },
+          "groups_with_hits": 6
+        },
+        "prototype": {
+          "mean_hits": 83.0,
+          "recall": {
+            "point": 0.017926565874730023,
+            "ci95": [
+              0.012069682079387207,
+              0.025060646315353093
+            ],
+            "undefined_draws": 0
+          },
+          "recall_when_exposed": {
+            "point": 0.06682769726247988,
+            "ci95": [
+              0.04835678480943689,
+              0.08940404366371084
+            ],
+            "undefined_draws": 0
+          },
+          "mean_hits_with_low_support": 59.5,
+          "share_of_all_low_support_hits": {
+            "point": 0.46303501945525294,
+            "ci95": [
+              0.35962145110410093,
+              0.606558883799421
+            ],
+            "undefined_draws": 0
+          },
+          "groups_with_hits": 19
+        },
+        "hybrid": {
+          "mean_hits": 20.5,
+          "recall": {
+            "point": 0.004427645788336933,
+            "ci95": [
+              0.002274446030557398,
+              0.007011729367121648
+            ],
+            "undefined_draws": 0
+          },
+          "recall_when_exposed": {
+            "point": 0.016505636070853463,
+            "ci95": [
+              0.009188361408882083,
+              0.024951076320939333
+            ],
+            "undefined_draws": 0
+          },
+          "mean_hits_with_low_support": 9.5,
+          "share_of_all_low_support_hits": {
+            "point": 0.5588235294117647,
+            "ci95": [
+              0.3076923076923077,
+              0.7777777777777778
+            ],
+            "undefined_draws": 0
+          },
+          "groups_with_hits": 12
+        },
+        "hybrid_frequency": {
+          "mean_hits": 8.5,
+          "recall": {
+            "point": 0.00183585313174946,
+            "ci95": [
+              0.0004752823480736102,
+              0.003575463774097609
+            ],
+            "undefined_draws": 0
+          },
+          "recall_when_exposed": {
+            "point": 0.006843800322061192,
+            "ci95": [
+              0.0017959608896180278,
+              0.013417521704814523
+            ],
+            "undefined_draws": 0
+          },
+          "mean_hits_with_low_support": 0.0,
+          "share_of_all_low_support_hits": {
+            "point": null,
+            "ci95": null,
+            "undefined_draws": 100000
+          },
+          "groups_with_hits": 6
+        }
+      }
+    }
+  }
+}

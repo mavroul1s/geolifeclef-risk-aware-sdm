@@ -1,0 +1,1397 @@
+{
+  "config": {
+    "study": "geolifeclef_fewshot_v1",
+    "role": "previously_inspected_field_development",
+    "source_encoder": "labels",
+    "checkpoint_sha256": "e45ab8c1240b4e854d9c75137ff406e0441b0c7ad2b13190c651aec99ac8e5e9",
+    "inputs_sha256": "feea4ba278bb6a15b69f06cf3696b271ca032df6138ab10a26c3eb1e82e140d7",
+    "target_policy_sha256": "6356a946d86fe6891e5d59337f8db26e43c20324011d3e9890e1f5f3b7f596ab",
+    "prior_ranks_sha256": "76b1622690014f64a14eb1a36029d53e6c59b3aed82f4f052e195a11988b929c",
+    "folds": 5,
+    "subset_seed": 821971,
+    "seeds": [
+      20261129,
+      20261130
+    ],
+    "hybrid_divisor": 10,
+    "common_minimum_plots": 10,
+    "primary_candidates": [
+      "expanded",
+      "prototype",
+      "hybrid"
+    ],
+    "practical_gain": 0.01,
+    "maximum_minutes": 35
+  },
+  "config_sha256": "4217cb20d338281f0b7c4f6775867b8ba5461ff231a3cd1e581c27a6bdea7765",
+  "status": "passed",
+  "gpu": "Tesla T4",
+  "torch": "2.11.0+cu130",
+  "ranks_sha256": "84ac814abb192b726b87c5b0efef113e7ecd2579ae1aef4fdb4a35cd0cdeb78f",
+  "elapsed_seconds": 176.874241484,
+  "cohorts": {
+    "ausplots": {
+      "plots": 288,
+      "groups": 81,
+      "folds": [
+        {
+          "fold": 0,
+          "training": 114,
+          "evaluation": 59,
+          "k": 34,
+          "vocabularies": {
+            "baseline": 412,
+            "three_plots": 473,
+            "expanded": 1881
+          },
+          "seeds": [
+            {
+              "seed": 20261129,
+              "training": {
+                "baseline": {
+                  "initial_head_hashes": {
+                    "baseline": "92e396a8b230001f4a689f23ed1932d6f702bfd6f3ab4cce3ba602ab9da665b2"
+                  },
+                  "updates": 100
+                },
+                "three_plots": {
+                  "initial_head_hashes": {
+                    "baseline": "92e396a8b230001f4a689f23ed1932d6f702bfd6f3ab4cce3ba602ab9da665b2",
+                    "three_plots": "af5bba9099d00b7ed981a81fd11e5d87c3de471f0fd3351c97dd55473aaa47a4"
+                  },
+                  "updates": 100
+                },
+                "expanded": {
+                  "initial_head_hashes": {
+                    "baseline": "92e396a8b230001f4a689f23ed1932d6f702bfd6f3ab4cce3ba602ab9da665b2",
+                    "three_plots": "af5bba9099d00b7ed981a81fd11e5d87c3de471f0fd3351c97dd55473aaa47a4",
+                    "expanded": "1a560c4b0d04443a11db3e44b1b85da4f55cbd9cbddf4c03c91ccce83d437ca8"
+                  },
+                  "updates": 100
+                }
+              }
+            },
+            {
+              "seed": 20261130,
+              "training": {
+                "baseline": {
+                  "initial_head_hashes": {
+                    "baseline": "11403f4599303deba4a470015372b69a3b83e4d39e955f3ddcc931b3bf7fda09"
+                  },
+                  "updates": 100
+                },
+                "three_plots": {
+                  "initial_head_hashes": {
+                    "baseline": "11403f4599303deba4a470015372b69a3b83e4d39e955f3ddcc931b3bf7fda09",
+                    "three_plots": "5323d883636eeca9a3b31a5f0886b83780fa0787c2f79dcd123646b78c200bb4"
+                  },
+                  "updates": 100
+                },
+                "expanded": {
+                  "initial_head_hashes": {
+                    "baseline": "11403f4599303deba4a470015372b69a3b83e4d39e955f3ddcc931b3bf7fda09",
+                    "three_plots": "5323d883636eeca9a3b31a5f0886b83780fa0787c2f79dcd123646b78c200bb4",
+                    "expanded": "2fa38e9f1be36437953ced8d1349e9d5aa2c6935cffbdefe6e936a3c4116797d"
+                  },
+                  "updates": 100
+                }
+              }
+            }
+          ]
+        },
+        {
+          "fold": 1,
+          "training": 115,
+          "evaluation": 58,
+          "k": 35,
+          "vocabularies": {
+            "baseline": 459,
+            "three_plots": 518,
+            "expanded": 1875
+          },
+          "seeds": [
+            {
+              "seed": 20261129,
+              "training": {
+                "baseline": {
+                  "initial_head_hashes": {
+                    "baseline": "f5f0f424fba4c466682b0ea8f485196d02dfb3e1325780656feace036eda09b3"
+                  },
+                  "updates": 100
+                },
+                "three_plots": {
+                  "initial_head_hashes": {
+                    "baseline": "f5f0f424fba4c466682b0ea8f485196d02dfb3e1325780656feace036eda09b3",
+                    "three_plots": "cb987c9da549ee51afce197b2b6c7097b961400347bc09a6baa5cf015b36f910"
+                  },
+                  "updates": 100
+                },
+                "expanded": {
+                  "initial_head_hashes": {
+                    "baseline": "f5f0f424fba4c466682b0ea8f485196d02dfb3e1325780656feace036eda09b3",
+                    "three_plots": "cb987c9da549ee51afce197b2b6c7097b961400347bc09a6baa5cf015b36f910",
+                    "expanded": "50e52fe6e1dee91130858df234b3419a6d598afb45f0d3d0c760adcde765008b"
+                  },
+                  "updates": 100
+                }
+              }
+            },
+            {
+              "seed": 20261130,
+              "training": {
+                "baseline": {
+                  "initial_head_hashes": {
+                    "baseline": "5e1f7b3555556a3d8904ddf757a8a1a72e5446a704ac166b846cfa2aef2f4fd0"
+                  },
+                  "updates": 100
+                },
+                "three_plots": {
+                  "initial_head_hashes": {
+                    "baseline": "5e1f7b3555556a3d8904ddf757a8a1a72e5446a704ac166b846cfa2aef2f4fd0",
+                    "three_plots": "5a24b987c93673cb2d1734f5626d599386080cad83da7242e2ee9bcf3e885657"
+                  },
+                  "updates": 100
+                },
+                "expanded": {
+                  "initial_head_hashes": {
+                    "baseline": "5e1f7b3555556a3d8904ddf757a8a1a72e5446a704ac166b846cfa2aef2f4fd0",
+                    "three_plots": "5a24b987c93673cb2d1734f5626d599386080cad83da7242e2ee9bcf3e885657",
+                    "expanded": "b096992d6fd10786e4944a4aa481aa8e8ac55625da62fe5bba87daf93df37b6f"
+                  },
+                  "updates": 100
+                }
+              }
+            }
+          ]
+        },
+        {
+          "fold": 2,
+          "training": 116,
+          "evaluation": 55,
+          "k": 35,
+          "vocabularies": {
+            "baseline": 441,
+            "three_plots": 507,
+            "expanded": 2020
+          },
+          "seeds": [
+            {
+              "seed": 20261129,
+              "training": {
+                "baseline": {
+                  "initial_head_hashes": {
+                    "baseline": "f5319cced1856d1fbcdf9c591356df16461f8ddaed8d37bd01dffb9c22b0ccc8"
+                  },
+                  "updates": 100
+                },
+                "three_plots": {
+                  "initial_head_hashes": {
+                    "baseline": "f5319cced1856d1fbcdf9c591356df16461f8ddaed8d37bd01dffb9c22b0ccc8",
+                    "three_plots": "938b277043e484e60c705f495d017c480c7e0e82e684f2a8f54e527960148e73"
+                  },
+                  "updates": 100
+                },
+                "expanded": {
+                  "initial_head_hashes": {
+                    "baseline": "f5319cced1856d1fbcdf9c591356df16461f8ddaed8d37bd01dffb9c22b0ccc8",
+                    "three_plots": "938b277043e484e60c705f495d017c480c7e0e82e684f2a8f54e527960148e73",
+                    "expanded": "f87fbfba85e9ccc911b72c94e19871ee7893adb525b795388f70c95d35bd8dff"
+                  },
+                  "updates": 100
+                }
+              }
+            },
+            {
+              "seed": 20261130,
+              "training": {
+                "baseline": {
+                  "initial_head_hashes": {
+                    "baseline": "0cf19e2725ea0d22b74bff9941c42724a076748ec0418e5fa604deb0d9ab997a"
+                  },
+                  "updates": 100
+                },
+                "three_plots": {
+                  "initial_head_hashes": {
+                    "baseline": "0cf19e2725ea0d22b74bff9941c42724a076748ec0418e5fa604deb0d9ab997a",
+                    "three_plots": "4e6ca4e564d0b7a773fe94c43ec308ea672ee8ccb5aed11932deb633a9d49e8c"
+                  },
+                  "updates": 100
+                },
+                "expanded": {
+                  "initial_head_hashes": {
+                    "baseline": "0cf19e2725ea0d22b74bff9941c42724a076748ec0418e5fa604deb0d9ab997a",
+                    "three_plots": "4e6ca4e564d0b7a773fe94c43ec308ea672ee8ccb5aed11932deb633a9d49e8c",
+                    "expanded": "87f1cdf3065653e17fe9ba7eca53c8e743b1465f603d7efa9d1139b576b258c3"
+                  },
+                  "updates": 100
+                }
+              }
+            }
+          ]
+        },
+        {
+          "fold": 3,
+          "training": 115,
+          "evaluation": 58,
+          "k": 35,
+          "vocabularies": {
+            "baseline": 433,
+            "three_plots": 501,
+            "expanded": 1990
+          },
+          "seeds": [
+            {
+              "seed": 20261129,
+              "training": {
+                "baseline": {
+                  "initial_head_hashes": {
+                    "baseline": "05c8e4d2299f36dba9a19862e2a196de583bb6d66d03975b793b7066d365f712"
+                  },
+                  "updates": 100
+                },
+                "three_plots": {
+                  "initial_head_hashes": {
+                    "baseline": "05c8e4d2299f36dba9a19862e2a196de583bb6d66d03975b793b7066d365f712",
+                    "three_plots": "f09b2f9313d598aad0d3fe9eb5619c90fceb577c3f87a3515d423f94b79be7ad"
+                  },
+                  "updates": 100
+                },
+                "expanded": {
+                  "initial_head_hashes": {
+                    "baseline": "05c8e4d2299f36dba9a19862e2a196de583bb6d66d03975b793b7066d365f712",
+                    "three_plots": "f09b2f9313d598aad0d3fe9eb5619c90fceb577c3f87a3515d423f94b79be7ad",
+                    "expanded": "0651e9cddd2548d73b93d48bc1c366df2bf11e2b1677694c9694fb628a21dd3e"
+                  },
+                  "updates": 100
+                }
+              }
+            },
+            {
+              "seed": 20261130,
+              "training": {
+                "baseline": {
+                  "initial_head_hashes": {
+                    "baseline": "77e64bc931d58ff3a12bc038752983534878255fe2a54179b6b78293d03c3dff"
+                  },
+                  "updates": 100
+                },
+                "three_plots": {
+                  "initial_head_hashes": {
+                    "baseline": "77e64bc931d58ff3a12bc038752983534878255fe2a54179b6b78293d03c3dff",
+                    "three_plots": "60c1f19ef04761c790cdc3cc4a754da173ab31fb618bdfbb271bc303ba6a95df"
+                  },
+                  "updates": 100
+                },
+                "expanded": {
+                  "initial_head_hashes": {
+                    "baseline": "77e64bc931d58ff3a12bc038752983534878255fe2a54179b6b78293d03c3dff",
+                    "three_plots": "60c1f19ef04761c790cdc3cc4a754da173ab31fb618bdfbb271bc303ba6a95df",
+                    "expanded": "ff815b932f0621176d1b29e893bfe2131bdaafc908e626ec3221e071e81bdb89"
+                  },
+                  "updates": 100
+                }
+              }
+            }
+          ]
+        },
+        {
+          "fold": 4,
+          "training": 115,
+          "evaluation": 58,
+          "k": 37,
+          "vocabularies": {
+            "baseline": 436,
+            "three_plots": 520,
+            "expanded": 1978
+          },
+          "seeds": [
+            {
+              "seed": 20261129,
+              "training": {
+                "baseline": {
+                  "initial_head_hashes": {
+                    "baseline": "90d50e766cb3743e87a984da72b353925a44526dd22d261f7b6f56c0636de299"
+                  },
+                  "updates": 100
+                },
+                "three_plots": {
+                  "initial_head_hashes": {
+                    "baseline": "90d50e766cb3743e87a984da72b353925a44526dd22d261f7b6f56c0636de299",
+                    "three_plots": "d52b4c50689a7a1a6460a91686186e92ca4825e68a6bd39670b4419b0710f174"
+                  },
+                  "updates": 100
+                },
+                "expanded": {
+                  "initial_head_hashes": {
+                    "baseline": "90d50e766cb3743e87a984da72b353925a44526dd22d261f7b6f56c0636de299",
+                    "three_plots": "d52b4c50689a7a1a6460a91686186e92ca4825e68a6bd39670b4419b0710f174",
+                    "expanded": "4a0915a5085a89205d48a9c11e50aa6a80d424a52a78c8bcb54615ffc309e5fd"
+                  },
+                  "updates": 100
+                }
+              }
+            },
+            {
+              "seed": 20261130,
+              "training": {
+                "baseline": {
+                  "initial_head_hashes": {
+                    "baseline": "5e5d0fc2bdb50b0a8f9ad7a1cfe30a5ab52f29ce80cf8f55291c0688ea01cc48"
+                  },
+                  "updates": 100
+                },
+                "three_plots": {
+                  "initial_head_hashes": {
+                    "baseline": "5e5d0fc2bdb50b0a8f9ad7a1cfe30a5ab52f29ce80cf8f55291c0688ea01cc48",
+                    "three_plots": "ba4c90ed965f46e31778874ed3c3e1b4bd50c5864ceab6fd2dd8df2169fc6d7a"
+                  },
+                  "updates": 100
+                },
+                "expanded": {
+                  "initial_head_hashes": {
+                    "baseline": "5e5d0fc2bdb50b0a8f9ad7a1cfe30a5ab52f29ce80cf8f55291c0688ea01cc48",
+                    "three_plots": "ba4c90ed965f46e31778874ed3c3e1b4bd50c5864ceab6fd2dd8df2169fc6d7a",
+                    "expanded": "7d08c7bb255aa71f2efbbe176e9756e6dc41cbd5bc65071dbb162323e030c83a"
+                  },
+                  "updates": 100
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "baseline": {
+          "sample_f1": 0.11366848771467852,
+          "macro_f1": 0.014014135111022796,
+          "sample_f1_by_seed": [
+            0.11179677059664349,
+            0.11554020483271353
+          ],
+          "strata": {
+            "unseen": {
+              "observed": 3974,
+              "mean_hits": 0.0,
+              "mean_predictions": 0.0,
+              "recall": 0.0
+            },
+            "one_or_two": {
+              "observed": 2940,
+              "mean_hits": 0.0,
+              "mean_predictions": 0.0,
+              "recall": 0.0
+            },
+            "one_group_ge3": {
+              "observed": 171,
+              "mean_hits": 0.0,
+              "mean_predictions": 0.0,
+              "recall": 0.0
+            },
+            "supported_lt10": {
+              "observed": 2853,
+              "mean_hits": 705.5,
+              "mean_predictions": 7667.5,
+              "recall": 0.24728356116368735
+            },
+            "common_ge10": {
+              "observed": 822,
+              "mean_hits": 457.0,
+              "mean_predictions": 2469.5,
+              "recall": 0.5559610705596107
+            }
+          },
+          "mean_new_hits": 0.0,
+          "mean_lost_hits": 0.0
+        },
+        "three_plots": {
+          "sample_f1": 0.11683909901830998,
+          "macro_f1": 0.015992745876113733,
+          "sample_f1_by_seed": [
+            0.11349818762103532,
+            0.12018001041558467
+          ],
+          "strata": {
+            "unseen": {
+              "observed": 3974,
+              "mean_hits": 0.0,
+              "mean_predictions": 0.0,
+              "recall": 0.0
+            },
+            "one_or_two": {
+              "observed": 2940,
+              "mean_hits": 0.0,
+              "mean_predictions": 0.0,
+              "recall": 0.0
+            },
+            "one_group_ge3": {
+              "observed": 171,
+              "mean_hits": 46.0,
+              "mean_predictions": 514.5,
+              "recall": 0.26900584795321636
+            },
+            "supported_lt10": {
+              "observed": 2853,
+              "mean_hits": 711.0,
+              "mean_predictions": 7285.0,
+              "recall": 0.24921135646687698
+            },
+            "common_ge10": {
+              "observed": 822,
+              "mean_hits": 447.0,
+              "mean_predictions": 2337.5,
+              "recall": 0.5437956204379562
+            }
+          },
+          "mean_new_hits": 225.5,
+          "mean_lost_hits": 184.0
+        },
+        "expanded": {
+          "sample_f1": 0.1031935567082774,
+          "macro_f1": 0.013879958578225687,
+          "sample_f1_by_seed": [
+            0.10088575346200677,
+            0.10550135995454803
+          ],
+          "strata": {
+            "unseen": {
+              "observed": 3974,
+              "mean_hits": 0.0,
+              "mean_predictions": 0.0,
+              "recall": 0.0
+            },
+            "one_or_two": {
+              "observed": 2940,
+              "mean_hits": 42.5,
+              "mean_predictions": 1300.0,
+              "recall": 0.01445578231292517
+            },
+            "one_group_ge3": {
+              "observed": 171,
+              "mean_hits": 42.0,
+              "mean_predictions": 419.5,
+              "recall": 0.24561403508771928
+            },
+            "supported_lt10": {
+              "observed": 2853,
+              "mean_hits": 510.0,
+              "mean_predictions": 5798.5,
+              "recall": 0.17875920084121977
+            },
+            "common_ge10": {
+              "observed": 822,
+              "mean_hits": 456.0,
+              "mean_predictions": 2619.0,
+              "recall": 0.5547445255474452
+            }
+          },
+          "mean_new_hits": 331.0,
+          "mean_lost_hits": 443.0,
+          "paired_vs_baseline": {
+            "mean_gain": -0.010474931006401114,
+            "simultaneous_lower_bound": -0.020306476121475618,
+            "groups": 81,
+            "plots": 288,
+            "largest_group_fraction": 0.059027777777777776
+          }
+        },
+        "expanded_restricted": {
+          "sample_f1": 0.10520457320784676,
+          "macro_f1": 0.01133835501619002,
+          "sample_f1_by_seed": [
+            0.10351264807983027,
+            0.10689649833586327
+          ],
+          "strata": {
+            "unseen": {
+              "observed": 3974,
+              "mean_hits": 0.0,
+              "mean_predictions": 0.0,
+              "recall": 0.0
+            },
+            "one_or_two": {
+              "observed": 2940,
+              "mean_hits": 0.0,
+              "mean_predictions": 0.0,
+              "recall": 0.0
+            },
+            "one_group_ge3": {
+              "observed": 171,
+              "mean_hits": 0.0,
+              "mean_predictions": 0.0,
+              "recall": 0.0
+            },
+            "supported_lt10": {
+              "observed": 2853,
+              "mean_hits": 597.0,
+              "mean_predictions": 7304.5,
+              "recall": 0.2092534174553102
+            },
+            "common_ge10": {
+              "observed": 822,
+              "mean_hits": 479.5,
+              "mean_predictions": 2832.5,
+              "recall": 0.5833333333333334
+            }
+          },
+          "mean_new_hits": 294.0,
+          "mean_lost_hits": 380.0
+        },
+        "prototype": {
+          "sample_f1": 0.05263260110756248,
+          "macro_f1": 0.021757650618382494,
+          "sample_f1_by_seed": [
+            0.05243551679827217,
+            0.05282968541685279
+          ],
+          "strata": {
+            "unseen": {
+              "observed": 3974,
+              "mean_hits": 0.0,
+              "mean_predictions": 0.0,
+              "recall": 0.0
+            },
+            "one_or_two": {
+              "observed": 2940,
+              "mean_hits": 222.5,
+              "mean_predictions": 7302.0,
+              "recall": 0.07568027210884354
+            },
+            "one_group_ge3": {
+              "observed": 171,
+              "mean_hits": 43.0,
+              "mean_predictions": 435.5,
+              "recall": 0.25146198830409355
+            },
+            "supported_lt10": {
+              "observed": 2853,
+              "mean_hits": 243.5,
+              "mean_predictions": 2215.5,
+              "recall": 0.08534875569575885
+            },
+            "common_ge10": {
+              "observed": 822,
+              "mean_hits": 40.0,
+              "mean_predictions": 184.0,
+              "recall": 0.04866180048661801
+            }
+          },
+          "mean_new_hits": 304.0,
+          "mean_lost_hits": 917.5,
+          "paired_vs_baseline": {
+            "mean_gain": -0.06103588660711604,
+            "simultaneous_lower_bound": -0.07939462607570352,
+            "groups": 81,
+            "plots": 288,
+            "largest_group_fraction": 0.059027777777777776
+          }
+        },
+        "hybrid": {
+          "sample_f1": 0.11078588970177394,
+          "macro_f1": 0.015825668419425447,
+          "sample_f1_by_seed": [
+            0.10878026914902743,
+            0.11279151025452044
+          ],
+          "strata": {
+            "unseen": {
+              "observed": 3974,
+              "mean_hits": 0.0,
+              "mean_predictions": 0.0,
+              "recall": 0.0
+            },
+            "one_or_two": {
+              "observed": 2940,
+              "mean_hits": 42.0,
+              "mean_predictions": 830.5,
+              "recall": 0.014285714285714285
+            },
+            "one_group_ge3": {
+              "observed": 171,
+              "mean_hits": 4.0,
+              "mean_predictions": 33.5,
+              "recall": 0.023391812865497075
+            },
+            "supported_lt10": {
+              "observed": 2853,
+              "mean_hits": 645.0,
+              "mean_predictions": 6915.5,
+              "recall": 0.22607781282860148
+            },
+            "common_ge10": {
+              "observed": 822,
+              "mean_hits": 443.0,
+              "mean_predictions": 2357.5,
+              "recall": 0.5389294403892944
+            }
+          },
+          "mean_new_hits": 46.0,
+          "mean_lost_hits": 74.5,
+          "paired_vs_baseline": {
+            "mean_gain": -0.0028825980129045764,
+            "simultaneous_lower_bound": -0.005126757977096293,
+            "groups": 81,
+            "plots": 288,
+            "largest_group_fraction": 0.059027777777777776
+          }
+        },
+        "hybrid_frequency": {
+          "sample_f1": 0.10669499127984045,
+          "macro_f1": 0.013666251085032536,
+          "sample_f1_by_seed": [
+            0.10518539306981751,
+            0.10820458948986339
+          ],
+          "strata": {
+            "unseen": {
+              "observed": 3974,
+              "mean_hits": 0.0,
+              "mean_predictions": 0.0,
+              "recall": 0.0
+            },
+            "one_or_two": {
+              "observed": 2940,
+              "mean_hits": 0.0,
+              "mean_predictions": 0.0,
+              "recall": 0.0
+            },
+            "one_group_ge3": {
+              "observed": 171,
+              "mean_hits": 4.0,
+              "mean_predictions": 864.0,
+              "recall": 0.023391812865497075
+            },
+            "supported_lt10": {
+              "observed": 2853,
+              "mean_hits": 645.0,
+              "mean_predictions": 6915.5,
+              "recall": 0.22607781282860148
+            },
+            "common_ge10": {
+              "observed": 822,
+              "mean_hits": 443.0,
+              "mean_predictions": 2357.5,
+              "recall": 0.5389294403892944
+            }
+          },
+          "mean_new_hits": 4.0,
+          "mean_lost_hits": 74.5
+        }
+      }
+    },
+    "neon": {
+      "plots": 500,
+      "groups": 24,
+      "folds": [
+        {
+          "fold": 0,
+          "training": 201,
+          "evaluation": 98,
+          "k": 25,
+          "vocabularies": {
+            "baseline": 362,
+            "three_plots": 656,
+            "expanded": 1303
+          },
+          "seeds": [
+            {
+              "seed": 20261129,
+              "training": {
+                "baseline": {
+                  "initial_head_hashes": {
+                    "baseline": "6ad4068a8ac1bfb543776686fd937525ad2bcf42d4fffabe303819985214f340"
+                  },
+                  "updates": 180
+                },
+                "three_plots": {
+                  "initial_head_hashes": {
+                    "baseline": "6ad4068a8ac1bfb543776686fd937525ad2bcf42d4fffabe303819985214f340",
+                    "three_plots": "536a88df2fa42f5caf75ef8cb4677967feaeb7677fcdf02e22b13075036bd9e0"
+                  },
+                  "updates": 180
+                },
+                "expanded": {
+                  "initial_head_hashes": {
+                    "baseline": "6ad4068a8ac1bfb543776686fd937525ad2bcf42d4fffabe303819985214f340",
+                    "three_plots": "536a88df2fa42f5caf75ef8cb4677967feaeb7677fcdf02e22b13075036bd9e0",
+                    "expanded": "a9d782ecb5626f391f1a82e7e79627752f120ab00b90ebe251f309be42b7bfcf"
+                  },
+                  "updates": 180
+                }
+              }
+            },
+            {
+              "seed": 20261130,
+              "training": {
+                "baseline": {
+                  "initial_head_hashes": {
+                    "baseline": "e2a0308f84629885c846996f9684eca88e36a05a2f38e0345ef95e862719a3b7"
+                  },
+                  "updates": 180
+                },
+                "three_plots": {
+                  "initial_head_hashes": {
+                    "baseline": "e2a0308f84629885c846996f9684eca88e36a05a2f38e0345ef95e862719a3b7",
+                    "three_plots": "5bc84fceb9120b969b5719fc868ca386fb6c6a4274f8f4f9fce58800861bf21f"
+                  },
+                  "updates": 180
+                },
+                "expanded": {
+                  "initial_head_hashes": {
+                    "baseline": "e2a0308f84629885c846996f9684eca88e36a05a2f38e0345ef95e862719a3b7",
+                    "three_plots": "5bc84fceb9120b969b5719fc868ca386fb6c6a4274f8f4f9fce58800861bf21f",
+                    "expanded": "1f64ac5c441ef27c5cb255df8a4b1697b7828bb4213c8b85e7333c6106da5bd8"
+                  },
+                  "updates": 180
+                }
+              }
+            }
+          ]
+        },
+        {
+          "fold": 1,
+          "training": 200,
+          "evaluation": 99,
+          "k": 27,
+          "vocabularies": {
+            "baseline": 404,
+            "three_plots": 709,
+            "expanded": 1410
+          },
+          "seeds": [
+            {
+              "seed": 20261129,
+              "training": {
+                "baseline": {
+                  "initial_head_hashes": {
+                    "baseline": "02c6de71efeefa3da4830777f8ce62dc37facd48f1b0caf2bb861582d8668f3e"
+                  },
+                  "updates": 180
+                },
+                "three_plots": {
+                  "initial_head_hashes": {
+                    "baseline": "02c6de71efeefa3da4830777f8ce62dc37facd48f1b0caf2bb861582d8668f3e",
+                    "three_plots": "053fb563eb72b3777593d0813a656ba0aeb68b863bfe3c8ed020a465440dc77c"
+                  },
+                  "updates": 180
+                },
+                "expanded": {
+                  "initial_head_hashes": {
+                    "baseline": "02c6de71efeefa3da4830777f8ce62dc37facd48f1b0caf2bb861582d8668f3e",
+                    "three_plots": "053fb563eb72b3777593d0813a656ba0aeb68b863bfe3c8ed020a465440dc77c",
+                    "expanded": "04a1b08004bf71bf2dccee70211852847080e9b5825a6c151c84e2465a22e5b4"
+                  },
+                  "updates": 180
+                }
+              }
+            },
+            {
+              "seed": 20261130,
+              "training": {
+                "baseline": {
+                  "initial_head_hashes": {
+                    "baseline": "b8af503c20e5278af61fa0a4c55ad7a9a94d1b34ab46ddbedae07d097c907b4e"
+                  },
+                  "updates": 180
+                },
+                "three_plots": {
+                  "initial_head_hashes": {
+                    "baseline": "b8af503c20e5278af61fa0a4c55ad7a9a94d1b34ab46ddbedae07d097c907b4e",
+                    "three_plots": "131cc1c029e0dbfe3be5fd1f3899142d03cf888c618990f6709ab9622aa19653"
+                  },
+                  "updates": 180
+                },
+                "expanded": {
+                  "initial_head_hashes": {
+                    "baseline": "b8af503c20e5278af61fa0a4c55ad7a9a94d1b34ab46ddbedae07d097c907b4e",
+                    "three_plots": "131cc1c029e0dbfe3be5fd1f3899142d03cf888c618990f6709ab9622aa19653",
+                    "expanded": "2077570ddd92668e01adb77a70bf11813585f2d993869305f05f1d71839e7ce6"
+                  },
+                  "updates": 180
+                }
+              }
+            }
+          ]
+        },
+        {
+          "fold": 2,
+          "training": 199,
+          "evaluation": 102,
+          "k": 22,
+          "vocabularies": {
+            "baseline": 311,
+            "three_plots": 669,
+            "expanded": 1358
+          },
+          "seeds": [
+            {
+              "seed": 20261129,
+              "training": {
+                "baseline": {
+                  "initial_head_hashes": {
+                    "baseline": "82a0c2864d711c942df3517366f3593255a09982472eb382dc66bde700c4a742"
+                  },
+                  "updates": 180
+                },
+                "three_plots": {
+                  "initial_head_hashes": {
+                    "baseline": "82a0c2864d711c942df3517366f3593255a09982472eb382dc66bde700c4a742",
+                    "three_plots": "38bfbb022b2291053778ef0a13dffa91b5805cdaeb5e0026f7758991d2e535da"
+                  },
+                  "updates": 180
+                },
+                "expanded": {
+                  "initial_head_hashes": {
+                    "baseline": "82a0c2864d711c942df3517366f3593255a09982472eb382dc66bde700c4a742",
+                    "three_plots": "38bfbb022b2291053778ef0a13dffa91b5805cdaeb5e0026f7758991d2e535da",
+                    "expanded": "bdf61ab4d4097bda4a2c618eb63aa65ae721b78a8d94bcc9c695e240944d302f"
+                  },
+                  "updates": 180
+                }
+              }
+            },
+            {
+              "seed": 20261130,
+              "training": {
+                "baseline": {
+                  "initial_head_hashes": {
+                    "baseline": "1d7994a35e2193d494ad3a321900bccc3fbf237eb1094cfdf8a4ef9c4197ae7b"
+                  },
+                  "updates": 180
+                },
+                "three_plots": {
+                  "initial_head_hashes": {
+                    "baseline": "1d7994a35e2193d494ad3a321900bccc3fbf237eb1094cfdf8a4ef9c4197ae7b",
+                    "three_plots": "ee0229a17ba3a33142467d28297324aee93c0974f73160723ba27b1d06455168"
+                  },
+                  "updates": 180
+                },
+                "expanded": {
+                  "initial_head_hashes": {
+                    "baseline": "1d7994a35e2193d494ad3a321900bccc3fbf237eb1094cfdf8a4ef9c4197ae7b",
+                    "three_plots": "ee0229a17ba3a33142467d28297324aee93c0974f73160723ba27b1d06455168",
+                    "expanded": "01be6dd87f19680f4498eb49c6b9c8b1d4be11033e7d1006696e21bcf7ab57c2"
+                  },
+                  "updates": 180
+                }
+              }
+            }
+          ]
+        },
+        {
+          "fold": 3,
+          "training": 200,
+          "evaluation": 100,
+          "k": 26,
+          "vocabularies": {
+            "baseline": 359,
+            "three_plots": 723,
+            "expanded": 1410
+          },
+          "seeds": [
+            {
+              "seed": 20261129,
+              "training": {
+                "baseline": {
+                  "initial_head_hashes": {
+                    "baseline": "1702d53bc4a4658ec97149becab4c6b2cc1a5eb6c49acf01e887b446889ac7b6"
+                  },
+                  "updates": 180
+                },
+                "three_plots": {
+                  "initial_head_hashes": {
+                    "baseline": "1702d53bc4a4658ec97149becab4c6b2cc1a5eb6c49acf01e887b446889ac7b6",
+                    "three_plots": "f4d2fecac1c9ff8ffcfafedf6f8b97a93cb8976ac92db0fbc07c9122c6e6bdfd"
+                  },
+                  "updates": 180
+                },
+                "expanded": {
+                  "initial_head_hashes": {
+                    "baseline": "1702d53bc4a4658ec97149becab4c6b2cc1a5eb6c49acf01e887b446889ac7b6",
+                    "three_plots": "f4d2fecac1c9ff8ffcfafedf6f8b97a93cb8976ac92db0fbc07c9122c6e6bdfd",
+                    "expanded": "7fcbcfcc16c268ee671fca7c2d2db90e3972f62f3f980acb26258c70a9526cea"
+                  },
+                  "updates": 180
+                }
+              }
+            },
+            {
+              "seed": 20261130,
+              "training": {
+                "baseline": {
+                  "initial_head_hashes": {
+                    "baseline": "8cf0e3a775a242e029233fd4535716f94dd9aa85caaf9b79a9e0eaaf11aecfbb"
+                  },
+                  "updates": 180
+                },
+                "three_plots": {
+                  "initial_head_hashes": {
+                    "baseline": "8cf0e3a775a242e029233fd4535716f94dd9aa85caaf9b79a9e0eaaf11aecfbb",
+                    "three_plots": "5bbd1a1062468c2679a5d2ab2edaa562cead1dc156ef7b3f2d27c8a3e33c7128"
+                  },
+                  "updates": 180
+                },
+                "expanded": {
+                  "initial_head_hashes": {
+                    "baseline": "8cf0e3a775a242e029233fd4535716f94dd9aa85caaf9b79a9e0eaaf11aecfbb",
+                    "three_plots": "5bbd1a1062468c2679a5d2ab2edaa562cead1dc156ef7b3f2d27c8a3e33c7128",
+                    "expanded": "66060d8efc1fd2259eec78d906852e517fca5caa24be93e9a50817989c5f1d35"
+                  },
+                  "updates": 180
+                }
+              }
+            }
+          ]
+        },
+        {
+          "fold": 4,
+          "training": 199,
+          "evaluation": 101,
+          "k": 25,
+          "vocabularies": {
+            "baseline": 358,
+            "three_plots": 668,
+            "expanded": 1405
+          },
+          "seeds": [
+            {
+              "seed": 20261129,
+              "training": {
+                "baseline": {
+                  "initial_head_hashes": {
+                    "baseline": "448a8efc31a9e47e0efca565396623984658e3cd1c03cd0deebabc3a0d575f2b"
+                  },
+                  "updates": 180
+                },
+                "three_plots": {
+                  "initial_head_hashes": {
+                    "baseline": "448a8efc31a9e47e0efca565396623984658e3cd1c03cd0deebabc3a0d575f2b",
+                    "three_plots": "defb36c91c20fe49a79b2b4ec04f840aa24fa7b6b3ce95dc0204df9441cd59a1"
+                  },
+                  "updates": 180
+                },
+                "expanded": {
+                  "initial_head_hashes": {
+                    "baseline": "448a8efc31a9e47e0efca565396623984658e3cd1c03cd0deebabc3a0d575f2b",
+                    "three_plots": "defb36c91c20fe49a79b2b4ec04f840aa24fa7b6b3ce95dc0204df9441cd59a1",
+                    "expanded": "e7136c93fc22e04b25466e75380ec936b869a65034cf9af2b1aa9139ac1f1e70"
+                  },
+                  "updates": 180
+                }
+              }
+            },
+            {
+              "seed": 20261130,
+              "training": {
+                "baseline": {
+                  "initial_head_hashes": {
+                    "baseline": "f148868ae50b97ce5284bc5383840033f8a31f39da975b0184c38f66fbd6c0c9"
+                  },
+                  "updates": 180
+                },
+                "three_plots": {
+                  "initial_head_hashes": {
+                    "baseline": "f148868ae50b97ce5284bc5383840033f8a31f39da975b0184c38f66fbd6c0c9",
+                    "three_plots": "63ae84c44b3d044fb2ff2c048ebfd0638bccd7156d72810fd6bf882b989f1027"
+                  },
+                  "updates": 180
+                },
+                "expanded": {
+                  "initial_head_hashes": {
+                    "baseline": "f148868ae50b97ce5284bc5383840033f8a31f39da975b0184c38f66fbd6c0c9",
+                    "three_plots": "63ae84c44b3d044fb2ff2c048ebfd0638bccd7156d72810fd6bf882b989f1027",
+                    "expanded": "5b819305bf6263a751c23acc3f1786a864ab8535ea61f51876f92b45ddd1613d"
+                  },
+                  "updates": 180
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "baseline": {
+          "sample_f1": 0.15061151331450573,
+          "macro_f1": 0.017873058220863845,
+          "sample_f1_by_seed": [
+            0.1515074106612288,
+            0.14971561596778277
+          ],
+          "strata": {
+            "unseen": {
+              "observed": 5892,
+              "mean_hits": 0.0,
+              "mean_predictions": 0.0,
+              "recall": 0.0
+            },
+            "one_or_two": {
+              "observed": 2371,
+              "mean_hits": 0.0,
+              "mean_predictions": 0.0,
+              "recall": 0.0
+            },
+            "one_group_ge3": {
+              "observed": 1869,
+              "mean_hits": 0.0,
+              "mean_predictions": 0.0,
+              "recall": 0.0
+            },
+            "supported_lt10": {
+              "observed": 2148,
+              "mean_hits": 376.5,
+              "mean_predictions": 4472.5,
+              "recall": 0.17527932960893855
+            },
+            "common_ge10": {
+              "observed": 3265,
+              "mean_hits": 1675.0,
+              "mean_predictions": 8019.5,
+              "recall": 0.5130168453292496
+            }
+          },
+          "mean_new_hits": 0.0,
+          "mean_lost_hits": 0.0
+        },
+        "three_plots": {
+          "sample_f1": 0.12927985316416232,
+          "macro_f1": 0.019479069490585303,
+          "sample_f1_by_seed": [
+            0.13299680799146588,
+            0.12556289833685877
+          ],
+          "strata": {
+            "unseen": {
+              "observed": 5892,
+              "mean_hits": 0.0,
+              "mean_predictions": 0.0,
+              "recall": 0.0
+            },
+            "one_or_two": {
+              "observed": 2371,
+              "mean_hits": 0.0,
+              "mean_predictions": 0.0,
+              "recall": 0.0
+            },
+            "one_group_ge3": {
+              "observed": 1869,
+              "mean_hits": 253.5,
+              "mean_predictions": 4032.0,
+              "recall": 0.13563402889245585
+            },
+            "supported_lt10": {
+              "observed": 2148,
+              "mean_hits": 194.0,
+              "mean_predictions": 2280.0,
+              "recall": 0.09031657355679702
+            },
+            "common_ge10": {
+              "observed": 3265,
+              "mean_hits": 1313.5,
+              "mean_predictions": 6180.0,
+              "recall": 0.4022970903522205
+            }
+          },
+          "mean_new_hits": 436.5,
+          "mean_lost_hits": 727.0
+        },
+        "expanded": {
+          "sample_f1": 0.11339885084583949,
+          "macro_f1": 0.016801623861881887,
+          "sample_f1_by_seed": [
+            0.1263693175190239,
+            0.10042838417265508
+          ],
+          "strata": {
+            "unseen": {
+              "observed": 5892,
+              "mean_hits": 0.0,
+              "mean_predictions": 0.0,
+              "recall": 0.0
+            },
+            "one_or_two": {
+              "observed": 2371,
+              "mean_hits": 5.5,
+              "mean_predictions": 348.0,
+              "recall": 0.002319696330662168
+            },
+            "one_group_ge3": {
+              "observed": 1869,
+              "mean_hits": 179.0,
+              "mean_predictions": 3978.5,
+              "recall": 0.09577314071696094
+            },
+            "supported_lt10": {
+              "observed": 2148,
+              "mean_hits": 165.0,
+              "mean_predictions": 1950.5,
+              "recall": 0.07681564245810056
+            },
+            "common_ge10": {
+              "observed": 3265,
+              "mean_hits": 1189.0,
+              "mean_predictions": 6215.0,
+              "recall": 0.3641653905053599
+            }
+          },
+          "mean_new_hits": 364.0,
+          "mean_lost_hits": 877.0,
+          "paired_vs_baseline": {
+            "mean_gain": -0.03721266246866626,
+            "simultaneous_lower_bound": -0.07065181392007255,
+            "groups": 24,
+            "plots": 500,
+            "largest_group_fraction": 0.108
+          }
+        },
+        "expanded_restricted": {
+          "sample_f1": 0.13525589565479731,
+          "macro_f1": 0.015382233862240866,
+          "sample_f1_by_seed": [
+            0.14438022174564036,
+            0.12613156956395427
+          ],
+          "strata": {
+            "unseen": {
+              "observed": 5892,
+              "mean_hits": 0.0,
+              "mean_predictions": 0.0,
+              "recall": 0.0
+            },
+            "one_or_two": {
+              "observed": 2371,
+              "mean_hits": 0.0,
+              "mean_predictions": 0.0,
+              "recall": 0.0
+            },
+            "one_group_ge3": {
+              "observed": 1869,
+              "mean_hits": 0.0,
+              "mean_predictions": 0.0,
+              "recall": 0.0
+            },
+            "supported_lt10": {
+              "observed": 2148,
+              "mean_hits": 332.0,
+              "mean_predictions": 4218.0,
+              "recall": 0.15456238361266295
+            },
+            "common_ge10": {
+              "observed": 3265,
+              "mean_hits": 1479.5,
+              "mean_predictions": 8274.0,
+              "recall": 0.45313935681470136
+            }
+          },
+          "mean_new_hits": 322.0,
+          "mean_lost_hits": 562.0
+        },
+        "prototype": {
+          "sample_f1": 0.06244979751658609,
+          "macro_f1": 0.021461119648363166,
+          "sample_f1_by_seed": [
+            0.06348275218881494,
+            0.06141684284435724
+          ],
+          "strata": {
+            "unseen": {
+              "observed": 5892,
+              "mean_hits": 0.0,
+              "mean_predictions": 0.0,
+              "recall": 0.0
+            },
+            "one_or_two": {
+              "observed": 2371,
+              "mean_hits": 128.5,
+              "mean_predictions": 5257.5,
+              "recall": 0.054196541543652464
+            },
+            "one_group_ge3": {
+              "observed": 1869,
+              "mean_hits": 184.0,
+              "mean_predictions": 3825.0,
+              "recall": 0.09844836811128946
+            },
+            "supported_lt10": {
+              "observed": 2148,
+              "mean_hits": 195.0,
+              "mean_predictions": 2004.0,
+              "recall": 0.09078212290502793
+            },
+            "common_ge10": {
+              "observed": 3265,
+              "mean_hits": 378.5,
+              "mean_predictions": 1405.5,
+              "recall": 0.11592649310872895
+            }
+          },
+          "mean_new_hits": 389.5,
+          "mean_lost_hits": 1555.0,
+          "paired_vs_baseline": {
+            "mean_gain": -0.08816171579791966,
+            "simultaneous_lower_bound": -0.13834491706845997,
+            "groups": 24,
+            "plots": 500,
+            "largest_group_fraction": 0.108
+          }
+        },
+        "hybrid": {
+          "sample_f1": 0.14470014808935094,
+          "macro_f1": 0.018967559893858774,
+          "sample_f1_by_seed": [
+            0.14603810423515184,
+            0.14336219194355002
+          ],
+          "strata": {
+            "unseen": {
+              "observed": 5892,
+              "mean_hits": 0.0,
+              "mean_predictions": 0.0,
+              "recall": 0.0
+            },
+            "one_or_two": {
+              "observed": 2371,
+              "mean_hits": 17.0,
+              "mean_predictions": 682.5,
+              "recall": 0.007169970476592155
+            },
+            "one_group_ge3": {
+              "observed": 1869,
+              "mean_hits": 15.5,
+              "mean_predictions": 317.5,
+              "recall": 0.008293204922418406
+            },
+            "supported_lt10": {
+              "observed": 2148,
+              "mean_hits": 330.0,
+              "mean_predictions": 3918.0,
+              "recall": 0.15363128491620112
+            },
+            "common_ge10": {
+              "observed": 3265,
+              "mean_hits": 1606.0,
+              "mean_predictions": 7574.0,
+              "recall": 0.4918836140888208
+            }
+          },
+          "mean_new_hits": 32.5,
+          "mean_lost_hits": 115.5,
+          "paired_vs_baseline": {
+            "mean_gain": -0.005911365225154809,
+            "simultaneous_lower_bound": -0.010665641135229083,
+            "groups": 24,
+            "plots": 500,
+            "largest_group_fraction": 0.108
+          }
+        },
+        "hybrid_frequency": {
+          "sample_f1": 0.14272555293625963,
+          "macro_f1": 0.01709081924285355,
+          "sample_f1_by_seed": [
+            0.14392619139897248,
+            0.14152491447354681
+          ],
+          "strata": {
+            "unseen": {
+              "observed": 5892,
+              "mean_hits": 0.0,
+              "mean_predictions": 0.0,
+              "recall": 0.0
+            },
+            "one_or_two": {
+              "observed": 2371,
+              "mean_hits": 0.0,
+              "mean_predictions": 0.0,
+              "recall": 0.0
+            },
+            "one_group_ge3": {
+              "observed": 1869,
+              "mean_hits": 2.0,
+              "mean_predictions": 1000.0,
+              "recall": 0.001070090957731407
+            },
+            "supported_lt10": {
+              "observed": 2148,
+              "mean_hits": 330.0,
+              "mean_predictions": 3918.0,
+              "recall": 0.15363128491620112
+            },
+            "common_ge10": {
+              "observed": 3265,
+              "mean_hits": 1606.0,
+              "mean_predictions": 7574.0,
+              "recall": 0.4918836140888208
+            }
+          },
+          "mean_new_hits": 2.0,
+          "mean_lost_hits": 115.5
+        }
+      }
+    }
+  },
+  "finished_utc": "2026-12-28T12:34:37.516195+00:00",
+  "fresh_assessment": false,
+  "competition_submission": false,
+  "validation": {
+    "origin": "authenticated_user_kaggle_version",
+    "remote_execution_verified": true,
+    "local_reference_account": "nmavros",
+    "local_code_sha256": "dd46570ed8b0f50be041017f90a0e1b7c77db55085b0e044f59317854218ecd9",
+    "files_sha256": {
+      "fewshot_ranks.npz": "84ac814abb192b726b87c5b0efef113e7ecd2579ae1aef4fdb4a35cd0cdeb78f",
+      "fewshot_report.json": "9b97145b264df5c4105e4a63e05288f8be2a1a1a779fab25f2f33ff20d94fba7"
+    },
+    "protocol_sha256": "0b007d58d4e8e9f1c57f144350b9a253cf740d6ff6a3500d86e1101b131bf14d",
+    "ranking_arrays": 140,
+    "cohort_checks": {
+      "ausplots": {
+        "plot_seed_pairs": 576,
+        "ordered_lists_changed": 0,
+        "sets_changed": 0,
+        "archived_f1": 0.11366848771467852,
+        "rerun_minus_archived_f1": 0.0,
+        "supervised_fits": 30,
+        "updates": 3000
+      },
+      "neon": {
+        "plot_seed_pairs": 1000,
+        "ordered_lists_changed": 0,
+        "sets_changed": 0,
+        "archived_f1": 0.15061151331450573,
+        "rerun_minus_archived_f1": 0.0,
+        "supervised_fits": 30,
+        "updates": 5400
+      }
+    },
+    "scores_and_update_counts_reconciled": true,
+    "kernel": "nmavros/notebookc5103ef6b8",
+    "version": 1,
+    "metadata": {
+      "id": 155725420,
+      "currentVersionNumber": 1,
+      "isPrivate": true,
+      "enableGpu": true,
+      "machineShape": "NvidiaTeslaT4",
+      "enableInternet": true,
+      "datasetDataSources": [
+        "nmavros/glc25-transfer-assessment-inputs-v1-20261129"
+      ],
+      "kernelDataSources": [
+        "nmavros/glc25-distill-source-scale-v1-20261129"
+      ],
+      "competitionDataSources": [],
+      "notebook_code_sha256": "dd46570ed8b0f50be041017f90a0e1b7c77db55085b0e044f59317854218ecd9"
+    },
+    "offline_requirement_met": false,
+    "notebook_code_sha256": "dd46570ed8b0f50be041017f90a0e1b7c77db55085b0e044f59317854218ecd9",
+    "deviation": "Internet enabled on user run. Source identical to fixed notebook."
+  },
+  "bootstrap": {
+    "repetitions": 10000,
+    "seed": 20261129,
+    "per_cohort_lower_tail": 0.008333333333333333
+  },
+  "joint_practical_target_met": {
+    "expanded": false,
+    "prototype": false,
+    "hybrid": false
+  }
+}

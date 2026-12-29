@@ -1,0 +1,163 @@
+{
+  "config": {
+    "study": "geolifeclef_sampling_v1",
+    "stage": "2A",
+    "role": "previously_inspected_field_development",
+    "reference_sha256": "4b93c7d46f110f4701524246fd9b6b152ae47076965024afc3baa75f5c3eb5fc",
+    "opportunities_sha256": "20aa54ead0ebaaa6c2a8cf3274fedb5d471afdb1e91acac5614324ae48bff1a4",
+    "diagnostics_sha256": "fe9cbf5eafa155c71938d4db7a3d4465b1fcc16c3b9cc0efb24cffa6dd63fbd3",
+    "cohorts": [
+      "ausplots",
+      "neon"
+    ],
+    "folds": 5,
+    "base_seeds": [
+      821971,
+      822971,
+      823971,
+      824971,
+      825971,
+      826971,
+      827971,
+      828971,
+      829971,
+      830971,
+      831971,
+      832971,
+      833971,
+      834971,
+      835971,
+      836971,
+      837971,
+      838971,
+      839971,
+      840971
+    ],
+    "priority_stream": 271828,
+    "draws": 50000,
+    "bootstrap_seeds": {
+      "ausplots": 202612291,
+      "neon": 202612292
+    },
+    "policies": [
+      "stratified",
+      "spread",
+      "concentrated"
+    ],
+    "primary": "spread_minus_concentrated",
+    "primary_metric": "exposure_all",
+    "frequency_bands": [
+      "all",
+      "one_or_two",
+      "3_to_9",
+      "ge10"
+    ]
+  },
+  "config_sha256": "58d4d6818f0d8a92f44c557ed4095bdc64435328e44fdbfa40a229236e781963",
+  "protocol_sha256": "88c8c4153b59069467d921a41c1269ed21038d3df8c64d56e4c072ce83ecaecf",
+  "field_inputs_sha256": "feea4ba278bb6a15b69f06cf3696b271ca032df6138ab10a26c3eb1e82e140d7",
+  "policy_sha256": "6356a946d86fe6891e5d59337f8db26e43c20324011d3e9890e1f5f3b7f596ab",
+  "model_fits": 0,
+  "cohorts": {
+    "ausplots": {
+      "plots": 288,
+      "groups": 81,
+      "records": 10760,
+      "records_by_band": {
+        "all": 10760,
+        "one_or_two": 2334,
+        "3_to_9": 4851,
+        "ge10": 3575
+      },
+      "k_by_fold": [
+        34,
+        35,
+        35,
+        35,
+        37
+      ],
+      "half_budget_by_fold": [
+        114,
+        115,
+        116,
+        115,
+        115
+      ],
+      "experiment_1_observed_baseline_sample_f1": 0.11366848771467852,
+      "overlap_mean_per_fold_seed": {
+        "stratified_vs_spread": {
+          "fraction_shared_plots": 0.7608865961755963,
+          "number_shared_groups": 56.12
+        },
+        "stratified_vs_concentrated": {
+          "fraction_shared_plots": 0.5079004313632656,
+          "number_shared_groups": 29.26
+        },
+        "spread_vs_concentrated": {
+          "fraction_shared_plots": 0.524514426997028,
+          "number_shared_groups": 33.44
+        }
+      },
+      "all_reference_checks_passed": true
+    },
+    "neon": {
+      "plots": 500,
+      "groups": 24,
+      "records": 15545,
+      "records_by_band": {
+        "all": 15545,
+        "one_or_two": 1040,
+        "3_to_9": 3590,
+        "ge10": 10915
+      },
+      "k_by_fold": [
+        25,
+        27,
+        22,
+        26,
+        25
+      ],
+      "half_budget_by_fold": [
+        201,
+        200,
+        199,
+        200,
+        199
+      ],
+      "experiment_1_observed_baseline_sample_f1": 0.15061151331450573,
+      "overlap_mean_per_fold_seed": {
+        "stratified_vs_spread": {
+          "fraction_shared_plots": 0.8202640441011035,
+          "number_shared_groups": 19.2
+        },
+        "stratified_vs_concentrated": {
+          "fraction_shared_plots": 0.5202207930198258,
+          "number_shared_groups": 10.21
+        },
+        "spread_vs_concentrated": {
+          "fraction_shared_plots": 0.5225394959873997,
+          "number_shared_groups": 10.21
+        }
+      },
+      "all_reference_checks_passed": true
+    }
+  },
+  "tables": {
+    "design.csv": {
+      "rows": 610,
+      "sha256": "cce168333a43ef5f40a6335065f319dff0488ab96c5ca86d9f1b6c327654ebae"
+    },
+    "by_seed.csv": {
+      "rows": 122,
+      "sha256": "b90241084af797e8fa0958d995b5c7fa68bbb8ae5c43d37517ea1ac1aa8bb124"
+    },
+    "summary.csv": {
+      "rows": 8,
+      "sha256": "d15be90ce26b4a79c40e9c2f51d524e5103644c2b63fffedb977a83da620c8fc"
+    },
+    "contrasts.csv": {
+      "rows": 42,
+      "sha256": "2dfac63df7a37b032360075edb65d7c85c33dae772d42463036d099f9ecb422d"
+    }
+  }
+}

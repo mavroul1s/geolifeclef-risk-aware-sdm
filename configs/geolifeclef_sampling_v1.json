@@ -1,0 +1,54 @@
+{
+  "study": "geolifeclef_sampling_v1",
+  "stage": "2A",
+  "role": "previously_inspected_field_development",
+  "reference_sha256": "4b93c7d46f110f4701524246fd9b6b152ae47076965024afc3baa75f5c3eb5fc",
+  "opportunities_sha256": "20aa54ead0ebaaa6c2a8cf3274fedb5d471afdb1e91acac5614324ae48bff1a4",
+  "diagnostics_sha256": "fe9cbf5eafa155c71938d4db7a3d4465b1fcc16c3b9cc0efb24cffa6dd63fbd3",
+  "cohorts": [
+    "ausplots",
+    "neon"
+  ],
+  "folds": 5,
+  "base_seeds": [
+    821971,
+    822971,
+    823971,
+    824971,
+    825971,
+    826971,
+    827971,
+    828971,
+    829971,
+    830971,
+    831971,
+    832971,
+    833971,
+    834971,
+    835971,
+    836971,
+    837971,
+    838971,
+    839971,
+    840971
+  ],
+  "priority_stream": 271828,
+  "draws": 50000,
+  "bootstrap_seeds": {
+    "ausplots": 202612291,
+    "neon": 202612292
+  },
+  "policies": [
+    "stratified",
+    "spread",
+    "concentrated"
+  ],
+  "primary": "spread_minus_concentrated",
+  "primary_metric": "exposure_all",
+  "frequency_bands": [
+    "all",
+    "one_or_two",
+    "3_to_9",
+    "ge10"
+  ]
+}

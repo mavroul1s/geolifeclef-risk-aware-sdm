@@ -1,0 +1,17 @@
+{
+  "study": "geolifeclef_fewshot_v1",
+  "role": "previously_inspected_field_development",
+  "source_encoder": "labels",
+  "checkpoint_sha256": "e45ab8c1240b4e854d9c75137ff406e0441b0c7ad2b13190c651aec99ac8e5e9",
+  "inputs_sha256": "feea4ba278bb6a15b69f06cf3696b271ca032df6138ab10a26c3eb1e82e140d7",
+  "target_policy_sha256": "6356a946d86fe6891e5d59337f8db26e43c20324011d3e9890e1f5f3b7f596ab",
+  "prior_ranks_sha256": "76b1622690014f64a14eb1a36029d53e6c59b3aed82f4f052e195a11988b929c",
+  "folds": 5,
+  "subset_seed": 821971,
+  "seeds": [20261129, 20261130],
+  "hybrid_divisor": 10,
+  "common_minimum_plots": 10,
+  "primary_candidates": ["expanded", "prototype", "hybrid"],
+  "practical_gain": 0.01,
+  "maximum_minutes": 35
+}

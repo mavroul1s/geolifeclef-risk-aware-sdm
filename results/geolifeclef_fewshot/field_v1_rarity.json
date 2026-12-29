@@ -1,0 +1,1302 @@
+{
+  "role": "posthoc_scoring_only",
+  "receipt_sha256": "4b93c7d46f110f4701524246fd9b6b152ae47076965024afc3baa75f5c3eb5fc",
+  "cohorts": {
+    "ausplots": {
+      "by_full_cohort_frequency": {
+        "one": {
+          "taxa": 1222,
+          "occurrences": 1222,
+          "taxa_in_one_geographic_group": 1222,
+          "taxa_seen_in_training_at_least_once_at_a_positive_test_plot": 0,
+          "occurrences_in_baseline_vocabulary": 0,
+          "occurrences_seen_in_training": 0,
+          "occurrences_with_1_to_2": 0,
+          "baseline": {
+            "mean_hits": 0.0,
+            "hits_by_seed": [
+              0,
+              0
+            ],
+            "distinct_taxa_hit_by_seed": [
+              0,
+              0
+            ],
+            "recall": 0.0,
+            "mean_hits_from_1_to_2": 0.0,
+            "mean_predictions": 0.0,
+            "macro_f1_by_seed": [
+              0.0,
+              0.0
+            ]
+          },
+          "three_plots": {
+            "mean_hits": 0.0,
+            "hits_by_seed": [
+              0,
+              0
+            ],
+            "distinct_taxa_hit_by_seed": [
+              0,
+              0
+            ],
+            "recall": 0.0,
+            "mean_hits_from_1_to_2": 0.0,
+            "mean_predictions": 0.0,
+            "macro_f1_by_seed": [
+              0.0,
+              0.0
+            ]
+          },
+          "expanded": {
+            "mean_hits": 0.0,
+            "hits_by_seed": [
+              0,
+              0
+            ],
+            "distinct_taxa_hit_by_seed": [
+              0,
+              0
+            ],
+            "recall": 0.0,
+            "mean_hits_from_1_to_2": 0.0,
+            "mean_predictions": 189.0,
+            "macro_f1_by_seed": [
+              0.0,
+              0.0
+            ]
+          },
+          "expanded_restricted": {
+            "mean_hits": 0.0,
+            "hits_by_seed": [
+              0,
+              0
+            ],
+            "distinct_taxa_hit_by_seed": [
+              0,
+              0
+            ],
+            "recall": 0.0,
+            "mean_hits_from_1_to_2": 0.0,
+            "mean_predictions": 0.0,
+            "macro_f1_by_seed": [
+              0.0,
+              0.0
+            ]
+          },
+          "prototype": {
+            "mean_hits": 0.0,
+            "hits_by_seed": [
+              0,
+              0
+            ],
+            "distinct_taxa_hit_by_seed": [
+              0,
+              0
+            ],
+            "recall": 0.0,
+            "mean_hits_from_1_to_2": 0.0,
+            "mean_predictions": 2232.5,
+            "macro_f1_by_seed": [
+              0.0,
+              0.0
+            ]
+          },
+          "hybrid": {
+            "mean_hits": 0.0,
+            "hits_by_seed": [
+              0,
+              0
+            ],
+            "distinct_taxa_hit_by_seed": [
+              0,
+              0
+            ],
+            "recall": 0.0,
+            "mean_hits_from_1_to_2": 0.0,
+            "mean_predictions": 157.5,
+            "macro_f1_by_seed": [
+              0.0,
+              0.0
+            ]
+          },
+          "hybrid_frequency": {
+            "mean_hits": 0.0,
+            "hits_by_seed": [
+              0,
+              0
+            ],
+            "distinct_taxa_hit_by_seed": [
+              0,
+              0
+            ],
+            "recall": 0.0,
+            "mean_hits_from_1_to_2": 0.0,
+            "mean_predictions": 0.0,
+            "macro_f1_by_seed": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "two": {
+          "taxa": 556,
+          "occurrences": 1112,
+          "taxa_in_one_geographic_group": 276,
+          "taxa_seen_in_training_at_least_once_at_a_positive_test_plot": 172,
+          "occurrences_in_baseline_vocabulary": 0,
+          "occurrences_seen_in_training": 221,
+          "occurrences_with_1_to_2": 221,
+          "baseline": {
+            "mean_hits": 0.0,
+            "hits_by_seed": [
+              0,
+              0
+            ],
+            "distinct_taxa_hit_by_seed": [
+              0,
+              0
+            ],
+            "recall": 0.0,
+            "mean_hits_from_1_to_2": 0.0,
+            "mean_predictions": 0.0,
+            "macro_f1_by_seed": [
+              0.0,
+              0.0
+            ]
+          },
+          "three_plots": {
+            "mean_hits": 0.0,
+            "hits_by_seed": [
+              0,
+              0
+            ],
+            "distinct_taxa_hit_by_seed": [
+              0,
+              0
+            ],
+            "recall": 0.0,
+            "mean_hits_from_1_to_2": 0.0,
+            "mean_predictions": 0.0,
+            "macro_f1_by_seed": [
+              0.0,
+              0.0
+            ]
+          },
+          "expanded": {
+            "mean_hits": 1.0,
+            "hits_by_seed": [
+              1,
+              1
+            ],
+            "distinct_taxa_hit_by_seed": [
+              1,
+              1
+            ],
+            "recall": 0.0008992805755395684,
+            "mean_hits_from_1_to_2": 1.0,
+            "mean_predictions": 335.0,
+            "macro_f1_by_seed": [
+              0.0003996802557953637,
+              0.001199040767386091
+            ]
+          },
+          "expanded_restricted": {
+            "mean_hits": 0.0,
+            "hits_by_seed": [
+              0,
+              0
+            ],
+            "distinct_taxa_hit_by_seed": [
+              0,
+              0
+            ],
+            "recall": 0.0,
+            "mean_hits_from_1_to_2": 0.0,
+            "mean_predictions": 0.0,
+            "macro_f1_by_seed": [
+              0.0,
+              0.0
+            ]
+          },
+          "prototype": {
+            "mean_hits": 7.5,
+            "hits_by_seed": [
+              7,
+              8
+            ],
+            "distinct_taxa_hit_by_seed": [
+              7,
+              7
+            ],
+            "recall": 0.006744604316546762,
+            "mean_hits_from_1_to_2": 7.5,
+            "mean_predictions": 1810.0,
+            "macro_f1_by_seed": [
+              0.004196642685851318,
+              0.004799017928514331
+            ]
+          },
+          "hybrid": {
+            "mean_hits": 1.0,
+            "hits_by_seed": [
+              1,
+              1
+            ],
+            "distinct_taxa_hit_by_seed": [
+              1,
+              1
+            ],
+            "recall": 0.0008992805755395684,
+            "mean_hits_from_1_to_2": 1.0,
+            "mean_predictions": 180.0,
+            "macro_f1_by_seed": [
+              0.001199040767386091,
+              0.001199040767386091
+            ]
+          },
+          "hybrid_frequency": {
+            "mean_hits": 0.0,
+            "hits_by_seed": [
+              0,
+              0
+            ],
+            "distinct_taxa_hit_by_seed": [
+              0,
+              0
+            ],
+            "recall": 0.0,
+            "mean_hits_from_1_to_2": 0.0,
+            "mean_predictions": 0.0,
+            "macro_f1_by_seed": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "3_to_9": {
+          "taxa": 1032,
+          "occurrences": 4851,
+          "taxa_in_one_geographic_group": 171,
+          "taxa_seen_in_training_at_least_once_at_a_positive_test_plot": 766,
+          "occurrences_in_baseline_vocabulary": 626,
+          "occurrences_seen_in_training": 3042,
+          "occurrences_with_1_to_2": 2313,
+          "baseline": {
+            "mean_hits": 103.5,
+            "hits_by_seed": [
+              110,
+              97
+            ],
+            "distinct_taxa_hit_by_seed": [
+              64,
+              64
+            ],
+            "recall": 0.021335807050092765,
+            "mean_hits_from_1_to_2": 0.0,
+            "mean_predictions": 3145.0,
+            "macro_f1_by_seed": [
+              0.010660400620509844,
+              0.009354166465229711
+            ]
+          },
+          "three_plots": {
+            "mean_hits": 125.5,
+            "hits_by_seed": [
+              133,
+              118
+            ],
+            "distinct_taxa_hit_by_seed": [
+              79,
+              74
+            ],
+            "recall": 0.025870954442383014,
+            "mean_hits_from_1_to_2": 0.0,
+            "mean_predictions": 3348.0,
+            "macro_f1_by_seed": [
+              0.014058877492390959,
+              0.011555719769885273
+            ]
+          },
+          "expanded": {
+            "mean_hits": 105.0,
+            "hits_by_seed": [
+              107,
+              103
+            ],
+            "distinct_taxa_hit_by_seed": [
+              80,
+              71
+            ],
+            "recall": 0.021645021645021644,
+            "mean_hits_from_1_to_2": 33.5,
+            "mean_predictions": 2965.5,
+            "macro_f1_by_seed": [
+              0.01461401817332297,
+              0.013600310246971815
+            ]
+          },
+          "expanded_restricted": {
+            "mean_hits": 74.0,
+            "hits_by_seed": [
+              72,
+              76
+            ],
+            "distinct_taxa_hit_by_seed": [
+              52,
+              55
+            ],
+            "recall": 0.015254586683158112,
+            "mean_hits_from_1_to_2": 0.0,
+            "mean_predictions": 2639.5,
+            "macro_f1_by_seed": [
+              0.007279308698379279,
+              0.007831924304903719
+            ]
+          },
+          "prototype": {
+            "mean_hits": 244.5,
+            "hits_by_seed": [
+              245,
+              244
+            ],
+            "distinct_taxa_hit_by_seed": [
+              166,
+              162
+            ],
+            "recall": 0.05040197897340754,
+            "mean_hits_from_1_to_2": 173.0,
+            "mean_predictions": 4752.0,
+            "macro_f1_by_seed": [
+              0.03794493735791703,
+              0.03820715363343194
+            ]
+          },
+          "hybrid": {
+            "mean_hits": 119.0,
+            "hits_by_seed": [
+              125,
+              113
+            ],
+            "distinct_taxa_hit_by_seed": [
+              69,
+              82
+            ],
+            "recall": 0.024531024531024532,
+            "mean_hits_from_1_to_2": 23.0,
+            "mean_predictions": 3278.5,
+            "macro_f1_by_seed": [
+              0.013978671297148687,
+              0.01419846123593673
+            ]
+          },
+          "hybrid_frequency": {
+            "mean_hits": 98.5,
+            "hits_by_seed": [
+              106,
+              91
+            ],
+            "distinct_taxa_hit_by_seed": [
+              63,
+              63
+            ],
+            "recall": 0.020305091733663162,
+            "mean_hits_from_1_to_2": 0.0,
+            "mean_predictions": 3538.5,
+            "macro_f1_by_seed": [
+              0.010623196134553632,
+              0.008965884004531412
+            ]
+          }
+        },
+        "ge10": {
+          "taxa": 217,
+          "occurrences": 3575,
+          "taxa_in_one_geographic_group": 1,
+          "taxa_seen_in_training_at_least_once_at_a_positive_test_plot": 214,
+          "occurrences_in_baseline_vocabulary": 3049,
+          "occurrences_seen_in_training": 3523,
+          "occurrences_with_1_to_2": 406,
+          "baseline": {
+            "mean_hits": 1059.0,
+            "hits_by_seed": [
+              1037,
+              1081
+            ],
+            "distinct_taxa_hit_by_seed": [
+              153,
+              152
+            ],
+            "recall": 0.2962237762237762,
+            "mean_hits_from_1_to_2": 0.0,
+            "mean_predictions": 6992.0,
+            "macro_f1_by_seed": [
+              0.14944075910214827,
+              0.14634975117273083
+            ]
+          },
+          "three_plots": {
+            "mean_hits": 1078.5,
+            "hits_by_seed": [
+              1039,
+              1118
+            ],
+            "distinct_taxa_hit_by_seed": [
+              161,
+              162
+            ],
+            "recall": 0.3016783216783217,
+            "mean_hits_from_1_to_2": 0.0,
+            "mean_predictions": 6789.0,
+            "macro_f1_by_seed": [
+              0.16180636472698992,
+              0.16255224891044534
+            ]
+          },
+          "expanded": {
+            "mean_hits": 944.5,
+            "hits_by_seed": [
+              918,
+              971
+            ],
+            "distinct_taxa_hit_by_seed": [
+              142,
+              143
+            ],
+            "recall": 0.2641958041958042,
+            "mean_hits_from_1_to_2": 8.0,
+            "mean_predictions": 6647.5,
+            "macro_f1_by_seed": [
+              0.12107081445941728,
+              0.1278839938997771
+            ]
+          },
+          "expanded_restricted": {
+            "mean_hits": 1002.5,
+            "hits_by_seed": [
+              990,
+              1015
+            ],
+            "distinct_taxa_hit_by_seed": [
+              145,
+              143
+            ],
+            "recall": 0.2804195804195804,
+            "mean_hits_from_1_to_2": 0.0,
+            "mean_predictions": 7497.5,
+            "macro_f1_by_seed": [
+              0.12198635611206675,
+              0.12247267065579645
+            ]
+          },
+          "prototype": {
+            "mean_hits": 297.0,
+            "hits_by_seed": [
+              298,
+              296
+            ],
+            "distinct_taxa_hit_by_seed": [
+              114,
+              111
+            ],
+            "recall": 0.08307692307692308,
+            "mean_hits_from_1_to_2": 42.0,
+            "mean_predictions": 1342.5,
+            "macro_f1_by_seed": [
+              0.11174984993149306,
+              0.1100486368843047
+            ]
+          },
+          "hybrid": {
+            "mean_hits": 1014.0,
+            "hits_by_seed": [
+              990,
+              1038
+            ],
+            "distinct_taxa_hit_by_seed": [
+              153,
+              155
+            ],
+            "recall": 0.28363636363636363,
+            "mean_hits_from_1_to_2": 18.0,
+            "mean_predictions": 6521.0,
+            "macro_f1_by_seed": [
+              0.1504280153225007,
+              0.150938171330606
+            ]
+          },
+          "hybrid_frequency": {
+            "mean_hits": 993.5,
+            "hits_by_seed": [
+              973,
+              1014
+            ],
+            "distinct_taxa_hit_by_seed": [
+              151,
+              149
+            ],
+            "recall": 0.2779020979020979,
+            "mean_hits_from_1_to_2": 0.0,
+            "mean_predictions": 6598.5,
+            "macro_f1_by_seed": [
+              0.14510362278027525,
+              0.14300491807341673
+            ]
+          }
+        }
+      },
+      "paired_recall_differences_by_training_support": {
+        "prototype_vs_expanded": {
+          "one_or_two": {
+            "point": 0.061224489795918366,
+            "ci95": [
+              0.04232720221437806,
+              0.08499825162756215
+            ],
+            "undefined_draws": 0
+          },
+          "one_group_ge3": {
+            "point": 0.005847953216374269,
+            "ci95": [
+              -0.053691275167785234,
+              0.0743801652892562
+            ],
+            "undefined_draws": 0
+          },
+          "supported_lt10": {
+            "point": -0.09341044514546092,
+            "ci95": [
+              -0.1241446449051496,
+              -0.06714704882016431
+            ],
+            "undefined_draws": 0
+          },
+          "common_ge10": {
+            "point": -0.5060827250608273,
+            "ci95": [
+              -0.589616956643422,
+              -0.4250309720457435
+            ],
+            "undefined_draws": 0
+          }
+        },
+        "hybrid_vs_expanded": {
+          "one_or_two": {
+            "point": -0.00017006802721088434,
+            "ci95": [
+              -0.008526609189029715,
+              0.00971694307640386
+            ],
+            "undefined_draws": 0
+          },
+          "one_group_ge3": {
+            "point": -0.2222222222222222,
+            "ci95": [
+              -0.34375,
+              -0.06854838709677419
+            ],
+            "undefined_draws": 0
+          },
+          "supported_lt10": {
+            "point": 0.0473186119873817,
+            "ci95": [
+              0.018584392624048145,
+              0.07730523879773032
+            ],
+            "undefined_draws": 0
+          },
+          "common_ge10": {
+            "point": -0.015815085158150853,
+            "ci95": [
+              -0.0697212342525013,
+              0.03406618610747045
+            ],
+            "undefined_draws": 0
+          }
+        },
+        "prototype_vs_hybrid": {
+          "one_or_two": {
+            "point": 0.061394557823129255,
+            "ci95": [
+              0.045568900457659996,
+              0.08070941639189469
+            ],
+            "undefined_draws": 0
+          },
+          "one_group_ge3": {
+            "point": 0.22807017543859648,
+            "ci95": [
+              0.05384615384615385,
+              0.3542600896860987
+            ],
+            "undefined_draws": 0
+          },
+          "supported_lt10": {
+            "point": -0.14072905713284262,
+            "ci95": [
+              -0.16808061635462446,
+              -0.1151882506201688
+            ],
+            "undefined_draws": 0
+          },
+          "common_ge10": {
+            "point": -0.4902676399026764,
+            "ci95": [
+              -0.5560241282253751,
+              -0.42617038672146385
+            ],
+            "undefined_draws": 0
+          }
+        }
+      }
+    },
+    "neon": {
+      "by_full_cohort_frequency": {
+        "one": {
+          "taxa": 502,
+          "occurrences": 502,
+          "taxa_in_one_geographic_group": 502,
+          "taxa_seen_in_training_at_least_once_at_a_positive_test_plot": 0,
+          "occurrences_in_baseline_vocabulary": 0,
+          "occurrences_seen_in_training": 0,
+          "occurrences_with_1_to_2": 0,
+          "baseline": {
+            "mean_hits": 0.0,
+            "hits_by_seed": [
+              0,
+              0
+            ],
+            "distinct_taxa_hit_by_seed": [
+              0,
+              0
+            ],
+            "recall": 0.0,
+            "mean_hits_from_1_to_2": 0.0,
+            "mean_predictions": 0.0,
+            "macro_f1_by_seed": [
+              0.0,
+              0.0
+            ]
+          },
+          "three_plots": {
+            "mean_hits": 0.0,
+            "hits_by_seed": [
+              0,
+              0
+            ],
+            "distinct_taxa_hit_by_seed": [
+              0,
+              0
+            ],
+            "recall": 0.0,
+            "mean_hits_from_1_to_2": 0.0,
+            "mean_predictions": 0.0,
+            "macro_f1_by_seed": [
+              0.0,
+              0.0
+            ]
+          },
+          "expanded": {
+            "mean_hits": 0.0,
+            "hits_by_seed": [
+              0,
+              0
+            ],
+            "distinct_taxa_hit_by_seed": [
+              0,
+              0
+            ],
+            "recall": 0.0,
+            "mean_hits_from_1_to_2": 0.0,
+            "mean_predictions": 61.5,
+            "macro_f1_by_seed": [
+              0.0,
+              0.0
+            ]
+          },
+          "expanded_restricted": {
+            "mean_hits": 0.0,
+            "hits_by_seed": [
+              0,
+              0
+            ],
+            "distinct_taxa_hit_by_seed": [
+              0,
+              0
+            ],
+            "recall": 0.0,
+            "mean_hits_from_1_to_2": 0.0,
+            "mean_predictions": 0.0,
+            "macro_f1_by_seed": [
+              0.0,
+              0.0
+            ]
+          },
+          "prototype": {
+            "mean_hits": 0.0,
+            "hits_by_seed": [
+              0,
+              0
+            ],
+            "distinct_taxa_hit_by_seed": [
+              0,
+              0
+            ],
+            "recall": 0.0,
+            "mean_hits_from_1_to_2": 0.0,
+            "mean_predictions": 1527.0,
+            "macro_f1_by_seed": [
+              0.0,
+              0.0
+            ]
+          },
+          "hybrid": {
+            "mean_hits": 0.0,
+            "hits_by_seed": [
+              0,
+              0
+            ],
+            "distinct_taxa_hit_by_seed": [
+              0,
+              0
+            ],
+            "recall": 0.0,
+            "mean_hits_from_1_to_2": 0.0,
+            "mean_predictions": 201.5,
+            "macro_f1_by_seed": [
+              0.0,
+              0.0
+            ]
+          },
+          "hybrid_frequency": {
+            "mean_hits": 0.0,
+            "hits_by_seed": [
+              0,
+              0
+            ],
+            "distinct_taxa_hit_by_seed": [
+              0,
+              0
+            ],
+            "recall": 0.0,
+            "mean_hits_from_1_to_2": 0.0,
+            "mean_predictions": 0.0,
+            "macro_f1_by_seed": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "two": {
+          "taxa": 269,
+          "occurrences": 538,
+          "taxa_in_one_geographic_group": 218,
+          "taxa_seen_in_training_at_least_once_at_a_positive_test_plot": 36,
+          "occurrences_in_baseline_vocabulary": 0,
+          "occurrences_seen_in_training": 51,
+          "occurrences_with_1_to_2": 51,
+          "baseline": {
+            "mean_hits": 0.0,
+            "hits_by_seed": [
+              0,
+              0
+            ],
+            "distinct_taxa_hit_by_seed": [
+              0,
+              0
+            ],
+            "recall": 0.0,
+            "mean_hits_from_1_to_2": 0.0,
+            "mean_predictions": 0.0,
+            "macro_f1_by_seed": [
+              0.0,
+              0.0
+            ]
+          },
+          "three_plots": {
+            "mean_hits": 0.0,
+            "hits_by_seed": [
+              0,
+              0
+            ],
+            "distinct_taxa_hit_by_seed": [
+              0,
+              0
+            ],
+            "recall": 0.0,
+            "mean_hits_from_1_to_2": 0.0,
+            "mean_predictions": 0.0,
+            "macro_f1_by_seed": [
+              0.0,
+              0.0
+            ]
+          },
+          "expanded": {
+            "mean_hits": 0.0,
+            "hits_by_seed": [
+              0,
+              0
+            ],
+            "distinct_taxa_hit_by_seed": [
+              0,
+              0
+            ],
+            "recall": 0.0,
+            "mean_hits_from_1_to_2": 0.0,
+            "mean_predictions": 45.0,
+            "macro_f1_by_seed": [
+              0.0,
+              0.0
+            ]
+          },
+          "expanded_restricted": {
+            "mean_hits": 0.0,
+            "hits_by_seed": [
+              0,
+              0
+            ],
+            "distinct_taxa_hit_by_seed": [
+              0,
+              0
+            ],
+            "recall": 0.0,
+            "mean_hits_from_1_to_2": 0.0,
+            "mean_predictions": 0.0,
+            "macro_f1_by_seed": [
+              0.0,
+              0.0
+            ]
+          },
+          "prototype": {
+            "mean_hits": 1.5,
+            "hits_by_seed": [
+              2,
+              1
+            ],
+            "distinct_taxa_hit_by_seed": [
+              2,
+              1
+            ],
+            "recall": 0.0027881040892193307,
+            "mean_hits_from_1_to_2": 1.5,
+            "mean_predictions": 1117.0,
+            "macro_f1_by_seed": [
+              0.0021628928692125717,
+              0.0010621348911311736
+            ]
+          },
+          "hybrid": {
+            "mean_hits": 0.5,
+            "hits_by_seed": [
+              1,
+              0
+            ],
+            "distinct_taxa_hit_by_seed": [
+              1,
+              0
+            ],
+            "recall": 0.0009293680297397769,
+            "mean_hits_from_1_to_2": 0.5,
+            "mean_predictions": 142.0,
+            "macro_f1_by_seed": [
+              0.0014869888475836433,
+              0.0
+            ]
+          },
+          "hybrid_frequency": {
+            "mean_hits": 0.0,
+            "hits_by_seed": [
+              0,
+              0
+            ],
+            "distinct_taxa_hit_by_seed": [
+              0,
+              0
+            ],
+            "recall": 0.0,
+            "mean_hits_from_1_to_2": 0.0,
+            "mean_predictions": 0.0,
+            "macro_f1_by_seed": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "3_to_9": {
+          "taxa": 692,
+          "occurrences": 3590,
+          "taxa_in_one_geographic_group": 406,
+          "taxa_seen_in_training_at_least_once_at_a_positive_test_plot": 265,
+          "occurrences_in_baseline_vocabulary": 123,
+          "occurrences_seen_in_training": 1191,
+          "occurrences_with_1_to_2": 903,
+          "baseline": {
+            "mean_hits": 9.0,
+            "hits_by_seed": [
+              10,
+              8
+            ],
+            "distinct_taxa_hit_by_seed": [
+              6,
+              6
+            ],
+            "recall": 0.0025069637883008357,
+            "mean_hits_from_1_to_2": 0.0,
+            "mean_predictions": 1087.0,
+            "macro_f1_by_seed": [
+              0.0012530821779376691,
+              0.0010774251897290707
+            ]
+          },
+          "three_plots": {
+            "mean_hits": 15.0,
+            "hits_by_seed": [
+              11,
+              19
+            ],
+            "distinct_taxa_hit_by_seed": [
+              10,
+              14
+            ],
+            "recall": 0.004178272980501393,
+            "mean_hits_from_1_to_2": 0.0,
+            "mean_predictions": 1554.5,
+            "macro_f1_by_seed": [
+              0.0024570215194152627,
+              0.002803061509849315
+            ]
+          },
+          "expanded": {
+            "mean_hits": 11.5,
+            "hits_by_seed": [
+              11,
+              12
+            ],
+            "distinct_taxa_hit_by_seed": [
+              10,
+              10
+            ],
+            "recall": 0.003203342618384401,
+            "mean_hits_from_1_to_2": 3.0,
+            "mean_predictions": 1502.0,
+            "macro_f1_by_seed": [
+              0.002532405881237246,
+              0.0022309526379813045
+            ]
+          },
+          "expanded_restricted": {
+            "mean_hits": 5.5,
+            "hits_by_seed": [
+              5,
+              6
+            ],
+            "distinct_taxa_hit_by_seed": [
+              5,
+              4
+            ],
+            "recall": 0.001532033426183844,
+            "mean_hits_from_1_to_2": 0.0,
+            "mean_predictions": 940.5,
+            "macro_f1_by_seed": [
+              0.0008009458652755316,
+              0.0010368244472290717
+            ]
+          },
+          "prototype": {
+            "mean_hits": 81.5,
+            "hits_by_seed": [
+              88,
+              75
+            ],
+            "distinct_taxa_hit_by_seed": [
+              53,
+              47
+            ],
+            "recall": 0.022701949860724234,
+            "mean_hits_from_1_to_2": 58.0,
+            "mean_predictions": 4949.0,
+            "macro_f1_by_seed": [
+              0.015891971706162352,
+              0.012005596705255544
+            ]
+          },
+          "hybrid": {
+            "mean_hits": 20.0,
+            "hits_by_seed": [
+              17,
+              23
+            ],
+            "distinct_taxa_hit_by_seed": [
+              12,
+              17
+            ],
+            "recall": 0.005571030640668524,
+            "mean_hits_from_1_to_2": 9.0,
+            "mean_predictions": 1407.0,
+            "macro_f1_by_seed": [
+              0.0038894974947408117,
+              0.005143820786151567
+            ]
+          },
+          "hybrid_frequency": {
+            "mean_hits": 8.5,
+            "hits_by_seed": [
+              9,
+              8
+            ],
+            "distinct_taxa_hit_by_seed": [
+              5,
+              6
+            ],
+            "recall": 0.0023676880222841226,
+            "mean_hits_from_1_to_2": 0.0,
+            "mean_predictions": 923.5,
+            "macro_f1_by_seed": [
+              0.0012376695538955295,
+              0.0011665860208022738
+            ]
+          }
+        },
+        "ge10": {
+          "taxa": 473,
+          "occurrences": 10915,
+          "taxa_in_one_geographic_group": 113,
+          "taxa_seen_in_training_at_least_once_at_a_positive_test_plot": 351,
+          "occurrences_in_baseline_vocabulary": 5290,
+          "occurrences_seen_in_training": 8411,
+          "occurrences_with_1_to_2": 1417,
+          "baseline": {
+            "mean_hits": 2042.5,
+            "hits_by_seed": [
+              2050,
+              2035
+            ],
+            "distinct_taxa_hit_by_seed": [
+              140,
+              139
+            ],
+            "recall": 0.18712780577187357,
+            "mean_hits_from_1_to_2": 0.0,
+            "mean_predictions": 11405.0,
+            "macro_f1_by_seed": [
+              0.07161558657192747,
+              0.07128456212312416
+            ]
+          },
+          "three_plots": {
+            "mean_hits": 1746.0,
+            "hits_by_seed": [
+              1789,
+              1703
+            ],
+            "distinct_taxa_hit_by_seed": [
+              189,
+              180
+            ],
+            "recall": 0.15996335318369218,
+            "mean_hits_from_1_to_2": 0.0,
+            "mean_predictions": 10937.5,
+            "macro_f1_by_seed": [
+              0.07926276163987969,
+              0.0724982946207867
+            ]
+          },
+          "expanded": {
+            "mean_hits": 1527.0,
+            "hits_by_seed": [
+              1695,
+              1359
+            ],
+            "distinct_taxa_hit_by_seed": [
+              183,
+              154
+            ],
+            "recall": 0.13989922125515347,
+            "mean_hits_from_1_to_2": 2.5,
+            "mean_predictions": 10883.5,
+            "macro_f1_by_seed": [
+              0.07174300820870058,
+              0.058827062611399715
+            ]
+          },
+          "expanded_restricted": {
+            "mean_hits": 1806.0,
+            "hits_by_seed": [
+              1922,
+              1690
+            ],
+            "distinct_taxa_hit_by_seed": [
+              139,
+              137
+            ],
+            "recall": 0.16546037562986715,
+            "mean_hits_from_1_to_2": 0.0,
+            "mean_predictions": 11551.5,
+            "macro_f1_by_seed": [
+              0.0655281605074697,
+              0.05770285948902805
+            ]
+          },
+          "prototype": {
+            "mean_hits": 803.0,
+            "hits_by_seed": [
+              806,
+              800
+            ],
+            "distinct_taxa_hit_by_seed": [
+              179,
+              164
+            ],
+            "recall": 0.07356848373797527,
+            "mean_hits_from_1_to_2": 69.0,
+            "mean_predictions": 4899.0,
+            "macro_f1_by_seed": [
+              0.06642742762878423,
+              0.0666059877416777
+            ]
+          },
+          "hybrid": {
+            "mean_hits": 1948.0,
+            "hits_by_seed": [
+              1963,
+              1933
+            ],
+            "distinct_taxa_hit_by_seed": [
+              150,
+              138
+            ],
+            "recall": 0.17846999541914796,
+            "mean_hits_from_1_to_2": 7.5,
+            "mean_predictions": 10741.5,
+            "macro_f1_by_seed": [
+              0.07176691551870612,
+              0.06944098227969478
+            ]
+          },
+          "hybrid_frequency": {
+            "mean_hits": 1929.5,
+            "hits_by_seed": [
+              1940,
+              1919
+            ],
+            "distinct_taxa_hit_by_seed": [
+              135,
+              131
+            ],
+            "recall": 0.17677508016491067,
+            "mean_hits_from_1_to_2": 0.0,
+            "mean_predictions": 11568.5,
+            "macro_f1_by_seed": [
+              0.06863476343128139,
+              0.06775404682376736
+            ]
+          }
+        }
+      },
+      "paired_recall_differences_by_training_support": {
+        "prototype_vs_expanded": {
+          "one_or_two": {
+            "point": 0.0518768452129903,
+            "ci95": [
+              0.038002960399099665,
+              0.06732456140350877
+            ],
+            "undefined_draws": 0
+          },
+          "one_group_ge3": {
+            "point": 0.002675227394328518,
+            "ci95": [
+              -0.04112557617253213,
+              0.04184904544096241
+            ],
+            "undefined_draws": 0
+          },
+          "supported_lt10": {
+            "point": 0.013966480446927373,
+            "ci95": [
+              -0.02113342509412089,
+              0.048948290786883
+            ],
+            "undefined_draws": 0
+          },
+          "common_ge10": {
+            "point": -0.24823889739663094,
+            "ci95": [
+              -0.3497628142894094,
+              -0.1586614729593383
+            ],
+            "undefined_draws": 0
+          }
+        },
+        "hybrid_vs_expanded": {
+          "one_or_two": {
+            "point": 0.004850274145929988,
+            "ci95": [
+              0.0006795728903514605,
+              0.010107824631835327
+            ],
+            "undefined_draws": 0
+          },
+          "one_group_ge3": {
+            "point": -0.08747993579454254,
+            "ci95": [
+              -0.13123359580052493,
+              -0.04852489299166387
+            ],
+            "undefined_draws": 0
+          },
+          "supported_lt10": {
+            "point": 0.07681564245810056,
+            "ci95": [
+              0.03248582500882135,
+              0.1356301311514273
+            ],
+            "undefined_draws": 0
+          },
+          "common_ge10": {
+            "point": 0.12771822358346094,
+            "ci95": [
+              0.06574862708685851,
+              0.19931617017727943
+            ],
+            "undefined_draws": 0
+          }
+        },
+        "prototype_vs_hybrid": {
+          "one_or_two": {
+            "point": 0.04702657106706031,
+            "ci95": [
+              0.03445376954882181,
+              0.060265166733627966
+            ],
+            "undefined_draws": 0
+          },
+          "one_group_ge3": {
+            "point": 0.09015516318887105,
+            "ci95": [
+              0.052488877078383345,
+              0.13295498028756947
+            ],
+            "undefined_draws": 0
+          },
+          "supported_lt10": {
+            "point": -0.06284916201117319,
+            "ci95": [
+              -0.1346801635269764,
+              -0.01483825415746964
+            ],
+            "undefined_draws": 0
+          },
+          "common_ge10": {
+            "point": -0.3759571209800919,
+            "ci95": [
+              -0.48524522601384024,
+              -0.2751433410492033
+            ],
+            "undefined_draws": 0
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "role": "posthoc_opportunities_only",
+  "receipt_sha256": "4b93c7d46f110f4701524246fd9b6b152ae47076965024afc3baa75f5c3eb5fc",
+  "cohorts": {
+    "ausplots": {
+      "all": {
+        "occurrences": 10760,
+        "single_record": 1222,
+        "multiple_records_same_group": 1227,
+        "other_group_same_fold_only": 405,
+        "outside_fold_missed_by_half": 1120,
+        "exposed_half": 6786,
+        "exposed_full": 7906,
+        "observed_outside_group": 8311
+      },
+      "one_or_two": {
+        "occurrences": 2334,
+        "single_record": 1222,
+        "multiple_records_same_group": 552,
+        "other_group_same_fold_only": 96,
+        "outside_fold_missed_by_half": 243,
+        "exposed_half": 221,
+        "exposed_full": 464,
+        "observed_outside_group": 560
+      },
+      "3_to_9": {
+        "occurrences": 4851,
+        "single_record": 0,
+        "multiple_records_same_group": 665,
+        "other_group_same_fold_only": 289,
+        "outside_fold_missed_by_half": 855,
+        "exposed_half": 3042,
+        "exposed_full": 3897,
+        "observed_outside_group": 4186
+      },
+      "ge10": {
+        "occurrences": 3575,
+        "single_record": 0,
+        "multiple_records_same_group": 10,
+        "other_group_same_fold_only": 20,
+        "outside_fold_missed_by_half": 22,
+        "exposed_half": 3523,
+        "exposed_full": 3545,
+        "observed_outside_group": 3565
+      }
+    },
+    "neon": {
+      "all": {
+        "occurrences": 15545,
+        "single_record": 502,
+        "multiple_records_same_group": 4225,
+        "other_group_same_fold_only": 274,
+        "outside_fold_missed_by_half": 891,
+        "exposed_half": 9653,
+        "exposed_full": 10544,
+        "observed_outside_group": 10818
+      },
+      "one_or_two": {
+        "occurrences": 1040,
+        "single_record": 502,
+        "multiple_records_same_group": 436,
+        "other_group_same_fold_only": 10,
+        "outside_fold_missed_by_half": 41,
+        "exposed_half": 51,
+        "exposed_full": 92,
+        "observed_outside_group": 102
+      },
+      "3_to_9": {
+        "occurrences": 3590,
+        "single_record": 0,
+        "multiple_records_same_group": 1948,
+        "other_group_same_fold_only": 74,
+        "outside_fold_missed_by_half": 377,
+        "exposed_half": 1191,
+        "exposed_full": 1568,
+        "observed_outside_group": 1642
+      },
+      "ge10": {
+        "occurrences": 10915,
+        "single_record": 0,
+        "multiple_records_same_group": 1841,
+        "other_group_same_fold_only": 190,
+        "outside_fold_missed_by_half": 473,
+        "exposed_half": 8411,
+        "exposed_full": 8884,
+        "observed_outside_group": 9074
+      }
+    }
+  }
+}
