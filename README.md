@@ -1,13 +1,19 @@
 # GeoLifeCLEF Risk-Aware SDM
 
-MSc thesis research on plant-community prediction from satellite imagery. The
-flagship is the GeoLifeCLEF 2025 neural encoder. The current study asks whether
-a climate-and-soil teacher can reduce the field inventories needed by a
-Sentinel-2 student in new geographic regions. The existing reliability studies
-use released SAGE models and NEON data to examine what incomplete field
-inventories can support.
+MSc thesis research on plant-community prediction from satellite imagery.
+The [field paper plan](docs/geolifeclef_field_paper_plan.md) tracks which
+experiments remain and how each one will be evaluated. All comparisons
+on the existing 288 AusPlots and 500 NEON plots serve development.
 
-**Current status — 30 November 2026.** At 20,000 GeoLifeCLEF fitting surveys,
+**Field sampling — 29 December 2026.** Expanding the training vocabulary
+reduced plot F1 in [Experiment 1](docs/geolifeclef_fewshot_v1_results.md).
+With half the inventories, [Experiment 2A](docs/geolifeclef_sampling_v1_results.md)
+found that balancing the number of plots across geographic groups increased
+training coverage by 1.915 and 2.284 percentage points over proportional
+sampling. [Experiment 2B](docs/geolifeclef_sampling_transfer_v1.md) tests
+whether that coverage improves predictions on the same geographic folds.
+
+**Distillation — 30 November 2026.** At 20,000 GeoLifeCLEF fitting surveys,
 the climate-and-soil student scores .29843 source development F1, compared
 with .24149 for direct supervision. In the reused field cohorts, its gain
 at the same half-label budget is .00183 on AusPlots and −.00303 on NEON.

@@ -1,0 +1,26 @@
+{
+  "study": "geolifeclef_sampling_transfer_v1",
+  "stage": "2B",
+  "role": "previously_inspected_field_development",
+  "reference_sha256": "37ea5fe795a6c0de61073058681fc70d3d4b59487f47b0c0fdc8e4cf2e3708ad",
+  "geo_manifest_sha256": "116f2be87cdee71b21f69b03a3e8f88b7b6316f78a762371f8e74842e00ab1ba",
+  "policies": [
+    "stratified",
+    "spread"
+  ],
+  "encoders": [
+    "labels",
+    "image_teacher",
+    "environment_teacher"
+  ],
+  "optimizer_seed": 20261129,
+  "maximum_minutes": 150,
+  "primary": "labels_tuned",
+  "target_gain": 0.01,
+  "bootstrap_draws": 50000,
+  "bootstrap_seeds": {
+    "ausplots": 202612293,
+    "neon": 202612294
+  },
+  "geo_bandwidth_km": 100
+}
