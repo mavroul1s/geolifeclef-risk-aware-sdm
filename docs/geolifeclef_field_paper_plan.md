@@ -15,7 +15,7 @@ unseen plots? How much of the result survives a matched-area comparison?
 | [1. Species eligibility](geolifeclef_fewshot_v1_results.md) | Verified | Expanded, Prototype and Hybrid all lowered plot F1. Retain the original supervised rule. Explain the cost of replacing correct species. |
 | [2A. Geographic coverage](geolifeclef_sampling_v1_results.md) | Verified | Spread increased exposure over Stratified by 1.915 and 2.284 percentage points across the 20 matched half samples. Carry every paired seed to 2B. |
 | [2B. Prediction quality](geolifeclef_sampling_transfer_v1.md) | [Local controls verified](geolifeclef_sampling_transfer_v1_controls.md), GPU version 1 submitted | Compare realized F1 with controls, separated by species support. Complete once all rankings and uncertainty checks pass, regardless of sign. |
-| 3. Survey area and location count | Proposed | Test whether spreading a fixed area across more NEON locations improves coverage and retrieval. Check reconstruction and feasibility before training. |
+| 3. Survey area and location count | [Metadata feasible](../results/geolifeclef_sampling_transfer/neon_area_metadata_v1.json), reconstruction pending | Test whether spreading a fixed area across more NEON locations improves coverage and retrieval. Verify reconstructed field inventories before fitting. |
 | 4. Independent geographic confirmation | Proposed, data admission pending | Test one locked sampling contrast on previously unopened geography. Limit the claims if adequate data cannot be secured. |
 
 ## 2B · Is the extra coverage usable?
@@ -44,20 +44,29 @@ unseen plots? How much of the result survives a matched-area comparison?
 
 ## 3 · More locations or more area within a location?
 
-This is a proposed design. Freeze the final feasible counts before computing
-contrasts. Screen the existing NEON subplot records for sampling completeness,
-taxonomic consistency and equal area. First reconstruct the original
+The [metadata check](../scripts/check_geolifeclef_area_metadata.py) verified
+500 complete nested plots in 142 previously staged metadata tables. Each
+training fold permits 195–196 disjoint within-group location pairs across
+19–20 groups. The design below needs 50 such pairs. No species outcomes
+were read for this check. The original source tables were not retained.
+Recover the pinned files by verified identity and reconstruct the original
 confirmed plot-level lists from the component records and quantify every
 discrepancy. Keep only comparisons with a documented, identical inventory
 definition. Provenance failures or a change in the target list require a
 new design and a new version.
 
-- Initial feasibility target per training fold is 100 locations × two
+- Proposed target per training fold is 100 locations × two
   100 m² subplots versus 50 locations × four 100 m² subplots, 20,000 m²
   per arm. Verify that these units were sampled, are non-overlapping within
   location, and can be evaluated under the existing inventory definition.
-  Use nested location samples within training groups, balanced by geography,
-  and a prespecified random choice of subplots. Preserve intact test plots.
+  Pair 100 training locations within geographic groups. At both locations
+  in each pair sample two parent units, one containing a single nested
+  10 m² unit and the other containing two. Each 10 m² unit has a nested
+  1 m² unit. Randomize among eligible parents. In the dense allocation
+  select one of those two locations at random and take all four parents.
+  Both allocations then contain 200 parent units, 300 nested 10 m² units
+  and 300 nested 1 m² units. Never add nested area to parent area. Freeze
+  the pairing and sampling seeds before scoring. Preserve intact test plots.
 - Keep the 2B reference, spatial evaluation, prediction budget and paired
   draws. Report exposure and realized sample-F1, field labels per unit area,
   uncertainty and group-level losses. Separate extra sample diversity from

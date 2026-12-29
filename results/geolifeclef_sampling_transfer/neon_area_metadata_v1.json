@@ -1,0 +1,52 @@
+{
+  "role": "development_metadata_only",
+  "outcome_rows_read": 0,
+  "location_manifest_sha256": "f934d6beae68aeef7a81e1bc92d5e3afa5b58daec80167b7b1120ede74f5ea0a",
+  "projected_tables": 142,
+  "complete_nested_plots": 500,
+  "nested_units_per_parent": [
+    1,
+    1,
+    2,
+    2
+  ],
+  "training_capacity": [
+    {
+      "fold": 0,
+      "training_plots": 402,
+      "training_groups": 20,
+      "disjoint_location_pairs_within_groups": 196
+    },
+    {
+      "fold": 1,
+      "training_plots": 401,
+      "training_groups": 19,
+      "disjoint_location_pairs_within_groups": 195
+    },
+    {
+      "fold": 2,
+      "training_plots": 398,
+      "training_groups": 19,
+      "disjoint_location_pairs_within_groups": 195
+    },
+    {
+      "fold": 3,
+      "training_plots": 400,
+      "training_groups": 19,
+      "disjoint_location_pairs_within_groups": 195
+    },
+    {
+      "fold": 4,
+      "training_plots": 399,
+      "training_groups": 19,
+      "disjoint_location_pairs_within_groups": 195
+    }
+  ],
+  "proposed_units_per_arm": {
+    "100m2": 200,
+    "10m2": 300,
+    "1m2": 300
+  },
+  "inventory_reconstruction_verified": false,
+  "fits": 0
+}
