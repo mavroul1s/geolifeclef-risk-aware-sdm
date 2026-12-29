@@ -2,6 +2,10 @@
 
 import numpy as np
 import pytest
+import torch
+from check_geolifeclef_sampling_frozen import features, fit_cached
+from geolifeclef_target_diagnostics import fit_frozen
+from run_geolifeclef_transfer_source import make_model
 from score_geolifeclef_sampling_transfer import (
     LOCAL_ARMS,
     aggregate,
@@ -11,6 +15,31 @@ from score_geolifeclef_sampling_transfer import (
     score_batch,
 )
 from validate_geolifeclef_sampling_transfer import head_digest, verify_split
+
+
+def test_frozen_2b_cache_matches_direct_inference_without_test_labels():
+    torch.manual_seed(19)
+    images = torch.randn(24, 6, 64, 64)
+    state = {k: v for k, v in make_model(3).state_dict().items() if not k.startswith("head.")}
+    x = features(images, state, 8)
+    assert not x.requires_grad
+    train, held = np.arange(16), np.arange(16, 24)
+    y = np.eye(4, dtype=bool)[np.arange(24) % 4]
+    fit = {
+        "batch_size": 8,
+        "learning_rate": 0.0003,
+        "weight_decay": 0.02,
+        "gradient_norm_limit": 2.0,
+        "epochs": 2,
+    }
+    classes = np.arange(4)
+    ref, head, steps = fit_frozen(
+        images, y, train, held, classes, 2, 11, state, fit, torch.device("cpu")
+    )
+    y[held] = ~y[held]
+    actual, init, n = fit_cached(x, y, train, held, classes, 2, 11, fit)
+    np.testing.assert_array_equal(ref, actual)
+    assert steps == n == 4 and head == init
 
 
 def test_exclusive_and_shared_hits_follow_both_vocabularies():

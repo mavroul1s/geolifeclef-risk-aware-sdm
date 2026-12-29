@@ -14,7 +14,7 @@ unseen plots? How much of the result survives a matched-area comparison?
 |---|---|---|
 | [1. Species eligibility](geolifeclef_fewshot_v1_results.md) | Verified | Expanded, Prototype and Hybrid all lowered plot F1. Retain the original supervised rule. Explain the cost of replacing correct species. |
 | [2A. Geographic coverage](geolifeclef_sampling_v1_results.md) | Verified | Spread increased exposure over Stratified by 1.915 and 2.284 percentage points across the 20 matched half samples. Carry every paired seed to 2B. |
-| [2B. Prediction quality](geolifeclef_sampling_transfer_v1.md) | [Local controls verified](geolifeclef_sampling_transfer_v1_controls.md), GPU version 1 submitted | Compare realized F1 with controls, separated by species support. Complete once all rankings and uncertainty checks pass, regardless of sign. |
+| [2B. Prediction quality](geolifeclef_sampling_transfer_v1.md) | [Controls](geolifeclef_sampling_transfer_v1_controls.md) and [CPU frozen heads](geolifeclef_sampling_transfer_v1_frozen.md) verified, GPU version 1 submitted | Compare realized F1 with controls, separated by species support. Complete once all rankings and uncertainty checks pass, regardless of sign. |
 | 3. Survey area and location count | [Metadata feasible](../results/geolifeclef_sampling_transfer/neon_area_metadata_v1.json), reconstruction pending | Test whether spreading a fixed area across more NEON locations improves coverage and retrieval. Verify reconstructed field inventories before fitting. |
 | 4. Independent geographic confirmation | Proposed, data admission pending | Test one locked sampling contrast on previously unopened geography. Limit the claims if adequate data cannot be secured. |
 
@@ -25,6 +25,10 @@ unseen plots? How much of the result survives a matched-area comparison?
   Stratified changes sample-F1 by +0.01435 on AusPlots and +0.00477 on
   NEON. The NEON interval includes zero. Keep these exploratory scores
   separate from the primary supervised comparison.
+- All [1,200 frozen CPU fits](geolifeclef_sampling_transfer_v1_frozen.md)
+  are complete. Spread increased average F1 on AusPlots and decreased
+  it on NEON for all three encoders. The distance control scored above
+  every frozen encoder. Preserve the CPU replay as a separate check.
 - Reuse the two inspected field datasets and every one of the 20 paired
   half samples per fold. One private T4 job contains the six training
   conditions, covering the three source encoders with a frozen or a tuned

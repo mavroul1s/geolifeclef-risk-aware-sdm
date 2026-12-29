@@ -228,6 +228,11 @@ def aggregate(name, plan, truth, groups, predictions):
     for arm in sorted({k[0] for k in scores}):
         compare((arm, "spread"), (arm, "stratified"))
     for policy in plan["policies"]:
+        if ("frequency", policy) not in scores:
+            for enc in plan["encoders"][1:]:
+                compare((enc + "_frozen", policy), ("labels_frozen", policy))
+            compare(("environment_teacher_frozen", policy), ("image_teacher_frozen", policy))
+            continue
         for suffix in ("", "_seen"):
             compare(("distance" + suffix, policy), ("frequency" + suffix, policy))
         if (plan["primary"], policy) in scores:

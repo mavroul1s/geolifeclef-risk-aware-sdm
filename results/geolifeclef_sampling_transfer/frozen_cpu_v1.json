@@ -1,0 +1,49 @@
+{
+  "cpu_rank_sha256": "8b1e6e138dc349eaff9ac4aaf556086faaa3dfc866a25b0a6696ecbc2f48e56b",
+  "reference_replays": {
+    "ausplots_labels": {
+      "plots": 59,
+      "ordered_lists_changed": 0,
+      "sets_changed": 0
+    },
+    "ausplots_image_teacher": {
+      "plots": 59,
+      "ordered_lists_changed": 0,
+      "sets_changed": 0
+    },
+    "ausplots_environment_teacher": {
+      "plots": 59,
+      "ordered_lists_changed": 0,
+      "sets_changed": 0
+    },
+    "neon_labels": {
+      "plots": 98,
+      "ordered_lists_changed": 0,
+      "sets_changed": 0
+    },
+    "neon_image_teacher": {
+      "plots": 98,
+      "ordered_lists_changed": 0,
+      "sets_changed": 0
+    },
+    "neon_environment_teacher": {
+      "plots": 98,
+      "ordered_lists_changed": 0,
+      "sets_changed": 0
+    }
+  },
+  "seconds": 152.56814033800038,
+  "torch": "2.5.1+cpu",
+  "fits": 1200,
+  "updates": 168000,
+  "check_fits": 6,
+  "config_sha256": "5e6515437b3899bc9283058f01dcabd19a2d538299a98569490df42e4080601b",
+  "protocol_sha256": "1b319bc325307fce3dba0de986da52d76a20b95f6bdbe88f12f3c94203cc36e5",
+  "role": "secondary_cpu_replay_no_fine_tuning",
+  "tables": {
+    "frozen_cpu_draws.csv": "4af0409300d5a839a2f61608ecf68ab1af1abc37533cad63a18b1292b9ae6829",
+    "frozen_cpu_scores.csv": "f11e556319eee4d983af8a3634ae5935398716908cd274c32dda385cb4d0a4c1",
+    "frozen_cpu_comparisons.csv": "28bb0ad8b80de34ef450dfef2a23d0b4785400e62383853b5516d78c3d4616f1",
+    "frozen_cpu_partition.csv": "1af5369e79aff8325325d20ada619b7a4d69ad3e8f298acf5ca81d57fa587f66"
+  }
+}
