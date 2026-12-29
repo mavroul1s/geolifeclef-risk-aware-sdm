@@ -1,0 +1,30 @@
+{
+  "study": "geolifeclef_sampling_transfer_v1",
+  "role": "previously_inspected_field_development",
+  "config_sha256": "5e6515437b3899bc9283058f01dcabd19a2d538299a98569490df42e4080601b",
+  "protocol_sha256": "1b319bc325307fce3dba0de986da52d76a20b95f6bdbe88f12f3c94203cc36e5",
+  "reference_sha256": "37ea5fe795a6c0de61073058681fc70d3d4b59487f47b0c0fdc8e4cf2e3708ad",
+  "controls_only": true,
+  "cohorts": {
+    "ausplots": {
+      "plots": 288,
+      "test_groups": 81,
+      "minimum_between_folds_km": 21.070399918190684,
+      "splits": 200,
+      "drift": {}
+    },
+    "neon": {
+      "plots": 500,
+      "test_groups": 24,
+      "minimum_between_folds_km": 22.69034571449833,
+      "splits": 200,
+      "drift": {}
+    }
+  },
+  "validated_splits": 400,
+  "tables": {
+    "controls_draws.csv": "d5cb4242ff40d8ab674d9456812ea832c1646adf93a1a342cfd604e2236e58ff",
+    "controls_scores.csv": "836875c5678ca4b86645c4430c6dd620dce3a3010b719fd9baf0542d5df674e0",
+    "controls_comparisons.csv": "cf0e57be3a604a1d0b532d233c4ed047549eee9da8ebf74b8fc843dd5a21c785"
+  }
+}
