@@ -1,0 +1,35 @@
+{
+  "study": "geolifeclef_area_hybrid_v1",
+  "stage": "5C",
+  "role": "exploratory_fixed_rank_fusion",
+  "analysis_5b_sha256": "384147e7a2f0766242d9dca86d32b6a6310e29739aca3b9e3d818cf294d618b0",
+  "rule": "equal_truncated_borda",
+  "ties": "geographic_then_neural",
+  "swaps": 8,
+  "donor_seed": 2026123006,
+  "shuffle_seed": 2026123007,
+  "maximum_minutes": 10,
+  "matched_rows": 202000,
+  "widths": [
+    22,
+    25,
+    26,
+    27
+  ],
+  "alpha": 0.05,
+  "bootstrap_draws": 50000,
+  "comparisons": {
+    "primary": [
+      "hybrid_minus_distance"
+    ],
+    "secondary": [
+      "hybrid_minus_supervised",
+      "matched_minus_swapped",
+      "hybrid_wide_minus_dense"
+    ]
+  },
+  "family_sizes": {
+    "primary": 4,
+    "secondary": 10
+  }
+}
