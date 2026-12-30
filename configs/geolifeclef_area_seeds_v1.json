@@ -1,0 +1,36 @@
+{
+  "study": "geolifeclef_area_seeds_v1",
+  "stage": "5B",
+  "role": "exploratory_seed_sensitivity_on_inspected_sites",
+  "reference_5a_sha256": "b0d946df08d47cbb8041b5fb356ad7f7e242ae5e67f58537686f4ef68d5e1f33",
+  "original_seed": 20261129,
+  "new_seeds": [
+    20261130,
+    20261201,
+    20261202,
+    20261203
+  ],
+  "replay_keys": [
+    "NEON_0_821971_wide",
+    "NEON_0_821971_dense",
+    "NWCA_821971_wide",
+    "NWCA_821971_dense"
+  ],
+  "fits_per_seed": 300,
+  "updates_per_fit": 100,
+  "presentations_per_fit": 2000,
+  "maximum_minutes": 75,
+  "bootstrap_draws": 50000,
+  "seed_bootstrap_stream": 2026123005,
+  "alpha": 0.05,
+  "supervised_family": [
+    "NEON",
+    "NWCA"
+  ],
+  "interaction_family": [
+    "NEON",
+    "NWCA",
+    "NWCA_minus_NEON"
+  ],
+  "practical_gain": 0.01
+}
