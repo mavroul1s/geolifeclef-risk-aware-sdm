@@ -1,0 +1,30 @@
+{
+  "study": "geolifeclef_nwca_v1",
+  "cohort_sha256": "23784d6e69b4dfa538af98a93ecb06b3aff56ecd61ed36896819402e2c6bac7c",
+  "test_inventory_accessed": false,
+  "adaptation_audit": {
+    "distinct_plot_species": 12760,
+    "distinct_site_species": 4810,
+    "distinct_species": 1272,
+    "empty_five_plot_sites": 0,
+    "resolved_positive_rows": 12763,
+    "unresolved_or_excluded_positive": 635,
+    "zero_cover": 12217
+  },
+  "adaptation_taxa_four_plots": 1205,
+  "fixed_k": 25,
+  "design_sha256": "bd9b8419e5b0f468d09294dcccd643a989a1e0f8bfe029659defe344e8a7f707",
+  "array_sha256": "8f94e6c55b0ab3a19fa7faa2659ffdfb28a11a933ad5fb69abed1de3949d0cac",
+  "checkpoint_sha256": "e45ab8c1240b4e854d9c75137ff406e0441b0c7ad2b13190c651aec99ac8e5e9",
+  "allocated_fits": 100,
+  "wide": {
+    "minimum_eligible_taxa": 287,
+    "mean_eligible_taxa": 308.84,
+    "mean_empty_selected_sites": 0.24
+  },
+  "dense": {
+    "minimum_eligible_taxa": 176,
+    "mean_eligible_taxa": 206.62,
+    "mean_empty_selected_sites": 0.0
+  }
+}
