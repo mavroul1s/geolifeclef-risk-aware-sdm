@@ -1,9 +1,9 @@
 # Field inventory paper · experiment plan
 
-**30 December 2026. Four stages verified. One planned experiment remains.**
+**30 December 2026. Four stages verified. Experiment 4 submitted.**
 The equal-area allocation met the primary development criterion in NEON.
-The manuscript can now report the development studies. Independent
-confirmation requires a suitable cohort with comparable survey units.
+The [US wetland cohort](geolifeclef_nwca_v1_data.md) passed admission.
+The independent test has 204 sites in 104 held-out geographic groups.
 
 **Question.** With a fixed number of plant inventories, does balancing the
 number of surveyed plots across geographic groups increase the set of
@@ -16,7 +16,7 @@ unseen plots? How much of the result survives a matched-area comparison?
 | [2A. Geographic coverage](geolifeclef_sampling_v1_results.md) | Verified | Spread increased exposure over Stratified by 1.915 and 2.284 percentage points across the 20 matched half samples. Carry every paired seed to 2B. |
 | [2B. Prediction quality](geolifeclef_sampling_transfer_v1_results.md) | Verified, primary target missed | Supervised F1 gained 0.00668 on AusPlots and 0.00074 on NEON. Both intervals include zero. Keep the geographic control in the next study. |
 | [3. Survey area and location count](geolifeclef_neon_area_v1_results.md) | Verified, primary development target met | At two hectares, 100 × 200 m² outscored 50 × 400 m² by 0.019102 F1 with equal updates. All 20 draws and 20 of 24 groups improved. |
-| 4. Independent geographic confirmation | Proposed, data admission pending | Test one locked sampling contrast on previously unopened geography. Limit the claims if adequate data cannot be secured. |
+| [4. Independent geographic confirmation](geolifeclef_nwca_v1.md) | Admitted, GPU result pending | Test the equal-area contrast in EPA NWCA with 50 paired allocations. Keep the 204 test inventories closed until all predictions are fixed. |
 
 ## 2B · Is the extra coverage usable?
 
@@ -68,30 +68,25 @@ hectares with the same area per group and identical nested effort.
 
 ## 4 · Can we confirm the result in new geography?
 
-Prioritize the Experiment 3 area contrast. First check whether independent
-regions have divisible, comparable inventories and intact test plots. A
-plot-count comparison alone cannot replicate the area contrast.
-Run an outcome-blind feasibility screen in parallel with manuscript drafting.
-Potential sources include EPA NWCA and MIREN. Their metadata are leads only.
-The [earlier MIREN screen](../results/geolifeclef_distillation/miren_metadata_v1.json)
-identified a visit-date limitation. The existing AusPlots and NEON test
-plots are development data. Check overlap with all earlier inspected sites
-and source imagery before admitting additional regions.
+The [EPA NWCA study](geolifeclef_nwca_v1.md) preserves the two-hectare
+training contrast and evaluates the union of five intact 100 m² plots
+at each held-out site. It uses separate adaptation and test groups.
+The earlier [MIREN screen](../results/geolifeclef_distillation/miren_metadata_v1.json)
+lacked exact dates. AusPlots and NEON remain development data.
 
-1. Establish access, use rights, exact visit dates, identities, taxonomic
-   resolution, field effort, comparable records and Sentinel-2 geometry and
-   timing. Freeze the spatial separation and reserve intact independent
-   geographic groups. Verify eligibility without opening test inventories.
-2. Use Experiment 3 group-level dispersion and planned group sizes to project
-   precision and power. Define the replication estimand, minimum important
-   gain, confidence procedure, target power, exclusions and minimum number
-   of independent groups **before** test-label access. Do not infer power
-   from the number of plot–species observations.
-3. Lock the reference pipeline and one primary contrast. Refit only on
-   permitted adaptation data, score once and report the full result.
-   Archive the decision even on failure. If no qualifying cohort exists,
-   keep the paper developmental and explicitly drop the independent
-   confirmation claim.
+1. The [screen and independent audit](geolifeclef_nwca_v1_data.md)
+   checked exact dates, plot effort, taxonomy, geography and complete
+   Sentinel-2 inputs. The 125 adaptation sites and 204 test sites
+   are at least 34.65 km apart. Only 329 of 740 geographically
+   eligible sites had complete imagery. Report that selection.
+2. The [geographic lock](../results/geolifeclef_nwca/cohort_v1.json)
+   passed the prespecified planning check before extracting observations.
+   At the NEON reference gain, estimated pass probability was 98.9%.
+   At a true 0.01 gain, the estimated probability was 50%.
+3. The [offline notebook](../notebooks/geolifeclef_nwca_v1.ipynb)
+   has no test labels. Lock the 100 fitted predictions and 200 controls,
+   then score once. The sole primary target requires a supervised mean
+   advantage of at least 0.01 with a positive lower 95% endpoint.
 
 ## Manuscript readiness
 

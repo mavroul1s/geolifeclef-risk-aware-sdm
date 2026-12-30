@@ -1,0 +1,63 @@
+{
+  "study": "geolifeclef_nwca_v1",
+  "test_labels_read": false,
+  "cohort_sha256": "23784d6e69b4dfa538af98a93ecb06b3aff56ecd61ed36896819402e2c6bac7c",
+  "adaptation_sha256": "5a8edbeb82c87b653421c705864ab596b0d96ad6ef65b4533bc6e878344f568a",
+  "training_memberships_compared": 150625,
+  "different_memberships": 0,
+  "both_nest_codes_complete": 12763,
+  "previous_coordinate_files": 17,
+  "minimum_prior_km": 20.690211398285864,
+  "nearest_adaptation_km": {
+    "min": 34.65002700919544,
+    "median": 224.55336332221594,
+    "max": 774.8081532991727
+  },
+  "regional_counts": {
+    "CPL": {
+      "adaptation": 27,
+      "incomplete_pixels": 124,
+      "test": 26
+    },
+    "NAP": {
+      "adaptation": 14,
+      "incomplete_pixels": 36,
+      "test": 16
+    },
+    "NPL": {
+      "adaptation": 1,
+      "incomplete_pixels": 18,
+      "test": 11
+    },
+    "SAP": {
+      "adaptation": 20,
+      "incomplete_pixels": 29,
+      "test": 18
+    },
+    "SPL": {
+      "adaptation": 7,
+      "incomplete_pixels": 37,
+      "test": 12
+    },
+    "TPL": {
+      "adaptation": 22,
+      "incomplete_pixels": 46,
+      "test": 38
+    },
+    "UMW": {
+      "adaptation": 20,
+      "incomplete_pixels": 17,
+      "test": 21
+    },
+    "WMT": {
+      "adaptation": 9,
+      "incomplete_pixels": 46,
+      "test": 39
+    },
+    "XER": {
+      "adaptation": 5,
+      "incomplete_pixels": 58,
+      "test": 23
+    }
+  }
+}
