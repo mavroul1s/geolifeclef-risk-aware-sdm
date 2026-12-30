@@ -9,6 +9,7 @@ import pytest
 import torch
 from audit_geolifeclef_neon_area import cutoff_gaps, replay
 from build_geolifeclef_neon_area import CONFIG, DESIGN_SHA, NB, program, validate_remote
+from explain_geolifeclef_neon_area import partition
 from prepare_geolifeclef_neon_area import Inventory, membership, parent_of
 from run_geolifeclef_neon_area import check_design, fit_area, masked_inventory, pairs_for_fold
 from run_geolifeclef_transfer_source import make_model
@@ -157,3 +158,14 @@ def test_rounding_check_rejects_non_tied_distance_scores():
     alternate[0, -1] = 1.01
     with pytest.raises(ValueError, match="rounding"):
         list(cutoff_gaps(one, two, scores, alternate))
+
+
+def test_hit_partition_counts_losses_and_shared_species_separately():
+    y = np.array([[1, 1, 1, 0], [1, 1, 0, 1]], bool)
+    wide = np.array([[0, 2], [0, 1]])
+    dense = np.array([[0, 3], [0, 3]])
+    bands = np.array([[0, 0, 1, 1], [0, 1, 0, 0], [1, 0, 0, 0]], bool)
+    terms = partition(y, wide, dense, [0, 1, 2], [0, 1, 3], bands)
+    np.testing.assert_array_equal(terms, [[1, 0, 1, 0, 0], [-1, 1, -1, 1, 0]])
+    with pytest.raises(AssertionError):
+        partition(y, wide, dense, [0, 1, 2], [0, 1, 3], bands[1:])

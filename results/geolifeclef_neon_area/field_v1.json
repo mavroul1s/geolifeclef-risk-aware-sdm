@@ -1,0 +1,40 @@
+{
+  "study": "geolifeclef_neon_area_v1",
+  "role": "previously_inspected_neon_development",
+  "config_sha256": "61fd436c7aa572ad2c913b6466a0151b14fd96d28625ab79f3be63b0f536c3b6",
+  "protocol_sha256": "733a4af56b726ee4bc0e8d941b820fbcc7d63bc70f02ee05915c3c5d702b0fc3",
+  "reconstruction_sha256": "54ad7cdab38ff52f760da47d8b785cace13d2c226d0eb782d9032130b8594803",
+  "design_sha256": "cb6ea6eb96dd555807ab5aa1104ae3c2b15cb433ce4038a6d2237510ef4637e1",
+  "allocations": 200,
+  "test_plots": 500,
+  "test_groups": 24,
+  "minimum_between_folds_km": 22.69034571449833,
+  "paired_draws": 20,
+  "bootstrap_draws": 50000,
+  "controls_only": false,
+  "remote": {
+    "kernel": "nmavros/glc25-3-neon-area-v1-20261229",
+    "version": 1,
+    "private": true,
+    "offline": true,
+    "source_sha256": "58e6bb359a4d1aafb4a7fbf1fc1c926098bb8f50947f8b1dc39993f7fee8b271",
+    "files_sha256": {
+      "neon_area_ranks.npz": "c512f0fc7baaaa8a059454a913e83c7dfceb94aa8d96b00fcf4f8427d544293e",
+      "neon_area_report.json": "fd067b652db3c82ae9ec264adeb2a2626316376efafd967a7a1fa03f0d16e4b7"
+    },
+    "torch": "2.11.0+cu130",
+    "gpu": "Tesla T4",
+    "elapsed_seconds": 559.957744649,
+    "updates": 26000
+  },
+  "verified_fits": 300,
+  "presentations": 500000,
+  "passes_target": true,
+  "tables": {
+    "field_design.csv": "a4bdca431d9607b710a2f25e2b296bf79c6398c545cadc65d14b587a36fc360e",
+    "field_coverage.csv": "d040121162d2915c95d6cf51023b2a955b75a6c827a8ec2c2cad513d553500b3",
+    "field_draws.csv": "28b453a12f10968d74709d7f5bac6f1f72c81e8033d05820a9fc3f3e0e933fe2",
+    "field_scores.csv": "3f0547cd72915c94b8cf46ed41bba98d452b1187e3b1675eeec4f615c5ef2b3b",
+    "field_comparisons.csv": "05b376a2ba7990a6135165d53cd067430235a65e98e585e001d1d61d965c72fc"
+  }
+}

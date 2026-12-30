@@ -5,7 +5,7 @@ hectares across 100 locations yielded **583.5 more held-out occurrences**
 with a training example per draw than allocating the area across 50.
 The gain averaged 3.75 percentage points. The local distance rule gained
 0.01160 sample-F1, with a 95% interval spanning zero. The primary
-[supervised comparison](geolifeclef_neon_area_v1.md) is scored separately.
+[supervised comparison](geolifeclef_neon_area_v1_results.md) is reported separately.
 
 [Data verification](geolifeclef_neon_area_v1_data.md) · [Design table](../results/geolifeclef_neon_area/controls_design.csv) · [Coverage by draw](../results/geolifeclef_neon_area/controls_coverage.csv) · [Scores](../results/geolifeclef_neon_area/controls_scores.csv) · [Contrasts](../results/geolifeclef_neon_area/controls_comparisons.csv)
 

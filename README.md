@@ -5,7 +5,7 @@ The [field paper plan](docs/geolifeclef_field_paper_plan.md) tracks which
 experiments remain and how each one will be evaluated. All comparisons
 on the existing 288 AusPlots and 500 NEON plots serve development.
 
-**Field sampling — 29 December 2026.** Expanding the training vocabulary
+**Field sampling — 30 December 2026.** Expanding the training vocabulary
 reduced plot F1 in [Experiment 1](docs/geolifeclef_fewshot_v1_results.md).
 With half the inventories, [Experiment 2A](docs/geolifeclef_sampling_v1_results.md)
 found that balancing the number of plots across geographic groups increased
@@ -13,7 +13,11 @@ training coverage by 1.915 and 2.284 percentage points over proportional
 sampling. In [Experiment 2B](docs/geolifeclef_sampling_transfer_v1_results.md)
 the supervised Sentinel-2 model gained 0.00668 and 0.00074 sample-F1.
 Both intervals include zero. Neither cohort reached the 0.01 target.
-The next comparison holds surveyed area constant across NEON locations.
+In [Experiment 3](docs/geolifeclef_neon_area_v1_results.md), allocating
+two hectares across 100 NEON locations instead of 50 raised supervised F1
+from 0.12161 to 0.14071 at equal update counts. The paired 95% interval
+was [+0.009997, +0.028671]. This passed the development criterion.
+Independent geographic confirmation remains open.
 
 **Distillation — 30 November 2026.** At 20,000 GeoLifeCLEF fitting surveys,
 the climate-and-soil student scores .29843 source development F1, compared

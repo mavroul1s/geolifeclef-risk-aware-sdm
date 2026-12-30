@@ -1,0 +1,24 @@
+{
+  "role": "post_hoc_hit_partition_and_group_sensitivity_without_refit",
+  "field_receipt_sha256": "89cb2179d979bc67e20a96df50b675f80184b8a89c89689ed8eb369b835ffaee",
+  "net_hits_per_draw": {
+    "eligible_one_arm": 242.3,
+    "eligible_both": 4.5,
+    "one_or_two": 0.0,
+    "three_to_nine": 3.6,
+    "at_least_ten": 243.2
+  },
+  "sample_f1_contributions": {
+    "eligible_one_arm": 0.01803622438501378,
+    "eligible_both": 0.0010652987438678155,
+    "one_or_two": 0.0,
+    "three_to_nine": 0.00017877675941871317,
+    "at_least_ten": 0.018922746369462912
+  },
+  "geographic_sensitivity": {
+    "equal_group_mean": 0.015342969018325353,
+    "omit_one_test_group_min": 0.017104835861908488,
+    "omit_one_test_group_max": 0.02041594836794554,
+    "omissions_below_zero": 0
+  }
+}

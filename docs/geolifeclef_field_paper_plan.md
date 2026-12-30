@@ -1,9 +1,9 @@
 # Field inventory paper · experiment plan
 
-**29 December 2026. Three stages complete, one in progress and one proposed.**
-Experiment 3 compares NEON allocations at fixed surveyed area. A prospective
-replication follows if a suitable independent cohort passes admission.
-Methods and the first three results are ready to draft.
+**30 December 2026. Four stages verified. One planned experiment remains.**
+The equal-area allocation met the primary development criterion in NEON.
+The manuscript can now report the development studies. Independent
+confirmation requires a suitable cohort with comparable survey units.
 
 **Question.** With a fixed number of plant inventories, does balancing the
 number of surveyed plots across geographic groups increase the set of
@@ -15,7 +15,7 @@ unseen plots? How much of the result survives a matched-area comparison?
 | [1. Species eligibility](geolifeclef_fewshot_v1_results.md) | Verified | Expanded, Prototype and Hybrid all lowered plot F1. Retain the original supervised rule. Explain the cost of replacing correct species. |
 | [2A. Geographic coverage](geolifeclef_sampling_v1_results.md) | Verified | Spread increased exposure over Stratified by 1.915 and 2.284 percentage points across the 20 matched half samples. Carry every paired seed to 2B. |
 | [2B. Prediction quality](geolifeclef_sampling_transfer_v1_results.md) | Verified, primary target missed | Supervised F1 gained 0.00668 on AusPlots and 0.00074 on NEON. Both intervals include zero. Keep the geographic control in the next study. |
-| [3. Survey area and location count](geolifeclef_neon_area_v1.md) | [Reconstruction](geolifeclef_neon_area_v1_data.md) and [controls](geolifeclef_neon_area_v1_controls.md) verified, T4 submitted | Compare 100 × 200 m² with 50 × 400 m². Preserve the same prediction and training update budgets. |
+| [3. Survey area and location count](geolifeclef_neon_area_v1_results.md) | Verified, primary development target met | At two hectares, 100 × 200 m² outscored 50 × 400 m² by 0.019102 F1 with equal updates. All 20 draws and 20 of 24 groups improved. |
 | 4. Independent geographic confirmation | Proposed, data admission pending | Test one locked sampling contrast on previously unopened geography. Limit the claims if adequate data cannot be secured. |
 
 ## 2B · Is the extra coverage usable?
@@ -59,11 +59,18 @@ hectares with the same area per group and identical nested effort.
   compare tuned supervision with 100 optimizer steps per fit. The extra
   60-step dense fit quantifies the effect of matching epochs alone.
   Equal surveyed area leaves labor and travel costs uncontrolled.
-- Complete the comparison after checking 300 fits, the two sets of
-  dense rankings and the wide rankings, and the paired uncertainty.
+- The [verified T4 results](geolifeclef_neon_area_v1_results.md)
+  give a matched-update difference of +0.019102 [0.009997, 0.028671].
+  The distance control still scored higher. Species recorded on at
+  least 10 plots accounted for 99.1% of the supervised F1 gain in a
+  post-hoc partition. Keep this finding specific to allocation and the
+  current classifier.
 
 ## 4 · Can we confirm the result in new geography?
 
+Prioritize the Experiment 3 area contrast. First check whether independent
+regions have divisible, comparable inventories and intact test plots. A
+plot-count comparison alone cannot replicate the area contrast.
 Run an outcome-blind feasibility screen in parallel with manuscript drafting.
 Potential sources include EPA NWCA and MIREN. Their metadata are leads only.
 The [earlier MIREN screen](../results/geolifeclef_distillation/miren_metadata_v1.json)
@@ -75,7 +82,7 @@ and source imagery before admitting additional regions.
    resolution, field effort, comparable records and Sentinel-2 geometry and
    timing. Freeze the spatial separation and reserve intact independent
    geographic groups. Verify eligibility without opening test inventories.
-2. Use 2B group-level dispersion and planned group sizes to project
+2. Use Experiment 3 group-level dispersion and planned group sizes to project
    precision and power. Define the replication estimand, minimum important
    gain, confidence procedure, target power, exclusions and minimum number
    of independent groups **before** test-label access. Do not infer power
@@ -92,8 +99,8 @@ and source imagery before admitting additional regions.
   lost and gained hits, frequency definitions and geographic availability.
   Keep [failed supervised-transfer and distillation criteria](thesis_paper_status.md)
   visible. No leaderboard submission is needed.
-- **Before submission.** Close stages 3 and 4, or record
-  explicit exclusions and narrow the claims. Distinguish exposure from
+- **Before submission.** Complete stage 4, or document why no suitable
+  cohort was available and narrow the claims. Distinguish exposure from
   measured F1, training frequency from survey frequency, and the number
   of plots from actual field costs. Report geographic losses as well as
   averages. Update the literature comparison, check data and code release
