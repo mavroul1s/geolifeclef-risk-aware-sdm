@@ -1,0 +1,27 @@
+{
+  "study": "geolifeclef_nwca_v1",
+  "remote": {
+    "kernel": "nmavros/glc25-4-nwca-area-v1-20261230",
+    "version": 1,
+    "private": true,
+    "offline": true,
+    "source_sha256": "86b6af4ff3a236a727c3c40cab203b2b0ac6ab94b6a4e46563470af8ccfdc141",
+    "files_sha256": {
+      "nwca_ranks.npz": "ad3e55cb5f8dac8f00dc2246af30c4c811aaf0b0d4879155b1c49463172d4e3e",
+      "nwca_report.json": "caa0af98001b38f920919e64d83ac36244c59e74f9ffc095cfe533788ca0e616"
+    },
+    "torch": "2.11.0+cu130",
+    "gpu": "Tesla T4",
+    "elapsed_seconds": 197.66463393300003,
+    "updates": 10000
+  },
+  "fits": 100,
+  "presentations": 200000,
+  "allocation_replays": 100,
+  "test_labels_used": false,
+  "cohort_sha256": "23784d6e69b4dfa538af98a93ecb06b3aff56ecd61ed36896819402e2c6bac7c",
+  "design_sha256": "bd9b8419e5b0f468d09294dcccd643a989a1e0f8bfe029659defe344e8a7f707",
+  "fixed_k": 25,
+  "prediction_matrices": 300,
+  "predictions_sha256": "92c4b0d7f77996a5b60eff9fd22c982709927800412715470fd413535e4bcb4b"
+}
