@@ -1,0 +1,134 @@
+{
+  "study": "geolifeclef_nwca_v1",
+  "outcomes_read": false,
+  "config_sha256": "d0084de23e2fabb5af84f610ca2a2fb0e9c7fe7df0a9ba0673d02b9fcf26e2dd",
+  "site_counts": {
+    "sampled_visits": 1155,
+    "first_visits": 1060,
+    "all_five_sampled": 1052,
+    "visit_day_consistent": 995,
+    "geometry_checked": 994,
+    "spatially_eligible": 740
+  },
+  "public_taxonomy": {
+    "taxon_ids": 5947,
+    "retained_ids": 5393,
+    "vascular_binomials": 4655
+  },
+  "layouts": {
+    "STANDARD": 587,
+    "WETLAND_BOUNDARY": 83,
+    "NARROW_POLYGON": 39,
+    "WIDE_POLYGON": 31
+  },
+  "visits_by_year": {
+    "2021": 729,
+    "2022": 11
+  },
+  "spatial_buffer_km": 20.5,
+  "prior": {
+    "independent_data_audit/sage_eval_plot_metadata": {
+      "sha256": "27118ac038e31e5096c99ce2b5d9fb2ba4cdd2261a0e55fd1ed10a96074577a4",
+      "reference_coordinates": 53337,
+      "within_buffer": 252,
+      "min_retained_km": 20.69021139828549
+    },
+    "ausplots_metadata_audit/post_cutoff_visit_geometry": {
+      "sha256": "dd6238bf8d0ca6991f90a625e94d0eb8b8bc434da959eca4e398db7fc9b73883",
+      "reference_coordinates": 610,
+      "within_buffer": 0,
+      "min_retained_km": 11056.34250260625
+    },
+    "raw/GLC25_PA_metadata_train": {
+      "sha256": "9081dba275285b2aff7345ff1ace6540acffc9c040a54b651b192363da63b709",
+      "reference_coordinates": 88783,
+      "within_buffer": 0,
+      "min_retained_km": 4361.462566711007
+    },
+    "raw/GLC25_PA_metadata_test": {
+      "sha256": "a55c08395367524dc1febf35bb3900879db81d341df5b28b30868364d9a431c7",
+      "reference_coordinates": 14577,
+      "within_buffer": 0,
+      "min_retained_km": 4630.245211971064
+    },
+    "external_overlap_audit/PA_metadata_test_glc25": {
+      "sha256": "c118845c8f45695ad199596bb8f02467a2efa98833359e2a27511a49e0a90bd1",
+      "reference_coordinates": 14577,
+      "within_buffer": 0,
+      "min_retained_km": 4630.245211971064
+    },
+    "external_overlap_audit/PA_metadata_test_iid": {
+      "sha256": "181f7d9246c4dfbdfa69c7d327fd5592112fea998a0b6cd4bedecddbfede4a4f",
+      "reference_coordinates": 4714,
+      "within_buffer": 0,
+      "min_retained_km": 4677.682332297152
+    },
+    "external_overlap_audit/PA_metadata_test_ood": {
+      "sha256": "4b2e986a30e20e0879de805d026f2e3c4ecb9a0de2eeee782e47ebf92b9d4edf",
+      "reference_coordinates": 9863,
+      "within_buffer": 0,
+      "min_retained_km": 4630.245211971064
+    },
+    "external_replication_e1/cohort_roles": {
+      "sha256": "246f71d750e590a81eb37c903ec8cab7f80931498c44f975d89c4381554cd4ef",
+      "reference_coordinates": 7477,
+      "within_buffer": 111,
+      "min_retained_km": 21.72584343766446
+    },
+    "confirmation_e3/locked_cohort": {
+      "sha256": "1cec54a4c63c3366949335246ccd5b746b13d7c0d5cc4853710b0928fac8fd4c",
+      "reference_coordinates": 654,
+      "within_buffer": 13,
+      "min_retained_km": 24.117489791511176
+    },
+    "confirmation_e4/source_calibration_roles": {
+      "sha256": "599a5167cbe979db6bf747692523ce9ed1a605ddc2ab8732cb3023e8e385d019",
+      "reference_coordinates": 2226,
+      "within_buffer": 29,
+      "min_retained_km": 21.72584343766446
+    },
+    "confirmation_e4/selected_plots": {
+      "sha256": "a6650c8916b89adb7d1b404fdd56d1726e85269c27f0a84cda32af7567a1c5b4",
+      "reference_coordinates": 301,
+      "within_buffer": 1,
+      "min_retained_km": 27.412819172302555
+    },
+    "confirmation_e4/neon_assessment_roles": {
+      "sha256": "90a9bb1f77d042dafc33b66b7e86f1fe375a092fa2c51e32548d46c594be4645",
+      "reference_coordinates": 163,
+      "within_buffer": 1,
+      "min_retained_km": 26.789957877586954
+    },
+    "taxonomic_resolution_t1/assessment_roles": {
+      "sha256": "91ff13097628f53561c56c7bdd836f576ea30ae6a18c046ebea3b3a9bf3a9097",
+      "reference_coordinates": 5251,
+      "within_buffer": 82,
+      "min_retained_km": 28.21244208296114
+    },
+    "neon_bridge/plot_bout_metadata_audit": {
+      "sha256": "d027ecb16c109ec38068f0db6d130db077c977ce43af8f3884c6f389aef75d47",
+      "reference_coordinates": 1478,
+      "within_buffer": 9,
+      "min_retained_km": 21.227047763389773
+    },
+    "neon_input_followup/candidate_cells": {
+      "sha256": "55585bd58ac6d31f4aa112dae003062225b07e9ad018fd0ff06e6dd8f078ecc1",
+      "reference_coordinates": 209,
+      "within_buffer": 1,
+      "min_retained_km": 26.789957877586954
+    },
+    "geolifeclef_transfer/neon_visits": {
+      "sha256": "d336139b874ee3f46a87c325d0658c7f39dc2a1c507cbe229cda3466c980b146",
+      "reference_coordinates": 1505,
+      "within_buffer": 9,
+      "min_retained_km": 21.227047763389773
+    },
+    "geolifeclef_transfer/ausplots_visits": {
+      "sha256": "4fa5ebf47bf661e2f55cf1e4e7f13526f433f04ff324297425f2c6ce139229b0",
+      "reference_coordinates": 524,
+      "within_buffer": 0,
+      "min_retained_km": 11056.34250260625
+    }
+  },
+  "eligible_sha256": "87e0abba1286540ad31285ee9f3cea3d59e386c65649431157d4cc1b6dfaf83a"
+}
