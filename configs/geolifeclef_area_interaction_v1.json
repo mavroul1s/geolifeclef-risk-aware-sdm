@@ -1,0 +1,40 @@
+{
+  "study": "geolifeclef_area_interaction_v1",
+  "stage": "5A",
+  "role": "post_hoc_existing_predictions",
+  "response": "paired_sample_f1",
+  "method_order": [
+    "distance",
+    "supervised"
+  ],
+  "allocation_order": [
+    "wide",
+    "dense"
+  ],
+  "bootstrap_draws": 50000,
+  "alpha": 0.05,
+  "adjustment": "bonferroni",
+  "family": [
+    "NEON",
+    "NWCA",
+    "NWCA_minus_NEON"
+  ],
+  "cohorts": {
+    "NEON": {
+      "directory": "geolifeclef_neon_area",
+      "receipt_sha256": "89cb2179d979bc67e20a96df50b675f80184b8a89c89689ed8eb369b835ffaee",
+      "bootstrap_seed": 2026122932,
+      "sites": 500,
+      "groups": 24,
+      "draws": 20
+    },
+    "NWCA": {
+      "directory": "geolifeclef_nwca",
+      "receipt_sha256": "583fdca52a655c855c141c89bd9c1332c932cedcb79112ddd4ad00823c11442c",
+      "bootstrap_seed": 2026123004,
+      "sites": 204,
+      "groups": 104,
+      "draws": 50
+    }
+  }
+}

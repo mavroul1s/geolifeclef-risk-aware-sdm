@@ -1,0 +1,119 @@
+{
+  "study": "geolifeclef_area_interaction_v1",
+  "role": "post_hoc_existing_predictions",
+  "config_sha256": "cb212044d977bb9eac61f692d20345b700d2e384fe69cd760dce6d042fe1908b",
+  "protocol_sha256": "a8a4714bc1eafe030f4d30163a46eaa64d4b8d882377a41c598bb56f1a4adb6f",
+  "new_fits": 0,
+  "cohorts": {
+    "NEON": {
+      "field_sha256": "89cb2179d979bc67e20a96df50b675f80184b8a89c89689ed8eb369b835ffaee",
+      "sites": 500,
+      "groups": 24,
+      "draws": 20,
+      "scored_lists": 40000,
+      "matched_published_rows": 80,
+      "reference_gain_intervals_checked": 2,
+      "crossed_replicates_replayed": 50000,
+      "components": {
+        "distance_gain": {
+          "mean": 0.011601410425588,
+          "low": -0.001818826139210613,
+          "high": 0.02521446272518749
+        },
+        "supervised_gain": {
+          "mean": 0.01910152312888157,
+          "low": 0.009996800620303992,
+          "high": 0.028670961108771122
+        },
+        "wide_gap": {
+          "mean": 0.03661579643850796,
+          "low": 0.002249870964556723,
+          "high": 0.07459778038633026
+        },
+        "dense_gap": {
+          "mean": 0.04411590914180153,
+          "low": 0.018104153234953322,
+          "high": 0.07323041730931144
+        }
+      },
+      "sensitivity": {
+        "group_signs": {
+          "positive": 10,
+          "negative": 14,
+          "ties": 0
+        },
+        "draw_signs": {
+          "positive": 4,
+          "negative": 16,
+          "ties": 0
+        },
+        "equal_group_mean": -0.004182040326981925,
+        "omit_one_group_range": [
+          -0.010908967995928472,
+          -0.0024877434465242847
+        ],
+        "omit_one_draw_range": [
+          -0.008051623438320664,
+          -0.006430465097043515
+        ]
+      }
+    },
+    "NWCA": {
+      "field_sha256": "583fdca52a655c855c141c89bd9c1332c932cedcb79112ddd4ad00823c11442c",
+      "sites": 204,
+      "groups": 104,
+      "draws": 50,
+      "scored_lists": 40800,
+      "matched_published_rows": 200,
+      "reference_gain_intervals_checked": 2,
+      "crossed_replicates_replayed": 50000,
+      "components": {
+        "distance_gain": {
+          "mean": 0.016128802607457974,
+          "low": 0.01021068778296948,
+          "high": 0.02268487302730851
+        },
+        "supervised_gain": {
+          "mean": 0.0025669617769406962,
+          "low": -0.00149611757166775,
+          "high": 0.006541028170445306
+        },
+        "wide_gap": {
+          "mean": 0.07988113136384346,
+          "low": 0.06286969980512803,
+          "high": 0.09812598022751304
+        },
+        "dense_gap": {
+          "mean": 0.06631929053332619,
+          "low": 0.05325963096789728,
+          "high": 0.08032348661575019
+        }
+      },
+      "sensitivity": {
+        "group_signs": {
+          "positive": 66,
+          "negative": 36,
+          "ties": 2
+        },
+        "draw_signs": {
+          "positive": 48,
+          "negative": 2,
+          "ties": 0
+        },
+        "equal_group_mean": 0.016491042880034616,
+        "omit_one_group_range": [
+          0.012331983857413145,
+          0.014228128001321203
+        ],
+        "omit_one_draw_range": [
+          0.013089556992778539,
+          0.01390359269679618
+        ]
+      }
+    }
+  },
+  "tables": {
+    "paired_draws_v1.csv": "1c1698277c1b8eef39264fbf5fa8038a95629f173302320f8796fb1edffad93f",
+    "effects_v1.csv": "2a53126a600e8d1b1a51d638dd5ba3f12af6f213c1de9b2627925613958ae889"
+  }
+}

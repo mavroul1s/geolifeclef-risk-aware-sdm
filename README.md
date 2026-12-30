@@ -1,7 +1,7 @@
 # GeoLifeCLEF Risk-Aware SDM
 
 MSc thesis research on plant-community prediction from satellite imagery.
-All five stages of the [field paper plan](docs/geolifeclef_field_paper_plan.md)
+All five original stages of the [field paper plan](docs/geolifeclef_field_paper_plan.md)
 are complete. The 288 AusPlots and 500 NEON plots served development.
 The independent test used 204 held-out US wetland sites.
 
@@ -22,6 +22,9 @@ gain on the independent EPA wetland sample was +0.002567
 [−0.001496, +0.006541]. The +0.01 target did not replicate. Broader
 sampling raised classifier eligibility by 9.78 percentage points.
 The secondary distance rule gained 0.016129 F1.
+In the exploratory [Experiment 5A](docs/geolifeclef_area_interaction_v1_results.md),
+wider sampling benefited the distance rule by 0.013562 F1 more than the
+supervised model on wetlands. The difference on NEON was inconclusive.
 
 **Distillation — 30 November 2026.** At 20,000 GeoLifeCLEF fitting surveys,
 the climate-and-soil student scores .29843 source development F1, compared

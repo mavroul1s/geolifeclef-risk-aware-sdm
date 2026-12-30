@@ -1,6 +1,7 @@
 # Field inventory paper · experiment plan
 
-**30 December 2026. All five planned stages are complete.** The
+**30 December 2026. All five original stages and the exploratory
+follow-up 5A are complete.** The
 equal-area allocation increased training coverage on NEON and NWCA.
 The supervised gain met the development criterion in NEON and missed
 it in the [independent wetland test](geolifeclef_nwca_v1_results.md).
@@ -17,6 +18,7 @@ unseen plots? How much of the result survives a matched-area comparison?
 | [2B. Prediction quality](geolifeclef_sampling_transfer_v1_results.md) | Verified, primary target missed | Supervised F1 gained 0.00668 on AusPlots and 0.00074 on NEON. Both intervals include zero. Keep the geographic control in the next study. |
 | [3. Survey area and location count](geolifeclef_neon_area_v1_results.md) | Verified, primary development target met | At two hectares, 100 × 200 m² outscored 50 × 400 m² by 0.019102 F1 with equal updates. All 20 draws and 20 of 24 groups improved. |
 | [4. Independent geographic confirmation](geolifeclef_nwca_v1_results.md) | Verified, primary target missed | Across 204 held-out wetland sites, supervised F1 changed by +0.002567 [−0.001496, +0.006541]. The distance baseline gained +0.016129. |
+| [5A. Which predictor gains more?](geolifeclef_area_interaction_v1_results.md) | Verified, exploratory | Distance gained 0.013562 more F1 than supervision on NWCA. On NEON the difference was −0.007500 with an interval spanning zero. |
 
 ## 2B · Is the extra coverage usable?
 
@@ -93,6 +95,22 @@ lacked exact dates. AusPlots and NEON remain development data.
 
 ![Supervised and baseline allocation effects](../results/geolifeclef_nwca/field_v1.png)
 
+## 5A · Which predictor gains more from surveying more locations?
+
+The [paired comparison](geolifeclef_area_interaction_v1_results.md)
+used the original fits. On NWCA, the distance rule's lead over the
+image model grew from 0.06632 to 0.07988 F1 when the number of sites
+doubled at fixed area. The increase was +0.013562 with an adjusted
+interval of [+0.005525, +0.022142]. On NEON the lead narrowed by
+0.007500, with an adjusted interval for the change of
+[−0.025768, +0.010229].
+
+The difference between study estimates was +0.021062
+[+0.001624, +0.041084] after adjustment for all three comparisons.
+The studies differed in test area and geographic design. Only the
+distance rule used query coordinates. Keep this analysis exploratory
+because both outcomes were known before we chose the comparison.
+
 ## Manuscript readiness
 
 - **Draft now.** Lead with the gap between species eligibility and realized
@@ -106,6 +124,7 @@ lacked exact dates. AusPlots and NEON remain development data.
   of plots from actual field costs. Report geographic losses as well as
   averages. Update the literature comparison, check data and code release
   permissions, rerun verification and obtain author review.
-- **Scope.** No planned experiment remains. Report the independent
-  result even though the primary target failed. A new model selected
-  on these outcomes would require fresh geography for confirmation.
+- **Scope.** The original plan is complete. A proposed 5B could check
+  sensitivity to optimizer seeds while holding allocations fixed.
+  It has not been run. A new model selected on these outcomes would
+  require fresh geography for confirmation.
