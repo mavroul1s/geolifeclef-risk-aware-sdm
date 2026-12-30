@@ -1,0 +1,38 @@
+{
+  "study": "geolifeclef_area_seeds_v1",
+  "config_sha256": "bc85be4952df082e3e202c43da292e54009c95a7288e388f385d42c60b268bfb",
+  "protocol_sha256": "b0f262d7bd5422c0e8a9e010a0cedbcfcffb7b221cf2031672181e9b63cc38a8",
+  "remote": {
+    "kernel": "nmavros/glc25-5b-area-seeds-v1-20261230",
+    "version": 1,
+    "private": true,
+    "offline": true,
+    "source_sha256": "dad92800ffaafdb5c68a8d944d3f40388f3e736501a14bd4404264b87e6d31c1",
+    "files_sha256": {
+      "area_seeds_ranks.npz": "771cefc51361fa6a164d11f5249c5f8830dbc7bdcae45d34651854e98d10fcf6",
+      "area_seeds_report.json": "08a49b4af07ef91e3e7e024dec8c176296ec63b8bfb50f38073d9e24d2bcc631"
+    },
+    "gpu": "Tesla T4",
+    "torch": "2.11.0+cu130",
+    "elapsed_seconds": 2338.751443438,
+    "updates": 120400,
+    "presentations": 2408000,
+    "designs": {
+      "NEON": "cb6ea6eb96dd555807ab5aa1104ae3c2b15cb433ce4038a6d2237510ef4637e1",
+      "NWCA": "bd9b8419e5b0f468d09294dcccd643a989a1e0f8bfe029659defe344e8a7f707"
+    }
+  },
+  "replayed_fits": 4,
+  "exact_replay_lists": 604,
+  "original_fits": 300,
+  "new_fits": 1200,
+  "optimizer_seeds": [
+    20261129,
+    20261130,
+    20261201,
+    20261202,
+    20261203
+  ],
+  "matched_lists_per_seed": 40400,
+  "matched_lists_total": 202000
+}

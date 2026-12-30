@@ -1,0 +1,22 @@
+{
+  "study": "geolifeclef_area_seeds_v1",
+  "role": "exploratory_seed_sensitivity_on_inspected_sites",
+  "config_sha256": "bc85be4952df082e3e202c43da292e54009c95a7288e388f385d42c60b268bfb",
+  "protocol_sha256": "b0f262d7bd5422c0e8a9e010a0cedbcfcffb7b221cf2031672181e9b63cc38a8",
+  "validation_sha256": "2465cb1c906b7042db0caf924f9a5703c52d585a8daacb8dc02963324a930ced",
+  "reference_5a_sha256": "b0d946df08d47cbb8041b5fb356ad7f7e242ae5e67f58537686f4ef68d5e1f33",
+  "seeds": [
+    20261129,
+    20261130,
+    20261201,
+    20261202,
+    20261203
+  ],
+  "replicates_per_study": 50000,
+  "original_effects_verified": 5,
+  "tables": {
+    "draws_v1.csv": "9df78f833b212681a405fa46df57f69333a1d55db90b8ff9b50488559a70a777",
+    "by_seed_v1.csv": "096f6b5ca950c25d39f03616702e4a1a3a09780664f7d81374b7eb75067ec3df",
+    "effects_v1.csv": "43886729fe9e22e4b1c0e9ce9659e93cb80f40d6bb5111dd43af7d3ebcb30ed0"
+  }
+}

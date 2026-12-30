@@ -219,3 +219,73 @@ def test_repeated_optimizer_scores_leave_bootstrap_unchanged():
     assert summary["seed_sd"] == pytest.approx(0)
     for k in ("low", "high", "adjusted_low", "adjusted_high"):
         assert summary[k] == pytest.approx(summary["resampled_" + k])
+
+
+def test_public_report_validates_pairing_and_point_estimates(tmp_path, monkeypatch):
+    """Reuse only 5A values as a software fixture, never as new observations."""
+    from io import StringIO
+    import pandas as pd
+    import report_geolifeclef_area_seeds as report
+    from run_geolifeclef_sampling import as_csv
+    from score_geolifeclef_area_seeds import summarize, seed_weights
+
+    cfg = json.loads(CONFIG.read_text())
+    prior = pd.read_csv(REF.parent / "paired_draws_v1.csv")
+    prior = prior.rename(columns={"seed": "allocation_seed"})
+    draws = pd.concat(
+        [prior.assign(training_seed=s) for s in [cfg["original_seed"], *cfg["new_seeds"]]]
+    )
+    prior = prior.rename(columns={"allocation_seed": "seed"})
+    summary = json.loads(REF.read_text())
+    inter = pd.read_csv(REF.parent / "effects_v1.csv").set_index("contrast")
+    weights = seed_weights(cfg)
+    rows, pooled = [], []
+    for metric in ("supervised", "interaction"):
+        for k in cfg[metric + "_family"]:
+            old = (
+                summary["cohorts"][k]["components"]["supervised_gain"]
+                if metric == "supervised"
+                else inter.loc[k]
+            )
+            rep = np.broadcast_to(
+                np.linspace(old["low"], old["high"], len(weights)), (5, len(weights))
+            )
+            one, two = summarize(cfg, metric, k, np.full(5, old["mean"]), rep, weights)
+            rows.extend(one)
+            pooled.append(two)
+    raw, effects = report.check_summaries(
+        draws,
+        pd.read_csv(StringIO(as_csv(rows))),
+        pd.read_csv(StringIO(as_csv(pooled))),
+        prior,
+        cfg,
+    )
+    monkeypatch.setattr(report, "OUT", tmp_path)
+    report.plot(raw, effects)
+    assert (tmp_path / "seeds_v1.png").read_bytes().startswith(b"\x89PNG")
+    by_seed = pd.read_csv(StringIO(as_csv(rows)))
+    summary = pd.read_csv(StringIO(as_csv(pooled)))
+    broken = draws.copy()
+    broken.loc[broken.training_seed == cfg["new_seeds"][0], "distance_dense"] += 0.01
+    with pytest.raises(AssertionError):
+        report.check_summaries(broken, by_seed, summary, prior, cfg)
+    summary.loc[0, "seed_sd"] = 0.2
+    with pytest.raises(AssertionError):
+        report.check_summaries(draws, by_seed, summary, prior, cfg)
+
+
+def test_published_seed_summary_preserves_both_original_decisions():
+    from report_geolifeclef_area_seeds import verify
+
+    raw, effects = verify()
+    assert len(raw) == 25
+    neon, wet = [effects.loc["supervised", name] for name in ("NEON", "NWCA")]
+    assert neon.meets_original_rule == 5 and wet.meets_original_rule == 0
+    assert neon.minimum > 0.01 > wet.maximum > wet.minimum > 0
+    assert neon.resampled_adjusted_low > 0
+    assert wet.adjusted_low > 0 > wet.resampled_adjusted_low
+    assert effects.loc[("interaction", "NWCA"), "resampled_adjusted_low"] > 0
+    for key in ["NEON", "NWCA_minus_NEON"]:
+        r = effects.loc["interaction", key]
+        assert r.adjusted_low < 0 < r.adjusted_high
+        assert r.resampled_adjusted_low < 0 < r.resampled_adjusted_high

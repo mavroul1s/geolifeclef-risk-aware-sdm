@@ -25,6 +25,11 @@ The secondary distance rule gained 0.016129 F1.
 In the exploratory [Experiment 5A](docs/geolifeclef_area_interaction_v1_results.md),
 wider sampling benefited the distance rule by 0.013562 F1 more than the
 supervised model on wetlands. The difference on NEON was inconclusive.
+In [Experiment 5B](docs/geolifeclef_area_seeds_v1_results.md), all five
+training seeds met the supervised target on NEON and none met it on
+wetlands. Mean gains were +0.015782 and +0.003941. The distance rule
+retained its advantage in wetland gains. The adjusted interval for
+the difference between studies included zero.
 
 **Distillation — 30 November 2026.** At 20,000 GeoLifeCLEF fitting surveys,
 the climate-and-soil student scores .29843 source development F1, compared

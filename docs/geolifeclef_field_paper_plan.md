@@ -1,8 +1,8 @@
 # Field inventory paper · experiment plan
 
-**30 December 2026. All five original stages and the exploratory
-follow-up 5A are complete.** The
-equal-area allocation increased training coverage on NEON and NWCA.
+**30 December 2026. All five original stages and exploratory follow-ups
+5A and 5B are complete.** Wider sampling at equal area increased
+training coverage on NEON and NWCA.
 The supervised gain met the development criterion in NEON and missed
 it in the [independent wetland test](geolifeclef_nwca_v1_results.md).
 
@@ -19,7 +19,7 @@ unseen plots? How much of the result survives a matched-area comparison?
 | [3. Survey area and location count](geolifeclef_neon_area_v1_results.md) | Verified, primary development target met | At two hectares, 100 × 200 m² outscored 50 × 400 m² by 0.019102 F1 with equal updates. All 20 draws and 20 of 24 groups improved. |
 | [4. Independent geographic confirmation](geolifeclef_nwca_v1_results.md) | Verified, primary target missed | Across 204 held-out wetland sites, supervised F1 changed by +0.002567 [−0.001496, +0.006541]. The distance baseline gained +0.016129. |
 | [5A. Which predictor gains more?](geolifeclef_area_interaction_v1_results.md) | Verified, exploratory | Distance gained 0.013562 more F1 than supervision on NWCA. On NEON the difference was −0.007500 with an interval spanning zero. |
-| [5B. Training seeds](geolifeclef_area_seeds_v1.md) | Submitted, results pending | Keep each site's sampling allocation fixed and repeat training with four new seeds in both studies. Compare with the original seed. |
+| [5B. Training seeds](geolifeclef_area_seeds_v1_results.md) | Verified, exploratory | Supervised F1 gained 0.015782 on NEON and 0.003941 on NWCA. All five seeds met the NEON target and none met the wetland target. |
 
 ## 2B · Is the extra coverage usable?
 
@@ -114,12 +114,18 @@ because both outcomes were known before we chose the comparison.
 
 ## 5B · Does the training seed change the conclusion?
 
-The [frozen protocol](geolifeclef_area_seeds_v1.md) specifies one
-[offline T4 notebook](../notebooks/geolifeclef_area_seeds_v1.ipynb).
-It adds four training seeds and repeats four reference fits as checks.
-The analysis keeps all 70 allocation draws, the same source model and
-the matched training budgets. Report the individual gains as well as
-the average and retain the original independent decision.
+The [offline T4 notebook](../notebooks/geolifeclef_area_seeds_v1.ipynb)
+added four training seeds under the [fixed protocol](geolifeclef_area_seeds_v1.md).
+All 604 lists in four reference fits matched the archives. The
+[five-seed analysis](geolifeclef_area_seeds_v1_results.md) retained the
+same 70 allocation draws, source model and matched training budgets.
+
+All five NEON gains exceeded +0.01 and had positive 95% lower bounds.
+The largest NWCA gain was +0.005804. The wetland advantage of the
+distance gain over the supervised gain remained positive at +0.012188
+[+0.004612, +0.020165] after adjustment and seed resampling. The
+difference between studies was +0.016368 [−0.002970, +0.037737].
+Treat the difference between studies as uncertain in the manuscript.
 
 ## Manuscript readiness
 
@@ -134,7 +140,7 @@ the average and retain the original independent decision.
   of plots from actual field costs. Report geographic losses as well as
   averages. Update the literature comparison, check data and code release
   permissions, rerun verification and obtain author review.
-- **Scope.** The original plan is complete. The 5B follow-up tests
+- **Scope.** The original plan is complete. The 5B follow-up tested
   sensitivity to training seeds on previously inspected sites.
   A new model selected on these outcomes would require fresh
   geography for confirmation.
