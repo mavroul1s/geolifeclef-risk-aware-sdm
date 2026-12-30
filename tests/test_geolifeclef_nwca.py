@@ -233,3 +233,16 @@ def test_reading_test_without_prediction_lock_fails(monkeypatch, tmp_path):
     monkeypatch.setattr(source, "SEAL", tmp_path / "absent.json")
     with pytest.raises(FileNotFoundError):
         source.read_role("test")
+
+
+def test_public_draw_receipts_reproduce_decision():
+    from report_geolifeclef_nwca import verify
+
+    development, external = verify()
+    assert len(development[development.primary]) == 1
+    primary = external.loc["supervised_wide_minus_dense"]
+    assert primary["mean"] == pytest.approx(0.00256696177694)
+    assert primary.crossed_low < 0 < primary.crossed_high < 0.01
+    assert not primary.passes_target
+    assert primary.positive + primary.negative == 50
+    assert primary.groups_improved + primary.groups_worse + primary.groups_tied == 104

@@ -1,0 +1,49 @@
+{
+  "study": "geolifeclef_nwca_v1",
+  "protocol_sha256": "70c1e12c51480678d390231b6b749635bd7cbaabc632738f4ff0d69249af7295",
+  "config_sha256": "d0084de23e2fabb5af84f610ca2a2fb0e9c7fe7df0a9ba0673d02b9fcf26e2dd",
+  "cohort_sha256": "23784d6e69b4dfa538af98a93ecb06b3aff56ecd61ed36896819402e2c6bac7c",
+  "adaptation_sha256": "5a8edbeb82c87b653421c705864ab596b0d96ad6ef65b4533bc6e878344f568a",
+  "prediction_lock_sha256": "19f869587f87585bdd96d8c32859b160b652e80a7abeb0daf2c01246e34ec6db",
+  "test_sites": 204,
+  "test_groups": 104,
+  "test_area_per_site_m2": 500,
+  "test_inventory": {
+    "distinct_plot_species": 19283,
+    "distinct_site_species": 7184,
+    "distinct_species": 1746,
+    "empty_five_plot_sites": 0,
+    "resolved_positive_rows": 19289,
+    "unresolved_or_excluded_positive": 1879,
+    "zero_cover": 18872
+  },
+  "bootstrap_draws": 50000,
+  "paired_draws": 50,
+  "independent_set_score_checks": 61200,
+  "sensitivity": {
+    "supervised": {
+      "equal_group_mean": 0.0011341693584840475,
+      "omit_one_test_group_min": 0.0018852577184017326,
+      "omit_one_test_group_max": 0.0030920564166706664,
+      "omissions_below_zero": 0
+    },
+    "distance": {
+      "equal_group_mean": 0.017625212238518657,
+      "omit_one_test_group_min": 0.014217241575814877,
+      "omit_one_test_group_max": 0.017064906787831416,
+      "omissions_below_zero": 0
+    },
+    "frequency": {
+      "equal_group_mean": 0.00196582102162678,
+      "omit_one_test_group_min": 0.0014998345535330185,
+      "omit_one_test_group_max": 0.0019002965062570375,
+      "omissions_below_zero": 0
+    }
+  },
+  "replication_passed": false,
+  "tables": {
+    "field_draws.csv": "2173deda7cfd941a33a0c4183cb1931e237e28f96085ca44612b1e8f4ed225f9",
+    "field_scores.csv": "17c9efa220832ac448d217832d2b633704256f7105371f9c4499f60d921ae1f0",
+    "field_comparisons.csv": "ab59dc9f5300e11c6781869ad0e4c4c8a97dc25d58264128c6260228572290b9"
+  }
+}

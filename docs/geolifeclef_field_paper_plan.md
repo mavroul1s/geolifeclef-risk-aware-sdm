@@ -1,9 +1,9 @@
 # Field inventory paper · experiment plan
 
-**30 December 2026. Four stages verified. Experiment 4 submitted.**
-The equal-area allocation met the primary development criterion in NEON.
-The [US wetland cohort](geolifeclef_nwca_v1_data.md) passed admission.
-The independent test has 204 sites in 104 held-out geographic groups.
+**30 December 2026. All five planned stages are complete.** The
+equal-area allocation increased training coverage on NEON and NWCA.
+The supervised gain met the development criterion in NEON and missed
+it in the [independent wetland test](geolifeclef_nwca_v1_results.md).
 
 **Question.** With a fixed number of plant inventories, does balancing the
 number of surveyed plots across geographic groups increase the set of
@@ -16,7 +16,7 @@ unseen plots? How much of the result survives a matched-area comparison?
 | [2A. Geographic coverage](geolifeclef_sampling_v1_results.md) | Verified | Spread increased exposure over Stratified by 1.915 and 2.284 percentage points across the 20 matched half samples. Carry every paired seed to 2B. |
 | [2B. Prediction quality](geolifeclef_sampling_transfer_v1_results.md) | Verified, primary target missed | Supervised F1 gained 0.00668 on AusPlots and 0.00074 on NEON. Both intervals include zero. Keep the geographic control in the next study. |
 | [3. Survey area and location count](geolifeclef_neon_area_v1_results.md) | Verified, primary development target met | At two hectares, 100 × 200 m² outscored 50 × 400 m² by 0.019102 F1 with equal updates. All 20 draws and 20 of 24 groups improved. |
-| [4. Independent geographic confirmation](geolifeclef_nwca_v1.md) | Admitted, GPU result pending | Test the equal-area contrast in EPA NWCA with 50 paired allocations. Keep the 204 test inventories closed until all predictions are fixed. |
+| [4. Independent geographic confirmation](geolifeclef_nwca_v1_results.md) | Verified, primary target missed | Across 204 held-out wetland sites, supervised F1 changed by +0.002567 [−0.001496, +0.006541]. The distance baseline gained +0.016129. |
 
 ## 2B · Is the extra coverage usable?
 
@@ -84,22 +84,28 @@ lacked exact dates. AusPlots and NEON remain development data.
    At the NEON reference gain, estimated pass probability was 98.9%.
    At a true 0.01 gain, the estimated probability was 50%.
 3. The [offline notebook](../notebooks/geolifeclef_nwca_v1.ipynb)
-   has no test labels. Lock the 100 fitted predictions and 200 controls,
-   then score once. The sole primary target requires a supervised mean
-   advantage of at least 0.01 with a positive lower 95% endpoint.
+   ran without test labels. The [prediction lock](../results/geolifeclef_nwca/prediction_lock_v1.json)
+   covered all 100 model and 200 control predictions before test access.
+   The [primary gain](geolifeclef_nwca_v1_results.md) was below 0.01 and
+   the lower 95% endpoint was negative. Although eligibility rose by 9.78
+   percentage points, the model gained only 7.10 net hits per draw.
+   The positive distance result is secondary.
+
+![Supervised and baseline allocation effects](../results/geolifeclef_nwca/field_v1.png)
 
 ## Manuscript readiness
 
-- **Can start now.** Methods, sampling diagrams, cohort table, analysis of
-  lost and gained hits, frequency definitions and geographic availability.
+- **Draft now.** Lead with the gap between species eligibility and realized
+  F1. Include the sampling diagrams, cohort table, analysis of lost and
+  gained hits, frequency definitions and geographic availability.
   Keep [failed supervised-transfer and distillation criteria](thesis_paper_status.md)
   visible. No leaderboard submission is needed.
-- **Before submission.** Complete stage 4, or document why no suitable
-  cohort was available and narrow the claims. Distinguish exposure from
+- **Before submission.** Keep the missed independent criterion visible
+  in the abstract, results and conclusions. Distinguish exposure from
   measured F1, training frequency from survey frequency, and the number
   of plots from actual field costs. Report geographic losses as well as
   averages. Update the literature comparison, check data and code release
   permissions, rerun verification and obtain author review.
-- **Scope.** No additional architecture search is required for this plan.
-  A negative result can complete a stage. Independent confirmation is
-  required to claim that the finding replicated on new geography.
+- **Scope.** No planned experiment remains. Report the independent
+  result even though the primary target failed. A new model selected
+  on these outcomes would require fresh geography for confirmation.
