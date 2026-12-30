@@ -5,7 +5,7 @@ All five original stages of the [field paper plan](docs/geolifeclef_field_paper_
 are complete. The 288 AusPlots and 500 NEON plots served development.
 The independent test used 204 held-out US wetland sites.
 
-**Field sampling — 30 December 2026.** Expanding the training vocabulary
+**Field sampling — 31 December 2026.** Expanding the training vocabulary
 reduced plot F1 in [Experiment 1](docs/geolifeclef_fewshot_v1_results.md).
 With half the inventories, [Experiment 2A](docs/geolifeclef_sampling_v1_results.md)
 found that balancing the number of plots across geographic groups increased
@@ -30,6 +30,11 @@ training seeds met the supervised target on NEON and none met it on
 wetlands. Mean gains were +0.015782 and +0.003941. The distance rule
 retained its advantage in wetland gains. The adjusted interval for
 the difference between studies included zero.
+In [Experiment 5C](docs/geolifeclef_area_hybrid_v1_results.md), the
+equal-weight hybrid trailed the distance rule on mean F1 in both
+layouts on both datasets. The losses were clear on wetlands and
+uncertain on NEON. Using the correct site's neural list improved
+the hybrid over a control using other sites' predictions.
 
 **Distillation — 30 November 2026.** At 20,000 GeoLifeCLEF fitting surveys,
 the climate-and-soil student scores .29843 source development F1, compared

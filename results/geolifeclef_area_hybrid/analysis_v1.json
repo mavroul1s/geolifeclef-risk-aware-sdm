@@ -1,0 +1,23 @@
+{
+  "study": "geolifeclef_area_hybrid_v1",
+  "role": "exploratory_fixed_rank_fusion",
+  "protocol_sha256": "37c050ca4641ebf5e096de9b257b1a0a0fedc0bc13c3d5ad84a73abf979bed27",
+  "config_sha256": "ffa5f0b849e196689bc8410b225af59361f7f7401265cdf5becc32e6699a8ad4",
+  "analysis_5b_sha256": "384147e7a2f0766242d9dca86d32b6a6310e29739aca3b9e3d818cf294d618b0",
+  "validation_sha256": "f7dec09ef58437d4fd53869067b49a1cf1670ee7216e61a35f27cb479305e266",
+  "replicates_per_study": 50000,
+  "verified_reference_draws": 350,
+  "training_seeds": [
+    20261129,
+    20261130,
+    20261201,
+    20261202,
+    20261203
+  ],
+  "consistent_improvement": false,
+  "tables": {
+    "draws_v1.csv": "f357ad362da3eb70333c9d242c6bee7a75da4b2409cf42c7c99b6edae9767cf9",
+    "by_seed_v1.csv": "4f76a93c96b63536dfc2b8963ebfac45d63d70be2bc3df12d4835f6f02cb6333",
+    "effects_v1.csv": "a5636eec393dcd05e0df6ac339348574005c80690454ef718dab809b64994558"
+  }
+}

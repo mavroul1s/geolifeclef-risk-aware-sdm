@@ -1,7 +1,7 @@
 # Field inventory paper · experiment plan
 
-**30 December 2026. All five original stages and exploratory follow-ups
-5A and 5B are complete.** Wider sampling at equal area increased
+**31 December 2026. All five original stages and exploratory follow-ups
+5A through 5C are complete.** Wider sampling at equal area increased
 training coverage on NEON and NWCA.
 The supervised gain met the development criterion in NEON and missed
 it in the [independent wetland test](geolifeclef_nwca_v1_results.md).
@@ -20,7 +20,7 @@ unseen plots? How much of the result survives a matched-area comparison?
 | [4. Independent geographic confirmation](geolifeclef_nwca_v1_results.md) | Verified, primary target missed | Across 204 held-out wetland sites, supervised F1 changed by +0.002567 [−0.001496, +0.006541]. The distance baseline gained +0.016129. |
 | [5A. Which predictor gains more?](geolifeclef_area_interaction_v1_results.md) | Verified, exploratory | Distance gained 0.013562 more F1 than supervision on NWCA. On NEON the difference was −0.007500 with an interval spanning zero. |
 | [5B. Training seeds](geolifeclef_area_seeds_v1_results.md) | Verified, exploratory | Supervised F1 gained 0.015782 on NEON and 0.003941 on NWCA. All five seeds met the NEON target and none met the wetland target. |
-| [5C. Geographic and neural predictions](geolifeclef_area_hybrid_v1.md) | Submitted, results pending | Test one fixed hybrid against distance for both layouts in each study. Check whether using the correct site's neural list helps. |
+| [5C. Geographic and neural predictions](geolifeclef_area_hybrid_v1_results.md) | Verified, exploratory target missed | Distance led on mean F1 in all four settings. Matching each site's neural predictions improved the hybrid over the shifted control. |
 
 ## 2B · Is the extra coverage usable?
 
@@ -130,13 +130,19 @@ Treat the difference between studies as uncertain in the manuscript.
 
 ## 5C · Does adding satellite predictions improve the geographic rule?
 
-The [fixed comparison](geolifeclef_area_hybrid_v1.md) combines the
-archived rankings at equal weight. It keeps all five training seeds,
-the original list lengths and both layouts. The
-[T4 notebook](../notebooks/geolifeclef_area_hybrid_v1.ipynb) uses
-anonymous overlap positions. Scoring stays local. A secondary control
-pairs each site with neural rankings from eight other sites evaluated
-by the same model.
+The [fixed comparison](geolifeclef_area_hybrid_v1.md) combined the
+archived rankings at equal weight across all five training seeds.
+The [T4 notebook](../notebooks/geolifeclef_area_hybrid_v1.ipynb)
+used anonymous overlap positions. A local sort reproduced all
+1,818,000 GPU decisions.
+
+The [hybrid](geolifeclef_area_hybrid_v1_results.md) trailed distance
+by 0.008057 and 0.005434 on NEON (Dense and Wide). Both adjusted
+intervals included zero. On NWCA it trailed by 0.019395 and 0.024975
+with both adjusted intervals below zero. In every setting the hybrid
+lost more correct species than it added. It still benefited from
+matching the neural list to the right site, compared with using
+predictions from eight other sites evaluated by the same model.
 
 ## Manuscript readiness
 
@@ -151,7 +157,7 @@ by the same model.
   of plots from actual field costs. Report geographic losses as well as
   averages. Update the literature comparison, check data and code release
   permissions, rerun verification and obtain author review.
-- **Scope.** The original plan is complete. The 5B follow-up tested
-  sensitivity to training seeds on previously inspected sites.
+- **Scope.** The original plan and the three follow-ups are complete.
+  The seed and hybrid checks reused previously inspected sites.
   A new model selected on these outcomes would require fresh
   geography for confirmation.

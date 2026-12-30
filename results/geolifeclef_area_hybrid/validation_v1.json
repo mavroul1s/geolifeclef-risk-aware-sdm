@@ -1,0 +1,26 @@
+{
+  "study": "geolifeclef_area_hybrid_v1",
+  "protocol_sha256": "37c050ca4641ebf5e096de9b257b1a0a0fedc0bc13c3d5ad84a73abf979bed27",
+  "config_sha256": "ffa5f0b849e196689bc8410b225af59361f7f7401265cdf5becc32e6699a8ad4",
+  "analysis_5b_sha256": "384147e7a2f0766242d9dca86d32b6a6310e29739aca3b9e3d818cf294d618b0",
+  "overlap_sha256": "87cf19df25cfba997c3048c816cf819257614a4d37aaa5e01098f34c5bed32d3",
+  "remote": {
+    "kernel": "nmavros/glc25-5c-area-hybrid-v1-20261230",
+    "version": 1,
+    "private": true,
+    "offline": true,
+    "source_sha256": "7ffb18e9e1581908c739a7e135bb895811fc83d0f2459e8739341579f20bb29a",
+    "files_sha256": {
+      "hybrid_masks.npz": "c38e079e663702a9d4b46f197d92ded5e91939fe28bf70f6e43fe7fd559d7cd9",
+      "hybrid_report.json": "4c137e954d877091c7fa4649ef68ec2597dc7ef4ae3b73c481790de3e5ac3e5d"
+    },
+    "gpu": "Tesla T4",
+    "torch": "2.11.0+cu130",
+    "elapsed_seconds": 4.592723348999982,
+    "cuda_rows": 1818000
+  },
+  "matched": 202000,
+  "controls": 1616000,
+  "cpu_matches": 1818000,
+  "new_fits": 0
+}

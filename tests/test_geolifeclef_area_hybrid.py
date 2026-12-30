@@ -180,3 +180,42 @@ def test_fixed_comparison_families_and_seed_resampling():
     assert effects[-1]["mean"] == pytest.approx(
         data["wide"]["hybrid"].mean() - data["dense"]["hybrid"].mean()
     )
+
+
+def test_public_5c_estimates_and_intervals():
+    from report_geolifeclef_area_hybrid import ORDER, verify
+
+    means, effects = verify()
+    assert len(effects) == 14
+    for name, layout in ORDER:
+        v = means.loc[name, layout]
+        assert v.distance > v.hybrid > v.supervised
+        assert v.lost_hits > v.added_hits
+        primary = effects.loc[name, layout, "hybrid_minus_distance"]
+        assert primary.negative_seeds == 5
+        assert primary.adjusted_low < 0 and primary.resampled_adjusted_low < 0
+        assert (primary.adjusted_high < 0) == (name == "NWCA")
+        assert (primary.resampled_adjusted_high < 0) == (name == "NWCA")
+        shifted = effects.loc[name, layout, "matched_minus_swapped"]
+        assert shifted.positive_seeds == 5 and shifted.adjusted_low > 0
+        assert shifted.resampled_adjusted_low > 0
+
+
+def test_public_5c_detects_inconsistent_controls_and_draws():
+    import pandas as pd
+    from report_geolifeclef_area_hybrid import OUT, check_summaries
+
+    old = pd.read_csv(OUT.parent / "geolifeclef_area_seeds/draws_v1.csv")
+    seeds = sorted(old.training_seed.unique())
+    draws = pd.read_csv(OUT / "draws_v1.csv")
+    by_seed = pd.read_csv(OUT / "by_seed_v1.csv")
+    effects = pd.read_csv(OUT / "effects_v1.csv")
+    for col in ("distance", "supervised", "hybrid", "swapped"):
+        bad = draws.copy()
+        bad.loc[0, col] += 0.01
+        with pytest.raises(AssertionError):
+            check_summaries(bad, by_seed, effects, old, seeds)
+    bad = draws.copy()
+    bad.loc[0, "added_hits"] = 100
+    with pytest.raises(ValueError, match="hit counts"):
+        check_summaries(bad, by_seed, effects, old, seeds)
