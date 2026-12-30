@@ -5,6 +5,7 @@ import json
 from itertools import product
 
 import nbformat
+import numpy as np
 import pytest
 
 import run_geolifeclef_area_seeds as train
@@ -120,3 +121,101 @@ def test_training_fails_closed_without_gpu(monkeypatch):
     monkeypatch.setattr(train.torch.cuda, "is_available", lambda: False)
     with pytest.raises(ValueError, match="T4"):
         train.seed_run({})
+
+
+def test_reference_runs_cannot_be_substituted():
+    from validate_geolifeclef_area_seeds import match_replay
+
+    rank = np.array([[5, 2], [8, 1]], dtype=np.int16)
+    match_replay(rank, {"x": 1}, rank.copy(), {"x": 1})
+    with pytest.raises(AssertionError, match="ranking changed"):
+        match_replay(rank[::-1], {}, rank, {})
+    with pytest.raises(ValueError, match="metadata differ"):
+        match_replay(rank, {"x": 1}, rank, {"x": 2})
+
+
+def test_replay_maps_partial_adaptation_vocabulary_and_site_order():
+    from score_geolifeclef_area_seeds import indexed_scores
+
+    truth = np.eye(4, dtype=bool)[[3, 1]]
+    ids = np.array([1, 3])
+    original = np.array([[0], [1]])
+    predictions = {
+        11: {"wide": original, "dense": original[::-1]},
+        12: {"wide": original[::-1], "dense": original},
+    }
+
+    def locate(draw, arm, test):
+        return arm
+
+    def remap(a):
+        return ids[a]
+
+    blocks = [
+        (7, arm, np.array([1, 0]), 1, ids, None, ids[calls])
+        for arm, calls in predictions[11].items()
+    ]
+    wide, dense = indexed_scores(truth, [7], blocks, predictions, locate, remap)
+    np.testing.assert_array_equal(wide[:, 0], [[1, 1], [0, 0]])
+    np.testing.assert_array_equal(dense[:, 0], [[0, 0], [1, 1]])
+    with pytest.raises(ValueError, match="Unpaired"):
+        indexed_scores(truth, [7], blocks[:1], predictions, locate, remap)
+    with pytest.raises(ValueError, match="Duplicate"):
+        indexed_scores(truth, [7], blocks + blocks[:1], predictions, locate, remap)
+
+
+def test_matching_optimizer_indices_across_studies_and_layouts():
+    from score_geolifeclef_area_seeds import paired_bootstrap, seed_weights, summarize, limits
+
+    _, p = notebook()
+    config = {**p, "bootstrap_draws": 401}
+    rng = np.random.default_rng(42)
+    groups = np.array([0, 1, 1, 2])
+    gain = rng.normal(size=(5, 3, 4))
+    a = paired_bootstrap(groups, gain, 401, 12)
+    b = paired_bootstrap(groups, 2 * gain + 0.2, 401, 12)
+    w = seed_weights(config)
+    deltas = [j - i for i, j in zip(a, b, strict=True)]
+    np.testing.assert_allclose(deltas[0], gain.mean((1, 2)) + 0.2)
+    per, pooled = summarize(config, "interaction", "NWCA_minus_NEON", *deltas, w)
+    assert len(per) == 5 and all(x["meets_original_rule"] is None for x in per)
+    second = []
+    for i, probabilities in enumerate(w):
+        seeds = np.repeat(np.arange(5), np.rint(probabilities * 5).astype(int))
+        second.append(np.mean(b[1][seeds, i] - a[1][seeds, i]))
+    np.testing.assert_allclose(
+        [pooled["resampled_adjusted_low"], pooled["resampled_adjusted_high"]],
+        limits(second, 0.05 / 3),
+    )
+
+
+def test_direction_rule_and_practical_target_separated():
+    from score_geolifeclef_area_seeds import seed_weights, summarize
+
+    _, p = notebook()
+    cfg = {**p, "bootstrap_draws": 100}
+    v = np.array([0.02, 0.01, 0.009, -0.001, 0.03])
+    samples = np.repeat(v[:, None], 100, axis=1)
+    samples[0, :20] = -0.001
+    detail, summary = summarize(cfg, "supervised", "NEON", v, samples, seed_weights(cfg))
+    assert summary["reaches_margin"] == 3 and summary["positive"] == 4
+    assert summary["meets_original_rule"] == 2 and not summary["consistent_direction"]
+    assert summary["new_seeds_mean"] == pytest.approx(v[1:].mean())
+    assert summary["seed_sd"] == pytest.approx(v.std(ddof=1))
+    assert detail[0]["meets_original_rule"] is False
+    assert detail[1]["meets_original_rule"] is True
+
+
+def test_repeated_optimizer_scores_leave_bootstrap_unchanged():
+    from score_geolifeclef_area_seeds import paired_bootstrap, seed_weights, summarize
+
+    _, p = notebook()
+    cfg = {**p, "bootstrap_draws": 100}
+    groups = np.array([4, 8, 8, 9, 10])
+    scores = np.arange(20).reshape(4, 5) / 100
+    values, samples = paired_bootstrap(groups, np.stack([scores] * 5), 100, 17)
+    _, summary = summarize(cfg, "supervised", "NWCA", values, samples, seed_weights(cfg))
+    assert summary["consistent_direction"]
+    assert summary["seed_sd"] == pytest.approx(0)
+    for k in ("low", "high", "adjusted_low", "adjusted_high"):
+        assert summary[k] == pytest.approx(summary["resampled_" + k])

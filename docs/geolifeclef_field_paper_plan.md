@@ -19,6 +19,7 @@ unseen plots? How much of the result survives a matched-area comparison?
 | [3. Survey area and location count](geolifeclef_neon_area_v1_results.md) | Verified, primary development target met | At two hectares, 100 × 200 m² outscored 50 × 400 m² by 0.019102 F1 with equal updates. All 20 draws and 20 of 24 groups improved. |
 | [4. Independent geographic confirmation](geolifeclef_nwca_v1_results.md) | Verified, primary target missed | Across 204 held-out wetland sites, supervised F1 changed by +0.002567 [−0.001496, +0.006541]. The distance baseline gained +0.016129. |
 | [5A. Which predictor gains more?](geolifeclef_area_interaction_v1_results.md) | Verified, exploratory | Distance gained 0.013562 more F1 than supervision on NWCA. On NEON the difference was −0.007500 with an interval spanning zero. |
+| [5B. Training seeds](geolifeclef_area_seeds_v1.md) | Submitted, results pending | Keep each site's sampling allocation fixed and repeat training with four new seeds in both studies. Compare with the original seed. |
 
 ## 2B · Is the extra coverage usable?
 
@@ -111,6 +112,15 @@ The studies differed in test area and geographic design. Only the
 distance rule used query coordinates. Keep this analysis exploratory
 because both outcomes were known before we chose the comparison.
 
+## 5B · Does the training seed change the conclusion?
+
+The [frozen protocol](geolifeclef_area_seeds_v1.md) specifies one
+[offline T4 notebook](../notebooks/geolifeclef_area_seeds_v1.ipynb).
+It adds four training seeds and repeats four reference fits as checks.
+The analysis keeps all 70 allocation draws, the same source model and
+the matched training budgets. Report the individual gains as well as
+the average and retain the original independent decision.
+
 ## Manuscript readiness
 
 - **Draft now.** Lead with the gap between species eligibility and realized
@@ -124,7 +134,7 @@ because both outcomes were known before we chose the comparison.
   of plots from actual field costs. Report geographic losses as well as
   averages. Update the literature comparison, check data and code release
   permissions, rerun verification and obtain author review.
-- **Scope.** The original plan is complete. A proposed 5B could check
-  sensitivity to optimizer seeds while holding allocations fixed.
-  It has not been run. A new model selected on these outcomes would
-  require fresh geography for confirmation.
+- **Scope.** The original plan is complete. The 5B follow-up tests
+  sensitivity to training seeds on previously inspected sites.
+  A new model selected on these outcomes would require fresh
+  geography for confirmation.
