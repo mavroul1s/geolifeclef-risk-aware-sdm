@@ -98,3 +98,85 @@ def test_control_permutations_preserve_membership_and_exclude_self():
     assert not np.array_equal(x, donor_indices(14, 3, cfg))
     with pytest.raises(ValueError, match="distinct"):
         donor_indices(8, 3, cfg)
+
+
+def paired_block():
+    cfg = config()
+    n, k = 12, 5
+    rng = np.random.default_rng(38)
+    geo = np.stack([rng.choice(21, k, replace=False) for _ in range(n)])
+    net = np.stack([rng.choice(21, k, replace=False) for _ in range(n * 5)]).reshape(5, n, k)
+    return Block("NEON", 4, "wide", np.arange(n), geo, net, donor_indices(n, 0, cfg))
+
+
+def test_cpu_species_sort_matches_gpu_method_and_survives_shuffle():
+    from validate_geolifeclef_area_hybrid import align, reference
+
+    b = paired_block()
+    x = encode(b)
+    masks = fuse(torch.tensor(x, dtype=torch.long)).numpy()
+    np.testing.assert_array_equal(reference(b).reshape(-1, 2), masks)
+    cfg = {**config(), "counts": {"k5": len(x)}, "widths": [5]}
+
+    class Archive(dict):
+        files = ["k5"]
+
+    archive = Archive(k5=masks[permutation(len(x), 5, cfg)])
+    np.testing.assert_array_equal(align([b], archive, cfg)[0], reference(b))
+    archive["k5"][3, 0] ^= 1
+    with pytest.raises(AssertionError, match="decisions differ"):
+        align([b], archive, cfg)
+
+
+def test_added_and_removed_true_species_reconcile_with_literal_lists():
+    from validate_geolifeclef_area_hybrid import reference
+    from score_geolifeclef_area_hybrid import block_scores
+
+    b = paired_block()
+    truth = np.random.default_rng(257).random((len(b.rows), 21)) < 0.24
+    masks = reference(b)
+    values = block_scores(truth, b, masks)
+    for s, i in [(1, 4), (2, 8), (3, 2), (4, 7)]:
+        g = b.geo[i]
+        y = set(np.flatnonzero(truth[i]))
+        fs = []
+        for j in range(len(b.donors)):
+            n = b.neural[s, b.donors[j, i]]
+            a, d = literal(g, n)
+            chosen = {v for t, v in enumerate(g) if a & (1 << t)} | {
+                v for t, v in enumerate(n) if d & (1 << t)
+            }
+            fs.append(2 * len(chosen & y) / (len(g) + len(y)))
+            if j == 0:
+                assert values["replacements"][s, i] == len(set(g) - chosen)
+                assert values["lost_hits"][s, i] == len((set(g) - chosen) & y)
+                assert values["added_hits"][s, i] == len((chosen - set(g)) & y)
+        assert values["hybrid"][s, i] == pytest.approx(fs[0])
+        assert values["swapped"][s, i] == pytest.approx(np.mean(fs[1:]))
+    with pytest.raises(ValueError, match="length changed"):
+        block_scores(truth, b, np.zeros_like(masks))
+
+
+def test_fixed_comparison_families_and_seed_resampling():
+    from score_geolifeclef_area_hybrid import contrasts, summarize
+
+    p = {**config(), "bootstrap_draws": 401}
+    rng = np.random.default_rng(98)
+    weights = rng.multinomial(5, [0.2] * 5, size=401) / 5
+    data = {
+        layout: {k: rng.random((5, 3, 7)) for k in ["hybrid", "supervised", "distance", "swapped"]}
+        for layout in ("wide", "dense")
+    }
+    groups = np.array([0, 2, 2, 4, 5, 5, 5])
+    effects = []
+    for args in contrasts(data):
+        rows, r = summarize(p, list(range(5)), weights, groups, 78, "NEON", *args)
+        assert len(rows) == 5 and r["mean"] == pytest.approx(args[-1].mean())
+        assert r["adjusted_low"] <= r["low"] and r["high"] <= r["adjusted_high"]
+        assert r["resampled_adjusted_low"] <= r["resampled_low"]
+        effects.append(r)
+    for f, m in p["family_sizes"].items():
+        assert sum(r["family"] == f for r in effects) * 2 == m
+    assert effects[-1]["mean"] == pytest.approx(
+        data["wide"]["hybrid"].mean() - data["dense"]["hybrid"].mean()
+    )
