@@ -144,6 +144,17 @@ lost more correct species than it added. It still benefited from
 matching the neural list to the right site, compared with using
 predictions from eight other sites evaluated by the same model.
 
+## Figures for the field inventory paper
+
+The [figure collection and replay instructions](../results/geolifeclef_inventory_maps/README.md)
+cover the neural architecture, sampling design, allocation effects, species
+eligibility, record turnover and variation across training seeds. The
+[error maps](../results/geolifeclef_inventory_maps/inventory_errors_v1.png)
+show where the image model recovered, missed or added species relative to
+the field record. The [paired maps](../results/geolifeclef_inventory_maps/allocation_geography_v1.png)
+compare equal-area gains for both predictors. They aggregate site lists
+into cells of at least five sites. They cannot resolve species within pixels.
+
 ## Manuscript readiness
 
 - **Draft now.** Lead with the gap between species eligibility and realized
