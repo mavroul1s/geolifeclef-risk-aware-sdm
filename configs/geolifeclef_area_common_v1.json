@@ -1,0 +1,18 @@
+{
+  "study": "geolifeclef_area_common_v1",
+  "stage": "5D",
+  "role": "exploratory_shared_vocabulary_on_inspected_sites",
+  "analysis_5b_sha256": "384147e7a2f0766242d9dca86d32b6a6310e29739aca3b9e3d818cf294d618b0",
+  "seeds": [20261129, 20261130, 20261201, 20261202, 20261203],
+  "pairs": {"NEON": 100, "NWCA": 50},
+  "minimum_surplus": {"NEON": 95, "NWCA": 133},
+  "updates_per_fit": 100,
+  "presentations_per_fit": 2000,
+  "maximum_minutes": 90,
+  "bootstrap_draws": 50000,
+  "seed_bootstrap_stream": 2026123005,
+  "alpha": 0.05,
+  "primary_family": ["NEON", "NWCA"],
+  "change_family": ["NEON", "NWCA"],
+  "practical_gain": 0.01
+}
