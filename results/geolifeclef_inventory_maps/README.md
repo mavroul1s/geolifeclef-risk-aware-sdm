@@ -39,6 +39,47 @@ before layer normalization. The supervised field model fine-tunes the
 encoder and new local head together. The tensor shapes in the diagram
 are literal. Channel stacks, tokens and score bars are schematic.
 
+## What did the European image encoder see?
+
+The local paper illustrates three **original Sentinel-2 training windows**
+from Denmark, the Netherlands and France. For the three most represented
+countries we sorted the training surveys by numeric ID and selected the
+middle row, using the upper middle for even counts. The selection uses
+neither pixel values nor prediction accuracy. These are examples of input
+data. They provide no information about which pixels contain a species.
+
+The [source receipt](../geolifeclef_distillation/source_scale_v1.json)
+records native 64 × 64 four-band rasters at 10 m per pixel for the 20,000
+training surveys and 384 development surveys. Each patch spans 640 × 640 m.
+The [2025 task overview](https://ceur-ws.org/Vol-4038/paper_234.pdf)
+describes the four optical bands. We use the geometry of the actual
+Kaggle TIFFs for this study.
+
+To reproduce the plate, use the authorized
+[GeoLifeCLEF 2025 files](https://www.kaggle.com/competitions/geolifeclef-2025/data)
+with `data/raw/GLC25_PA_metadata_train.csv` in place. Pass the original
+`SatelitePatches/PA-train` tree or a folder of extracted TIFFs.
+
+```bash
+PYTHONPATH=src:scripts:. .venv/bin/python scripts/plot_geolifeclef_source_patches.py \
+  /path/to/SatelitePatches/PA-train
+```
+
+The script checks the pinned training split, band names, dimensions, pixel
+spacing, masks and survey centering. Each survey is within half a pixel of
+the window center along both axes. It uses the original source reader and
+the model's NDVI and NDWI routines. The visible composite maps red, green
+and blue to the display channels. The false-color composite uses near
+infrared, red and green in that order. The linear display limits are
+0.015–0.15 for visible reflectance and 0.05–0.50 for near infrared, with
+clipping at both ends. The model inputs are unchanged. The NDVI and NDWI
+scales cover all displayed pixels and differ between the two indices.
+
+The local plate contains modified Copernicus Sentinel data from GeoLifeCLEF
+2025. The repository includes the [plotting code](../../scripts/plot_geolifeclef_source_patches.py)
+and synthetic tests. The TIFFs, plate and site metadata stay outside Git.
+Confirm the imagery credits and reproduction terms before circulating it.
+
 ![Site-level recorded and predicted species, illustrated](list_example_v1.png)
 
 ## Where do the lists disagree?

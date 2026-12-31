@@ -18,7 +18,8 @@ from run_geolifeclef_sampling import checked, file_digest, require
 from score_geolifeclef_sampling_transfer import check_ranking
 
 
-def source_grid():
+def source_training_sites():
+    """Reconstruct the exact source fit. Keep survey metadata in memory only."""
     receipt = json.loads(
         (ROOT / "results/geolifeclef_distillation/source_scale_v1.json").read_text()
     )
@@ -44,11 +45,15 @@ def source_grid():
         len(ids) == 20000 and ids.is_unique and not ids.isin(roles["development"].surveyId).any(),
         "Wrong assignment",
     )
-    points = unique.loc[ids, ["lat", "lon"]].to_numpy()
     countries = unique.loc[ids, "country"].value_counts().head(3).to_dict()
     require(
         countries == {"Denmark": 10540, "Netherlands": 3701, "France": 3238}, "Source mix changed"
     )
+    return unique.loc[ids]
+
+
+def source_grid():
+    points = source_training_sites()[["lat", "lon"]].to_numpy()
     cells, nums = np.unique(np.floor(points).astype(int), axis=0, return_counts=True)
     mask = nums >= 5
     bins = pd.DataFrame(cells[mask], columns=["row", "column"]).assign(surveys=nums[mask])

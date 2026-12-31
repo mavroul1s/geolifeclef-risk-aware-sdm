@@ -160,6 +160,12 @@ separates the European encoder fit from the Australian and US evaluation
 cohorts. The [architecture](../results/geolifeclef_inventory_maps/architecture_v2.png)
 shows exactly what transfers into each field fit.
 
+The local paper also shows three GeoLifeCLEF training windows alongside
+their false-color composites and the two spectral indices used in the model.
+The [reproduction instructions](../results/geolifeclef_inventory_maps/README.md#what-did-the-european-image-encoder-see)
+explain the selection and native 10 m resolution. Keep the imagery local
+pending a review of credits and redistribution terms.
+
 ## Exploratory review of eligible species
 
 Across five seeds, the net contribution to Wide minus Dense F1 from hits
