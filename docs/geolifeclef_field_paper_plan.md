@@ -149,15 +149,35 @@ predictions from eight other sites evaluated by the same model.
 The [figure collection and replay instructions](../results/geolifeclef_inventory_maps/README.md)
 cover the neural architecture, sampling design, allocation effects, species
 eligibility, record turnover and variation across training seeds. The
-[error maps](../results/geolifeclef_inventory_maps/inventory_errors_v1.png)
+[error maps](../results/geolifeclef_inventory_maps/inventory_errors_v2.png)
 show where the image model recovered, missed or added species relative to
-the field record. The [paired maps](../results/geolifeclef_inventory_maps/allocation_geography_v1.png)
+the field record. The [paired maps](../results/geolifeclef_inventory_maps/allocation_geography_v2.png)
 compare equal-area gains for both predictors. They aggregate site lists
 into cells of at least five sites. They cannot resolve species within pixels.
 
+The [geography panel](../results/geolifeclef_inventory_maps/study_geography_v2.png)
+separates the European encoder fit from the Australian and US evaluation
+cohorts. The [architecture](../results/geolifeclef_inventory_maps/architecture_v2.png)
+shows exactly what transfers into each field fit.
+
+## Exploratory review of eligible species
+
+Across five seeds, the net contribution to Wide minus Dense F1 from hits
+on species eligible in both layouts was −0.001351 on NEON and −0.009427
+on NWCA. Hits on species eligible in one layout contributed +0.017133 and
++0.013368. This [partition](../results/geolifeclef_inventory_maps/eligibility_credit_v2.csv)
+does not estimate performance under a fixed vocabulary.
+
+**Proposed sensitivity check, no new fits yet.** Fit Wide and Dense on the
+intersection of their training-only eligible species for each allocation
+and fold. All 100 NEON and 50 NWCA pairs support the original K, with
+minimum margins of 95 and 133 species. Match initialization, steps and
+list length. Score every confirmed record. Keep the primary results
+unchanged and label this follow-up exploratory on inspected geography.
+
 ## Manuscript readiness
 
-- **Draft now.** Lead with the gap between species eligibility and realized
+- **Author review.** Lead with the gap between species eligibility and realized
   F1. Include the sampling diagrams, cohort table, analysis of lost and
   gained hits, frequency definitions and geographic availability.
   Keep [failed supervised-transfer and distillation criteria](thesis_paper_status.md)

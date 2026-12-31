@@ -5,11 +5,45 @@ Each field inventory is a species list. The network produces one list for a
 640 m window. The maps show means for sampled locations in broad grid cells.
 They provide no pixel labels, abundance estimates or predictions for unsurveyed land.
 
+## Which data were used where?
+
+![European pretraining surveys and field evaluation cohorts](study_geography_v2.png)
+
+The [GeoLifeCLEF 2025 task](https://www.imageclef.org/GeoLifeCLEF2025) was
+European. Our supervised source fit used [20,000 surveys in 151 blocks](../geolifeclef_distillation/source_scale_v1.json)
+from its training set. A further 384 surveys in 12 other blocks were used
+for development. Panel A uses only the 20,000 training surveys. Denmark,
+the Netherlands and France contributed 10,540, 3,701 and 3,238 of them.
+The [counts](source_cells_v2.csv) are surveys in 1° cells. We display
+176 cells containing at least five surveys each (19,928 of 20,000).
+Cells along coasts retain their entire footprint to make island surveys visible.
+
+Panels B–D show **evaluated** sites. Each field fit starts with the European
+image encoder and a new local species classifier. AusPlots (Australia) and
+NEON (US) use five spatial folds. The independent EPA NWCA split has
+125 adaptation sites and 204 separate test sites. Panel D shows only the
+test role. The field maps use 5° cells clipped to land and omit cells
+with fewer than five sites. Their support differs from panel A. All four
+maps summarize observed locations. They are separate from the Sentinel-2
+inputs used for training and the hidden European competition test.
+
+![Sentinel-2 residual convolutions, transformer, pooling and head replacement](architecture_v2.png)
+
+The [encoder](../../src/geolifeclef/transfer_sentinel.py) uses the image
+branch of [SensorAttention](../../scripts/v29_notebook_core.py).
+The first two downsampling stages include normalization, GELU and a
+[residual block](../../scripts/v27_notebook_core.py). A learned classification
+token and 64 spatial tokens receive positional embeddings. Concatenating the
+encoded classification token and mean spatial token gives 384 features
+before layer normalization. The supervised field model fine-tunes the
+encoder and new local head together. The tensor shapes in the diagram
+are literal. Channel stacks, tokens and score bars are schematic.
+
 ![Site-level recorded and predicted species, illustrated](list_example_v1.png)
 
 ## Where do the lists disagree?
 
-![Maps of site-level agreements, extra predictions and omissions](inventory_errors_v1.png)
+![Maps of site-level agreements, extra predictions and omissions](inventory_errors_v2.png)
 
 The three columns count correctly predicted species (TP), predictions missing
 from the confirmed record (FP) and confirmed species missing from the list (FN).
@@ -17,7 +51,7 @@ An FP does not establish true absence. The separate scales give counts per
 site. Printed means use the full cohorts. The two NEON rows use the same
 500 sites under different training designs.
 
-![Change in mean site F1 under Wide versus Dense](allocation_geography_v1.png)
+![Change in mean site F1 under Wide versus Dense](allocation_geography_v2.png)
 
 The second map shows mean paired changes, with tighter color bins near zero.
 Every estimate uses the original training seed. The 5° grid is for display.
@@ -29,7 +63,18 @@ by five for row and column, respectively. All cells contain at least five
 evaluation sites. The display includes 278/288 AusPlots sites, 500/500 NEON
 plots and 162/204 NWCA sites. Grey areas include cells without sufficient sites.
 Alaska appears as an inset. Outlines use [Natural Earth 1:50m](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/).
-Only the country outlines come from the map archive.
+Country and state boundaries provide geographic context. The projections are
+ETRS89 / LAEA Europe (EPSG 3035), GDA94 / Australian Albers (3577),
+NAD83 / Conus Albers (5070) and NAD83 / Alaska Albers (3338).
+The display grid uses WGS84 latitude and longitude before projection.
+
+For the 162 displayed wetland sites, the site-weighted supervised gain
+was +0.002734. For the other 42 it was +0.001921, compared with +0.002567
+overall. Only the original full-sample inference addresses the study criterion.
+On AusPlots the corresponding Spread gains were +0.007239 on the 278 sites
+shown and −0.008869 on the other ten (+0.006680 overall). Small subgroups
+are descriptive. The plotting program reports these checks from the public
+totals and site-weighted cell sums.
 
 ## What changes with the allocation?
 
@@ -42,7 +87,6 @@ per draw gained and lost**, respectively, against the reference layout.
 Reference rows compare a layout with itself and therefore contain zeros.
 
 ![Training area by site](sampling_design_v1.png)
-![Model architecture](architecture_v1.png)
 ![Allocation changes with bootstrap intervals](allocation_effects_v1.png)
 ![Recorded species by eligibility and recovery](eligibility_v1.png)
 ![Gross and net changes in correctly listed species](turnover_v1.png)
@@ -70,7 +114,57 @@ Panel A shows the two adjusted seed-resampling intervals and the original
 distance conditional on the five seeds. The [5C results](../../docs/geolifeclef_area_hybrid_v1_results.md)
 include a separate matched-site control.
 
+## Was the same set of species eligible?
+
+For each draw and test fold, we split the archived F1 gain according to
+whether a correctly predicted species met the support rule under both
+allocations or just one. Each correct species contributes 2 / (K + recorded
+richness) at its site. We subtract Dense from Wide separately in each
+category, keeping each original list and its full denominator.
+
+| Study | Predictor | Both eligible | Only one eligible | Total gain |
+|---|---|---:|---:|---:|
+| NEON | Sentinel-2 | −0.001351 | +0.017133 | +0.015782 |
+| EPA NWCA | Sentinel-2 | −0.009427 | +0.013368 | +0.003941 |
+| NEON | Distance | −0.010985 | +0.022587 | +0.011601 |
+| EPA NWCA | Distance | −0.007465 | +0.023594 | +0.016129 |
+
+The [per-seed ledger](eligibility_credit_v2.csv) averages sites and paired
+allocations. Neural results above also average five training seeds. Seed 0
+denotes the single deterministic distance rule. Shared eligibility contributed
+negatively for three of five NEON seeds and all five wetland seeds.
+The original NEON value was +0.001065. The split is descriptive and
+post hoc. Ranking competition can displace an eligible species. No lists
+were truncated again, and no models were retrained.
+
 ## Verification
+
+Reproduce the revised geography, architecture, error maps and paired
+changes with the research dependencies from pyproject.toml.
+
+```bash
+.venv/bin/python scripts/plot_geolifeclef_inventory_atlas.py
+```
+
+This checks the two public count tables against the original results,
+the source cell support and all 12 contribution rows against 5B. It downloads
+checksum-pinned Natural Earth country and state outlines once. For offline
+use pass both archives via `--basemap` and `--states`. Use `--out` for a separate
+directory and `--vector` to include PDF files. The [tests](../../tests/test_geolifeclef_inventory_atlas.py)
+check the pooling and head swap against a forward pass, map support and
+the eligibility partition.
+
+With the original local inputs, rebuild the two new tables using the next
+command. It checks the source metadata, training IDs, checkpoint receipt
+and all 350 archived seed-by-allocation rows. It replays 202,000 neural and
+40,400 geographic lists and verifies the contributions by set intersection.
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=src:scripts:. \
+  .venv/bin/python scripts/audit_geolifeclef_inventory_atlas.py
+```
+
+### Earlier figures and field counts
 
 Run the following command at the repository root with the research dependencies
 from pyproject.toml. The script reads only public aggregate tables and a
