@@ -1,5 +1,6 @@
 """Audit 5D against public 5B aggregates and draw paired neural effects."""
 
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -164,6 +165,49 @@ def verify():
     return raw, pooled, cfg["practical_gain"]
 
 
+def allocation_summary():
+    """Rebuild the manuscript's F1 and hit counts, keeping comparison populations separate."""
+    receipt = json.loads((OUT / "analysis_v1.json").read_text())
+    draws = pd.read_csv(check(OUT / "draws_v1.csv", receipt["tables"]["draws_v1.csv"]))
+    original_seed = receipt["seeds"][0]
+    rows = []
+    for cohort, group in draws.groupby("cohort"):
+        first = group[group.training_seed == original_seed]
+        # A draw gets one vote, after averaging the five neural fits. Distance is deterministic.
+        for policy, method, sample, seed_count in [
+            ("original", "supervised", first, 1),
+            ("original", "supervised", group, len(receipt["seeds"])),
+            ("common", "supervised", group, len(receipt["seeds"])),
+            ("original", "distance", first, 0),
+            ("common", "distance", first, 0),
+        ]:
+            prefix = f"{policy}_{method}_"
+            by_draw = (
+                sample.filter(regex=f"^{prefix}")
+                .rename(columns=lambda key: key.removeprefix(prefix))
+                .groupby(sample.allocation_seed)
+                .mean()
+            )
+            gain = by_draw.wide - by_draw.dense
+            rows.append(
+                dict(
+                    cohort=cohort,
+                    eligibility=policy,
+                    method=method,
+                    training_seeds=seed_count,
+                    draws=len(gain),
+                    positive_draws=int((gain > 0).sum()),
+                    dense_f1=by_draw.dense.mean(),
+                    wide_f1=by_draw.wide.mean(),
+                    gain=gain.mean(),
+                    dense_hits=by_draw.dense_hits.mean(),
+                    wide_hits=by_draw.wide_hits.mean(),
+                    net_hits=(by_draw.wide_hits - by_draw.dense_hits).mean(),
+                )
+            )
+    return pd.DataFrame(rows)
+
+
 def plot(pooled, margin, path):
     ink, muted, teal, ochre = "#183447", "#51677B", "#007266", "#A74C13"
     fig, axes = plt.subplots(1, 2, figsize=(12, 5.25), gridspec_kw={"width_ratios": [1.25, 1]})
@@ -259,6 +303,14 @@ def plot(pooled, margin, path):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--summary", type=Path, help="Export scores and matched records per draw as CSV."
+    )
+    parser.add_argument(
+        "--figure", type=Path, default=OUT / "common_v1.png", help="PNG or vector PDF output path."
+    )
+    args = parser.parse_args()
     raw, pooled, margin = verify()
     for name in ("NEON", "NWCA"):
         common = pooled.loc[name, "supervised", "common"]
@@ -268,4 +320,6 @@ if __name__ == "__main__":
             f"gain {common['mean']:+.6f} [{common.adjusted_low:+.6f}, {common.adjusted_high:+.6f}]",
             f"positive seeds {(by_seed>0).sum()}/5, at least {margin:.2f} {(by_seed>=margin).sum()}/5",
         )
-    plot(pooled, margin, OUT / "common_v1.png")
+    if args.summary:
+        allocation_summary().to_csv(args.summary, index=False, float_format="%.9f")
+    plot(pooled, margin, args.figure)

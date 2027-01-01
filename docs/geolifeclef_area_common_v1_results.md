@@ -158,6 +158,20 @@ aggregate pairing, per-seed and pooled point estimates, and redraw the figure.
 .venv/bin/python scripts/report_geolifeclef_area_common.py
 ```
 
+To export the comparison as a vector figure and recover the F1 and hit
+counts for each study, run the same public check with output paths.
+
+```bash
+.venv/bin/python scripts/report_geolifeclef_area_common.py --figure common.pdf --summary scores.csv
+```
+
+In the CSV, the original one-seed row reproduces the initial decision.
+The original and common five-seed rows compare the two eligibility rules.
+For wetlands the net changes in correctly predicted records per draw are
+7.10, 14.128 and 43.012, respectively. Zero training seeds denotes the
+deterministic distance rule. The count of positive draws averages F1
+across training seeds before counting each allocation once.
+
 See the [training receipt](../results/geolifeclef_area_common/validation_v1.json),
 [analysis receipt](../results/geolifeclef_area_common/analysis_v1.json),
 [eligible counts](../results/geolifeclef_area_common/vocabulary_v1.csv),

@@ -131,3 +131,28 @@ def test_public_checks_reject_inconsistent_vocabulary_and_pairing():
     draws.loc[0, "common_supervised_dense"] -= 0.01
     with pytest.raises(ValueError, match="Distance"):
         report.check_summaries(draws, seeds, effects, reference, cfg)
+
+
+def test_paper_scores_keep_locked_and_exploratory_hits_separate():
+    from report_geolifeclef_area_common import allocation_summary, verify
+
+    _, pooled, _ = verify()
+    summary = allocation_summary()
+    assert len(summary) == 10
+    for row in summary.itertuples():
+        assert row.draws == (20 if row.cohort == "NEON" else 50)
+        assert 0 <= row.positive_draws <= row.draws
+        assert row.net_hits == pytest.approx(row.wide_hits - row.dense_hits)
+        assert row.gain == pytest.approx(row.wide_f1 - row.dense_f1)
+        if row.training_seeds != 1:
+            expected = pooled.loc[row.cohort, row.method, row.eligibility]
+            assert row.gain == pytest.approx(expected["mean"])
+    neural = summary[summary.method == "supervised"].set_index(
+        ["cohort", "eligibility", "training_seeds"], verify_integrity=True
+    )
+    assert neural.at[("NWCA", "original", 1), "net_hits"] == pytest.approx(7.10)
+    assert neural.at[("NWCA", "original", 5), "net_hits"] == pytest.approx(14.128)
+    for name, net, wins in [("NEON", 97.66, 19), ("NWCA", 43.012, 45)]:
+        row = neural.loc[name, "common", 5]
+        assert row.net_hits == pytest.approx(net)
+        assert row.positive_draws == wins
