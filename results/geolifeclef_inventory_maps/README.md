@@ -178,6 +178,12 @@ The original NEON value was +0.001065. The split is descriptive and
 post hoc. Ranking competition can displace an eligible species. No lists
 were truncated again, and no models were retrained.
 
+The subsequent [Experiment 5D](../../docs/geolifeclef_area_common_v1_results.md)
+retrained both layouts on each pair's shared eligible species. Wide gained
+0.006801 sample-F1 on NEON and 0.006907 on NWCA. Those estimates describe
+new rankings. The table above describes which hits contributed to the
+original rankings.
+
 ## Verification
 
 Reproduce the revised geography, architecture, error maps and paired

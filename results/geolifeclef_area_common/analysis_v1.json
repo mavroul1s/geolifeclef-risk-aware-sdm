@@ -1,0 +1,33 @@
+{
+  "study": "geolifeclef_area_common_v1",
+  "role": "exploratory_shared_vocabulary_on_inspected_sites",
+  "config_sha256": "e1368f018528b1e2383cbace9f8cafd7ef7dacff07874cd78089a478c924de3f",
+  "protocol_sha256": "21b3eb4a5742f8e024bc610fd061d1cd7390525a5f3791f8d6e0180abe62faee",
+  "analysis_5b_sha256": "384147e7a2f0766242d9dca86d32b6a6310e29739aca3b9e3d818cf294d618b0",
+  "bootstrap_draws": 50000,
+  "seed_bootstrap_stream": 2026123005,
+  "primary_family": [
+    "NEON",
+    "NWCA"
+  ],
+  "change_family": [
+    "NEON",
+    "NWCA"
+  ],
+  "seeds": [
+    20261129,
+    20261130,
+    20261201,
+    20261202,
+    20261203
+  ],
+  "validation_sha256": "db1177fadc2c653ed47aad4d77f33be5e1a94b04afdfd435a6b4ce8290ae0508",
+  "original_draws_checked": 350,
+  "neural_lists_per_condition": 202000,
+  "distance_lists_per_condition": 40400,
+  "tables": {
+    "draws_v1.csv": "98e2e7bd458a11ee4ab30d46a1ec576e126676cd4ee80565968e2ef70364da79",
+    "by_seed_v1.csv": "e17ece80e0817a380a9e64e63a38648cf273af8ed220cf6d61ecb2122e952547",
+    "effects_v1.csv": "c7ed59f0c6f6747a772a1d852fc6d3d2cbb8aeda638ea5606c8be83d1611513c"
+  }
+}

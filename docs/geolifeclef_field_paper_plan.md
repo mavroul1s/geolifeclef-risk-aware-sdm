@@ -1,10 +1,12 @@
 # Field inventory paper · experiment plan
 
-**31 December 2026. All five original stages and exploratory follow-ups
-5A through 5C are complete.** Wider sampling at equal area increased
+**1 January 2027. All five original stages and exploratory follow-ups
+5A through 5D are complete.** Wider sampling at equal area increased
 training coverage on NEON and NWCA.
 The supervised gain met the development criterion in NEON and missed
 it in the [independent wetland test](geolifeclef_nwca_v1_results.md).
+With [shared eligible species](geolifeclef_area_common_v1_results.md),
+the five-seed mean gains were positive and below +0.01 in both studies.
 
 **Question.** With a fixed number of plant inventories, does balancing the
 number of surveyed plots across geographic groups increase the set of
@@ -21,6 +23,7 @@ unseen plots? How much of the result survives a matched-area comparison?
 | [5A. Which predictor gains more?](geolifeclef_area_interaction_v1_results.md) | Verified, exploratory | Distance gained 0.013562 more F1 than supervision on NWCA. On NEON the difference was −0.007500 with an interval spanning zero. |
 | [5B. Training seeds](geolifeclef_area_seeds_v1_results.md) | Verified, exploratory | Supervised F1 gained 0.015782 on NEON and 0.003941 on NWCA. All five seeds met the NEON target and none met the wetland target. |
 | [5C. Geographic and neural predictions](geolifeclef_area_hybrid_v1_results.md) | Verified, exploratory target missed | Distance led on mean F1 in all four settings. Matching each site's neural predictions improved the hybrid over the shifted control. |
+| [5D. Shared eligible species](geolifeclef_area_common_v1_results.md) | Verified, exploratory benchmark missed | Retraining on shared species gave gains of +0.006801 on NEON and +0.006907 on NWCA. Only NEON showed a clear decrease from the original five-seed gain. |
 
 ## 2B · Is the extra coverage usable?
 
@@ -166,7 +169,7 @@ The [reproduction instructions](../results/geolifeclef_inventory_maps/README.md#
 explain the selection and native 10 m resolution. Keep the imagery local
 pending a review of credits and redistribution terms.
 
-## Exploratory review of eligible species
+## 5D · Does Wide retain its advantage with the same eligible species?
 
 Across five seeds, the net contribution to Wide minus Dense F1 from hits
 on species eligible in both layouts was −0.001351 on NEON and −0.009427
@@ -174,17 +177,27 @@ on NWCA. Hits on species eligible in one layout contributed +0.017133 and
 +0.013368. This [partition](../results/geolifeclef_inventory_maps/eligibility_credit_v2.csv)
 does not estimate performance under a fixed vocabulary.
 
-**Proposed sensitivity check, no new fits yet.** Fit Wide and Dense on the
-intersection of their training-only eligible species for each allocation
-and fold. All 100 NEON and 50 NWCA pairs support the original K, with
-minimum margins of 95 and 133 species. Match initialization, steps and
-list length. Score every confirmed record. Keep the primary results
-unchanged and label this follow-up exploratory on inspected geography.
+The [paired refits](geolifeclef_area_common_v1_results.md) used the
+intersection of eligible training species in each fold and allocation.
+All 100 NEON and 50 NWCA pairs retained the original list length. We
+matched initial weights and updates, then scored the full inventories.
+Wide gained +0.006801 [+0.001923, +0.012251] on NEON and +0.006907
+[+0.003674, +0.010395] on NWCA. Each of the five seeds favored Wide
+in both studies. No seed reached +0.01.
+
+Relative to 5B, the paired change was −0.008981 [−0.018817, −0.000425]
+on NEON and +0.002966 [−0.001403, +0.007197] on NWCA. The
+[figure](../results/geolifeclef_area_common/common_v1.png) shows intervals
+adjusted over studies separately for gains and changes. Restricting the
+classifier changes competition between species. This comparison cannot
+isolate a causal mechanism or replace the original independent test.
 
 ## Manuscript readiness
 
-- **Author review.** Lead with the gap between species eligibility and realized
-  F1. Include the sampling diagrams, cohort table, analysis of lost and
+- **Author review.** Add the 5D figure and paired changes to the next draft.
+  Distinguish the descriptive partition of old lists from the new fits.
+  Lead with the gap between species eligibility and realized F1.
+  Include the sampling diagrams, cohort table, analysis of lost and
   gained hits, frequency definitions and geographic availability.
   Keep [failed supervised-transfer and distillation criteria](thesis_paper_status.md)
   visible. No leaderboard submission is needed.
@@ -194,7 +207,7 @@ unchanged and label this follow-up exploratory on inspected geography.
   of plots from actual field costs. Report geographic losses as well as
   averages. Update the literature comparison, check data and code release
   permissions, rerun verification and obtain author review.
-- **Scope.** The original plan and the three follow-ups are complete.
-  The seed and hybrid checks reused previously inspected sites.
+- **Scope.** The original plan and the four follow-ups are complete.
+  All four exploratory checks reused previously inspected sites.
   A new model selected on these outcomes would require fresh
   geography for confirmation.

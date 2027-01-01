@@ -1,0 +1,42 @@
+{
+  "study": "geolifeclef_area_common_v1",
+  "config_sha256": "e1368f018528b1e2383cbace9f8cafd7ef7dacff07874cd78089a478c924de3f",
+  "protocol_sha256": "21b3eb4a5742f8e024bc610fd061d1cd7390525a5f3791f8d6e0180abe62faee",
+  "analysis_5b_sha256": "384147e7a2f0766242d9dca86d32b6a6310e29739aca3b9e3d818cf294d618b0",
+  "seeds": [
+    20261129,
+    20261130,
+    20261201,
+    20261202,
+    20261203
+  ],
+  "common_sha256": "f59086d6fad47cf282f5905f9e54c0cc5330848069e67714a049c87d49e5b77e",
+  "pairs": {
+    "NEON": 100,
+    "NWCA": 50
+  },
+  "minimum_surplus": {
+    "NEON": 95,
+    "NWCA": 133
+  },
+  "remote": {
+    "kernel": "nmavros/glc25-5d-area-common-v1-20261231",
+    "version": 1,
+    "private": true,
+    "offline": true,
+    "source_sha256": "ba2f638a9d59e15ee577bb5737c60369f8fb790b87167d85cc6dc9b4ad704358",
+    "files_sha256": {
+      "area_common_ranks.npz": "795f8fd02bd576bb6fbb9de7c9e0b5868b4d39fd566edd22b12133b13a67889c",
+      "area_common_report.json": "3d6a47f0e85464a5d63167cb00ad9855bda2c020956c7bee00be76d010f9715b"
+    },
+    "gpu": "Tesla T4",
+    "torch": "2.11.0+cu130",
+    "elapsed_seconds": 2859.564964438,
+    "updates": 150000,
+    "presentations": 3000000
+  },
+  "fits": 1500,
+  "paired_initializations": 750,
+  "site_lists": 202000,
+  "vocabulary_sha256": "144cc65996fc576913aa5c063b9e0a77bb583f130b4112c4f1fa9dcf144f3d39"
+}
