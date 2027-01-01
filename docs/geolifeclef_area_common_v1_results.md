@@ -61,6 +61,35 @@ At fixed list length the same net counts also measure the reduction in false
 positives and false negatives relative to the inventories. A hit can recur at
 different sites. These counts measure neither distinct taxa nor field discoveries.
 
+### Post hoc accounting of correct records gained and lost
+
+We compared correct site–species pairs within each allocation and seed.
+Retained records appear in both correct lists, gained records only in
+Wide and lost records only in Dense. The table averages within each study
+over the same five seeds and the same allocations in both conditions.
+
+| Study | Eligibility | Retained | Gained | Lost | Net |
+|---|---|---:|---:|---:|---:|
+| NEON | Original | 1,236.590 | 617.910 | 420.870 | +197.040 |
+| NEON | Shared | 1,389.580 | 349.130 | 251.470 | +97.660 |
+| EPA NWCA | Original | 344.728 | 364.876 | 350.748 | +14.128 |
+| EPA NWCA | Shared | 433.900 | 306.724 | 263.712 | +43.012 |
+
+In wetlands the larger net gain under shared eligibility coincided with
+58.152 fewer gains and 87.036 fewer losses per draw. On NEON the number
+of gains fell more than the number of losses. Each comparison uses its
+own Dense reference. This describes changes in agreement with records,
+without identifying a causal mechanism or testing a further hypothesis.
+The [initial wetland comparison](geolifeclef_nwca_v1_results.md) used
+only the first seed, which gained 361.52 and lost 354.42 records per draw.
+
+The [turnover audit](../scripts/audit_geolifeclef_area_turnover.py)
+checks the [seed means](../results/geolifeclef_area_common/turnover_v1.csv)
+against both arms' public hit counts and the initial map analysis.
+Run `.venv/bin/python scripts/audit_geolifeclef_area_turnover.py` for
+these checks. With private inputs, add `--replay` to compare all 404,000
+archived neural lists by site and species, using both masks and sets.
+
 | Training seed | NEON shared gain | NEON change | NWCA shared gain | NWCA change |
 |---|---:|---:|---:|---:|
 | 20261129 | +0.006071 | −0.013031 | +0.006563 | +0.003996 |
